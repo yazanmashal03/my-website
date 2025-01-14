@@ -1,0 +1,147 @@
+import React, { useState } from 'react';
+import './Research.css'; // Optional for your custom styling
+
+const Research = () => {
+  const [activeTab, setActiveTab] = useState('bachelor');
+
+  const researchTabs = {
+    bachelor: [
+      {
+        title: "Gradient Descent with Random Minibatches",
+        description: "This thesis explores the dynamics and convergence properties of gradient descent algorithms when integrated with random minibatches.",
+        tags: ["Grade: 9/10", "Bachelor Thesis"],
+        paperLink: "https://essay.utwente.nl/100665/",
+        codeLink: "https://github.com/yazanmashal03/projects/tree/main/bachelor_thesis/src",
+      },
+      {
+        title: "Developing a Parity Game GUI",
+        description: "Designing and developing a GUI to display and solve parity games for Tom van Dijk.",
+        tags: ["Grade: 8/10", "Design Project"],
+        paperLink: "https://bachelorshowcase-eemcs.apps.utwente.nl/view/4XMBs3wv",
+        codeLink: "https://github.com/MikiVanousek/parity-games",
+      },
+      {
+        title: "Internship for imec Inc. in Leuven",
+        description: "The internship project for imec revolved around designing and developing a stock management system for the nanotechnology company.",
+        tags: ["Grade: 9/10", "Internship"],
+        paperLink: "https://drive.google.com/file/d/1pxxkhMFYWGncaZM9RqVzO3sQVQDbM8vP/view",
+        codeLink: "",
+      },
+      {
+        title: "Statistical Analysis of the Poverty Index",
+        description: "Leveraged statistical tools to draw important conclusions from the Poverty Index provided by the United Nations Data website.",
+        tags: ["Grade: 9.5/10", "Best Grade", "R"],
+        paperLink: "https://drive.google.com/file/d/1hdskYpqbOcW-UjXvUKOZeBsUe7nqk_XS/view",
+        codeLink: "",
+      },
+      {
+        title: "Modeling the Waters of Walsoorden",
+        description: "Modeled the water levels of the Walsoorden area using the Python programming language.",
+        tags: ["Grade: 7.5/10", "Python"],
+        paperLink: "https://drive.google.com/file/d/1TQw9C-T4BvVM6TWpMmMROBagTlJeUqRB/view",
+        codeLink: "",
+      },
+      {
+        title: "Photography Management System for Shotmaniacs",
+        description: "Shotmaniacs is a photography company based in Enschede that specializes in event photography. They required a system to manage their schedules and clients.",
+        tags: ["REST", "Java"],
+        paperLink: "",
+        codeLink: "",
+      },
+      {
+        title: "Reading a Product's Ingredients with a Bar Scanner",
+        description: "Developed an application that queries the OpenFoodFact API to search ingredients based on scanning a product's barcode.",
+        tags: ["Raspberry Pi", "Java"],
+        paperLink: "",
+        codeLink: "",
+      },
+      {
+        title: "Application to Automate a Plant’s Watering Schedule",
+        description: "Developed an application that automates plant watering using a Raspberry Pi and a moisture sensor.",
+        tags: ["Grade: 8/10"],
+        paperLink: "",
+        codeLink: "",
+      },
+    ],
+    nlp: [
+      {
+        title: "Charactersing toxicity in Generative Large Language Models",
+        description: "This paper explores the linguistic factors that might cause generative models to output toxic content. We aim to identify how prone large language models (LLMs) are to generate toxic content when prompted, along with the lexical and syntactic structures that trigger toxicity in the predefined LLMs.",
+        tags: ["Grade: 9/10", "NLP", "Research Paper"],
+        paperLink: "https://drive.google.com/file/d/1aD4txp7KNLjEfj0frm9kXpeo4sIBfiJt/view?usp=sharing",
+        codeLink: "https://github.com/yazanmashal03/nlp-project",
+      },
+    ],
+    applied_image_processing: [
+      { title: "CV Project 1", description: "Description of CV project 1" }
+    ]
+  };
+
+  const tabLabels = {
+    bachelor: "Undergraduate Thesis",
+    nlp: "Natural Language Processing",
+    applied_image_processing: "Applied Image Processing",
+  };
+
+  return (
+    <div className="research-container">
+      <h1>Research</h1>
+
+      {/* Tab Buttons */}
+      <div className="sub-tab-buttons">
+        {Object.keys(researchTabs).map((tabKey) => (
+          <button
+            key={tabKey}
+            className={activeTab === tabKey ? 'active' : ''}
+            onClick={() => setActiveTab(tabKey)}
+          >
+            {/* Use the custom label if it exists; fallback to the raw key if not */}
+            {tabLabels[tabKey] || tabKey}
+          </button>
+        ))}
+      </div>
+
+      {/* Tab Content */}
+      <div className="sub-tab-content">
+        {researchTabs[activeTab].map((researchItem, index) => (
+          <div key={index} className="research-item">
+            <h3>{researchItem.title}</h3>
+            <p>{researchItem.description}</p>
+
+            {/* Tags */}
+            {researchItem.tags && researchItem.tags.length > 0 && (
+              <p>
+                <strong>Tags:</strong> {researchItem.tags.join(', ')}
+              </p>
+            )}
+
+            {/* Paper / Code Links */}
+            <p>
+              {researchItem.paperLink && (
+                <a
+                  href={researchItem.paperLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ marginRight: '10px' }}
+                >
+                  View Paper
+                </a>
+              )}
+              {researchItem.codeLink && (
+                <a
+                  href={researchItem.codeLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Code
+                </a>
+              )}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Research;

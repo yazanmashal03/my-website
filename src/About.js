@@ -1,6 +1,6 @@
 import React from "react";
 import profilePicture from "./assets/profile-picture.jpg";
-import "./About.css"; // Create a CSS file specific for About page if needed
+import "./About.css";
 
 function About() {
   return (
@@ -30,15 +30,14 @@ function About() {
       </div>
       <p>Hi, I'm Yazan!</p>
       <p className="about-text">
-        I love the beauty of mathematics and exploring how it can be applied
-        within technology and online products.
+        Since I was a kid, I loved mathematics. I want to explore how it can be applied within technology and the real world.
       </p>
       <p className="about-text">
-        In addition to that, I'm also an aspiring scientist, who hopes to join a PhD program. My research interests revolve around AI/ML.
+        In addition to that, I'm also an aspiring scientist with the hopes of joining a PhD program after finishing my MSc in Applied Mathematics @ Delft. My research interests revolve around NLP, XAI, and AI/ML.
       </p>
       <p className="about-text">
-        Besides technology, I'm also interested in finance & economy, fitness & health, psychology, and philosophy.
-        In general, I strive to become the best version of myself and to keep learning about the complex mechanisms of our own nature and the world that surrounds us so that I can make my fair contribution to the improvement of the human experience.
+        Besides technology, I'm also interested in finance & economy, fitness & health, psychology, and philosophy. I enjoy reading, anything and everything. You can look at my Medium, and goodreads for more on my readings. 
+        I strive to become the best version of myself and to keep learning about the complex mechanisms of our own nature and the world that surrounds us.
       </p>
     </section>
   );

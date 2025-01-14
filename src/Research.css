@@ -1,0 +1,40 @@
+/* src/pages/Research.css */
+.research-container {
+    padding: 20px;
+    font-family: sans-serif;
+  }
+  
+  h1 {
+    margin-bottom: 1rem;
+  }
+  
+  .sub-tab-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .sub-tab-buttons button {
+    padding: 0.5rem 1rem;
+    border: none;
+    background-color: #eeeeee;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+  
+  .sub-tab-buttons button.active {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  .sub-tab-content {
+    margin-top: 1rem;
+  }
+  
+  .research-item {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }

@@ -40,28 +40,7 @@ const Research = () => {
         tags: ["Grade: 7.5/10", "Python"],
         paperLink: "https://drive.google.com/file/d/1TQw9C-T4BvVM6TWpMmMROBagTlJeUqRB/view",
         codeLink: "",
-      },
-      {
-        title: "Photography Management System for Shotmaniacs",
-        description: "Shotmaniacs is a photography company based in Enschede that specializes in event photography. They required a system to manage their schedules and clients.",
-        tags: ["REST", "Java"],
-        paperLink: "",
-        codeLink: "",
-      },
-      {
-        title: "Reading a Product's Ingredients with a Bar Scanner",
-        description: "Developed an application that queries the OpenFoodFact API to search ingredients based on scanning a product's barcode.",
-        tags: ["Raspberry Pi", "Java"],
-        paperLink: "",
-        codeLink: "",
-      },
-      {
-        title: "Application to Automate a Plant’s Watering Schedule",
-        description: "Developed an application that automates plant watering using a Raspberry Pi and a moisture sensor.",
-        tags: ["Grade: 8/10"],
-        paperLink: "",
-        codeLink: "",
-      },
+      }
     ],
     nlp: [
       {

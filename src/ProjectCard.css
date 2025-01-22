@@ -36,14 +36,14 @@
 
   /* Apply white color only to the project description */
 .project-description {
-  color: white; /* Ensuring only the description text is white */
+  color: rgb(0, 0, 0); /* Ensuring only the description text is white */
   margin-top: 10px;
   font-size: 16px;
   line-height: 1.5;
 }
 
 .project-title{
-  color: white
+  color: black
 }
   
   p {

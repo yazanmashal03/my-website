@@ -1,6 +1,23 @@
 @import '~@fortawesome/fontawesome-free/css/all.min.css';
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
+@media (max-width: 768px) {
+  .profile {
+    padding: 1rem;
+  }
+  
+  .profile-picture {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* In App.css */
+#root {
+  all: initial;
+  display: block;
+}
+
 body {
   margin: 0;
   font-family: 'Roboto', sans-serif; /* Updated to Roboto */

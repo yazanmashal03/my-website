@@ -11,7 +11,7 @@ function ProjectList() {
       description: "Developed in collaboration with NextSelect specific features that facilitate the day-to-day operations of imec, one of Europe's leading chip manufacturing companies.",
       imageUrl: querio,
       tags: ["PHP", "MYSQL", "CSS", "Docker", "HTML"],
-      backgroundColor: "#212bf7",
+      backgroundColor: "gray",
       link: "https://querio.imec.be/"
     },
     {
@@ -19,7 +19,7 @@ function ProjectList() {
         description: "Developed in collaboration with NextSelect specific features that facilitate the day-to-day operations of MASER, one of Europe's leading chip testing companies.",
         imageUrl: mids,
         tags: ["PHP", "MYSQL", "CSS", "Docker", "HTML"],
-        backgroundColor: "#1c7a5c", // make it green
+        backgroundColor: "gray", // make it green
         link: "https://mids.maser.nl/"
     }
     // Add more projects as needed...

@@ -1,45 +1,108 @@
 import React from "react";
 import profilePicture from "./assets/profile-picture.jpg";
 import "./About.css";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBook, faGraduationCap } from '@fortawesome/free-solid-svg-icons';
+import { faGithub, faLinkedin, faGoogleScholar } from '@fortawesome/free-brands-svg-icons';
+import { faXTwitter } from '@fortawesome/free-brands-svg-icons';
 
 function About() {
   return (
-    <section className="profile">
-      <img 
-        src={profilePicture} 
-        alt="Yazan Mash'Al" 
-        className="profile-picture"
-      />
-      <h1>Yazan Mash'Al</h1>
-      <div className="social-icons">
-        <a href="https://www.linkedin.com/in/yazan-mash-al-236a88220/" target="_blank" rel="noopener noreferrer" className="social-icon">
-          <i className="fab fa-linkedin"></i>
-        </a>
-        <a href="https://github.com/yazanmashal03" target="_blank" rel="noopener noreferrer" className="social-icon">
-          <i className="fab fa-github"></i>
-        </a>
-        <a href="https://medium.com/@YazanMashal" target="_blank" rel="noopener noreferrer" className="social-icon">
-          <i className="fab fa-medium"></i>
-        </a>
-        <a href="https://www.kaggle.com/yazanmashal" target="_blank" rel="noopener noreferrer" className="social-icon">
-          <i className="fab fa-kaggle"></i>
-        </a>
-        <a href="https://twitter.com/yazanmashal03" target="_blank" rel="noopener noreferrer" className="social-icon">
-          <i className="fab fa-twitter"></i>
-        </a>
+    <div className="container">
+      <div className="profile-container">
+        {/* Left Column - Profile Info */}
+        <div className="profile-sidebar">
+          <img 
+            src={profilePicture} 
+            alt="Yazan Mash'Al" 
+            className="profile-image"
+          />
+
+        <div className="profile-info">
+          <h1>Yazan Mash'Al</h1>
+          <h2>MSc in Applied Mathematics</h2>
+          <div className="institution-info">
+            <a 
+              href="https://www.tudelft.nl/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              TU Delft
+            </a>
+          </div>
+        </div>
+          
+
+        <div className="social-links">
+            <a href="https://github.com/yazanmashal03" target="_blank" rel="noopener noreferrer">
+              <FontAwesomeIcon icon={faGithub} className="social-icon" />
+            </a>
+            <a href="https://www.linkedin.com/in/yazan-mash-al-236a88220/" target="_blank" rel="noopener noreferrer">
+              <FontAwesomeIcon icon={faLinkedin} className="social-icon" />
+            </a>
+            {/* Add Twitter/X link here */}
+            <a href="https://twitter.com/yazanmashal03" target="_blank" rel="noopener noreferrer">
+              <FontAwesomeIcon icon={faXTwitter} className="social-icon" />
+            </a>
+            <a href="mailto:y.mashal@student.tudelft.nl">
+              <FontAwesomeIcon icon={faGoogleScholar} className="social-icon" />
+            </a>
+          </div>
+        </div>
+
+        {/* Right Column - Main Content */}
+        <div className="profile-content">
+          <div className="bio-section">
+            <p>
+              I am a <strong>MSc student in Applied Mathematics</strong> at TU Delft. 
+              I am an aspiring scientist with the hopes of joining a PhD program after finishing my MSc. 
+              My research interests revolve around NLP and AI/ML. Besides technology, I'm also interested 
+              in finance & economy, fitness (running) & health, psychology, and philosophy. I enjoy reading 
+              anything and everything.
+            </p>
+          </div>
+
+          {/* Combined Sections Container */}
+          <div className="sections-container">
+            {/* Interests Section */}
+            <div className="interests-section">
+              <h3>Research Interests</h3>
+              <ul>
+                <li><FontAwesomeIcon icon={faBook} /> Improving SOTA in ML</li>
+                <li><FontAwesomeIcon icon={faBook} /> NLP Applications</li>
+                <li><FontAwesomeIcon icon={faBook} /> Privacy in ML Systems</li>
+              </ul>
+            </div>
+
+            {/* Education Section */}
+            <div className="education-section">
+              <h3>Academic Background</h3>
+              <div className="education-item">
+                <FontAwesomeIcon icon={faGraduationCap} className="edu-icon" />
+                <div className="edu-details">
+                  <h4>Ph.D. in Machine Learning (2026)</h4>
+                  <p>ETH Zürich, Switzerland</p>
+                </div>
+              </div>
+              <div className="education-item">
+                <FontAwesomeIcon icon={faGraduationCap} className="edu-icon" />
+                <div className="edu-details">
+                  <h4>MSc Applied Mathematics (2024-Ongoing)</h4>
+                  <p>Technical University of Delft, Netherlands</p>
+                </div>
+              </div>
+              <div className="education-item">
+                <FontAwesomeIcon icon={faGraduationCap} className="edu-icon" />
+                <div className="edu-details">
+                  <h4>Double BSc in Mathematics & Computer Science (2021-2024)</h4>
+                  <p>University of Twente, Netherlands</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <p>Hi, I'm Yazan!</p>
-      <p className="about-text">
-        Since I was a kid, I loved mathematics. I want to explore how it can be applied within technology and the real world.
-      </p>
-      <p className="about-text">
-        In addition to that, I'm also an aspiring scientist with the hopes of joining a PhD program after finishing my MSc in Applied Mathematics @ Delft. My research interests revolve around NLP, XAI, and AI/ML.
-      </p>
-      <p className="about-text">
-        Besides technology, I'm also interested in finance & economy, fitness & health, psychology, and philosophy. I enjoy reading, anything and everything. You can look at my Medium, and goodreads for more on my readings. 
-        I strive to become the best version of myself and to keep learning about the complex mechanisms of our own nature and the world that surrounds us.
-      </p>
-    </section>
+    </div>
   );
 }
 

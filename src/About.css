@@ -1,102 +1,174 @@
-@import '~@fortawesome/fontawesome-free/css/all.min.css';
-
-body {
-  margin: 0;
-  font-family: 'Roboto', sans-serif; /* Updated to Roboto */
-  color: #333;
-  line-height: 1.8;
-  background-color: #ffffff; /* Assuming a white background based on the image */
+/* About.css */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
 }
 
-header {
-  padding: 30px 0;
-  background-color: #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+.profile-container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
 }
 
-nav ul {
-  list-style-type: none;
+.profile-sidebar {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* In your About.css */
+.profile-image {
+  /* Existing styles */
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  
+  /* New adjustments */
+  object-position: 50% 30%; /* Adjust vertical position */
+  transform: scale(0.9); /* Zoom out slightly */
+  margin: -10px; /* Compensate for zoom-out */
+}
+
+.profile-info h1 {
+  font-size: 1.8rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.profile-info h2 {
+  font-size: 1.1rem;
+  color: #4a5568;
+  margin-bottom: 1rem;
+}
+
+.social-links {
   display: flex;
   justify-content: center;
-  margin: 0;
-  padding: 0;
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
-nav ul li {
-  margin: 0 20px;
-}
-
-nav ul li a {
-  text-decoration: none;
-  color: #000;
-  font-weight: bold;
-  font-size: 18px; /* Increased font size */
-  text-transform: uppercase;
-}
-
-.profile {
-  text-align: center;
-  padding: 70px 20px;
-}
-
-.profile-picture {
-  width: 150px; /* Adjust the size as needed */
-  height: 150px; /* Adjust the size as needed */
-  object-fit: cover; /* Maintains aspect ratio while filling the box */
-  object-position: 50% 30%;  
-  border-radius: 50%; /* Makes the image circular */
-  border: 2px solid #333; /* Optional styling */
-  margin-top: 30px; /* Moves the entire circle slightly downward */
-}
-
-h1 {
-  font-size: 48px; /* Increased font size for the name */
-  margin-bottom: 20px;
-  font-weight: bold;
-}
-
-.social-icons {
-  margin: 30px 0; /* Increased margin for better spacing */
-}
-
-.social-icons a {
-  margin: 0 15px; /* Increased margin between icons */
-  color: #6366f1; /* Light blue color for social icons */
-  font-size: 28px; /* Increased icon size */
-  text-decoration: none;
-}
-
-.social-icons i {
+.social-icon {
+  font-size: 1.8rem;
+  color: #4a5568;
   transition: color 0.3s ease;
 }
 
-.social-icons a:hover i {
-  color: #4338ca;
+.social-icon:hover {
+  color: #2b6cb0;
 }
 
-p {
-  max-width: 900px; /* Increased max width for larger text blocks */
-  margin: 20px auto; /* Increased margin for spacing */
-  font-size: 20px; /* Increased font size for better readability */
-  color: #4a4a4a;
-  line-height: 2;
-  text-align: left; /* Align text to the left */
+.profile-content {
+  padding: 0 1rem;
 }
 
-p:first-of-type {
-  font-weight: bold;
-  font-size: 24px; /* Increased the font size for the first paragraph */
-  margin-top: 40px; /* Added margin at the top of the first paragraph */
+.bio-section p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #4a5568;
+  margin-bottom: 2rem;
 }
 
-.about-text {
-  max-width: 900px; /* Increased max width for larger text blocks */
-  margin: 20px auto; /* Centered and spaced out */
-  font-size: 20px; /* Adjust this to the desired size */
-  color: #4a4a4a;
-  line-height: 2;
-  text-align: left;
+.sections-container {
+  display: flex;
+  gap: 2rem;
+}
+
+.interests-section {
+  flex: 1;
+  min-width: 250px;
+}
+
+.education-section {
+  flex: 2;
+  min-width: 400px;
+}
+
+.interests-section h3,
+.education-section h3 {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.interests-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.interests-section li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: #4a5568;
+}
+
+.edu-icon {
+  color: #2b6cb0;
+  font-size: 1.5rem;
+  margin-top: 0.3rem;
+}
+/* In your About.css */
+.education-item {
+  display: flex;
+  gap: 1rem;  /* Reduced from 1.2rem */
+  margin-bottom: 1rem;  /* Reduced from 1.5rem */
+}
+
+.edu-details h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;  /* Reduced from 0.3rem */
+  color: #2c3e50;
+}
+
+.edu-details p {
+  font-size: 1rem;
+  color: #718096;
+  margin: 0;  /* Remove any default margins */
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .sections-container {
+    flex-direction: column;
+  }
+  
+  .interests-section,
+  .education-section {
+    min-width: 100%;
+  }
+}
+
+/* Add to your existing CSS */
+.institution-info a {
+  font-size: 1.2rem;
+  color: #718096;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.institution-info a:hover {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+/* Ensure the parent container is properly centered */
+.profile-info {
+  text-align: center;
+}
+
+.institution-info {
+  margin: 0 auto;
 }

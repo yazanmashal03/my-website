@@ -10,6 +10,10 @@ const Research = () => {
         title: "Gradient Descent with Random Minibatches",
         description: "This thesis explores the dynamics and convergence properties of gradient descent algorithms when integrated with random minibatches.",
         tags: ["Grade: 9/10", "Bachelor Thesis"],
+        supervisors: [
+          { name: "Prof. Johannes Schmidt-Hieber", link: "https://jschmidthieber.personalweb.utwente.nl/#" },
+          { name: "Dr. Gabriel Clara", link: "https://gclara.gitlab.io/" }
+        ],
         paperLink: "https://essay.utwente.nl/100665/",
         codeLink: "https://github.com/yazanmashal03/projects/tree/main/bachelor_thesis/src",
       },
@@ -57,7 +61,7 @@ const Research = () => {
   };
 
   const tabLabels = {
-    bachelor: "Undergraduate Thesis",
+    bachelor: "Undergraduate",
     nlp: "Natural Language Processing",
     applied_image_processing: "Applied Image Processing",
   };
@@ -91,6 +95,26 @@ const Research = () => {
             {researchItem.tags && researchItem.tags.length > 0 && (
               <p>
                 <strong>Tags:</strong> {researchItem.tags.join(', ')}
+              </p>
+            )}
+
+            {/* Supervisors */}
+            {researchItem.supervisors?.length > 0 && (
+              <p className="supervisors">
+                <strong>Supervised by:</strong>{" "}
+                {researchItem.supervisors.map((supervisor, i) => (
+                  <span key={supervisor.link}>
+                    <a
+                      href={supervisor.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="supervisor-link"
+                    >
+                      {supervisor.name}
+                    </a>
+                    {i < researchItem.supervisors.length - 1 ? ", " : ""}
+                  </span>
+                ))}
               </p>
             )}
 

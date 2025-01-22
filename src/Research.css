@@ -1,7 +1,8 @@
 /* src/pages/Research.css */
 .research-container {
     padding: 20px;
-    font-family: sans-serif;
+    max-width: 55%; /* Adjusted for left alignment */
+    margin: 0 ; /* Center the container */
   }
   
   h1 {
@@ -38,3 +39,21 @@
     border: 1px solid #ddd;
     border-radius: 4px;
   }
+
+  /* Supervisors styling */
+.supervisors {
+  margin-top: 0.5rem;
+  color: #4a5568;
+}
+
+.supervisor-link {
+  color: #2b6cb0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.supervisor-link:hover {
+  color: #1a4a8a;
+  text-decoration: underline;
+}
+

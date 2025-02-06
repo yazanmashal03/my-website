@@ -62,7 +62,13 @@ const Research = () => {
       },
     ],
     applied_image_processing: [
-      { title: "CV Project 1", description: "Description of CV project 1" }
+      { 
+        title: "Style transfer for image processing", 
+        description: "In this report, we outline our Style Transfer Project, detailing the implementation of features, contributions, and results for the Applied Image Processing course 2024/2025.",
+        tags: ["Computer Vision", "Python"],
+        paperLink: "https://drive.google.com/file/d/1c6DutNdOe7_ifEenEBA9bR5JigKbgQ_9/view?usp=sharing",
+        codeLink: "https://drive.google.com/file/d/1GnIklHuFMKDmHaqtNKw9ipK36vkBU77t/view?usp=sharing",
+      }
     ]
   };
 

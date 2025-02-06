@@ -13,7 +13,7 @@ function ResearchList() {
     },
     {
       title: "Developing a parity game GUI",
-      description: "Designing and developing a GUI to display and solve parity games for Tom van Dijk.",
+      description: "Designing and developing a GUI to display and solve parity games.",
       tags: ["Grade: 8/10", "Design Project"],
       paperLink: "https://bachelorshowcase-eemcs.apps.utwente.nl/view/4XMBs3wv", // Replace with actual link
       codeLink: "https://github.com/MikiVanousek/parity-games" // Replace with actual link

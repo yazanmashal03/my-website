@@ -70,7 +70,7 @@ function About() {
               <ul>
                 <li><FontAwesomeIcon icon={faBook} /> Improving SOTA in ML</li>
                 <li><FontAwesomeIcon icon={faBook} /> NLP Applications</li>
-                <li><FontAwesomeIcon icon={faBook} /> Privacy in ML Systems</li>
+                <li><FontAwesomeIcon icon={faBook} /> Privacy & Security in ML Systems</li>
               </ul>
             </div>
 
@@ -80,8 +80,7 @@ function About() {
               <div className="education-item">
                 <FontAwesomeIcon icon={faGraduationCap} className="edu-icon" />
                 <div className="edu-details">
-                  <h4>Ph.D. in Machine Learning (2026)</h4>
-                  <p>ETH Zürich, Switzerland</p>
+                  <h4>Ph.D. in Machine Learning (Expected 2026)</h4>
                 </div>
               </div>
               <div className="education-item">

@@ -19,10 +19,13 @@ const Research = () => {
       },
       {
         title: "Developing a Parity Game GUI",
-        description: "Designing and developing a GUI to display and solve parity games for Tom van Dijk.",
+        description: "Designing and developing a GUI to display and solve parity games.",
         tags: ["Grade: 8/10", "Design Project"],
         paperLink: "https://bachelorshowcase-eemcs.apps.utwente.nl/view/4XMBs3wv",
         codeLink: "https://github.com/MikiVanousek/parity-games",
+        supervisors: [
+          { name: "Prof. Tom van Dijk", link: "https://www.tvandijk.nl/" }
+        ]
       },
       {
         title: "Internship for imec Inc. in Leuven",
@@ -30,6 +33,9 @@ const Research = () => {
         tags: ["Grade: 9/10", "Internship"],
         paperLink: "https://drive.google.com/file/d/1pxxkhMFYWGncaZM9RqVzO3sQVQDbM8vP/view",
         codeLink: "",
+        supervisors: [
+          { name: "Alex van Oostrum", link: "https://www.linkedin.com/in/alex-van-oostrum-01860722/?originalSubdomain=nl" }
+        ]
       },
       {
         title: "Statistical Analysis of the Poverty Index",
@@ -40,7 +46,7 @@ const Research = () => {
       },
       {
         title: "Modeling the Waters of Walsoorden",
-        description: "Modeled the water levels of the Walsoorden area using the Python programming language.",
+        description: "Modeled the water levels of the Walsoorden area.",
         tags: ["Grade: 7.5/10", "Python"],
         paperLink: "https://drive.google.com/file/d/1TQw9C-T4BvVM6TWpMmMROBagTlJeUqRB/view",
         codeLink: "",

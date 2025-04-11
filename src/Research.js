@@ -52,30 +52,33 @@ const Research = () => {
         codeLink: "",
       }
     ],
-    nlp: [
+    grad: [
       {
         title: "Charactersing toxicity in Generative Large Language Models",
         description: "This paper explores the linguistic factors that might cause generative models to output toxic content. We aim to identify how prone large language models (LLMs) are to generate toxic content when prompted, along with the lexical and syntactic structures that trigger toxicity in the predefined LLMs.",
-        tags: ["Grade: 9/10", "NLP", "Research Paper"],
+        tags: ["Grade: 9/10", "Natural Language Processing"],
         paperLink: "https://drive.google.com/file/d/1aD4txp7KNLjEfj0frm9kXpeo4sIBfiJt/view?usp=sharing",
         codeLink: "https://github.com/yazanmashal03/nlp-project",
       },
-    ],
-    applied_image_processing: [
       { 
         title: "Style transfer for image processing", 
         description: "In this report, we outline our Style Transfer Project, detailing the implementation of features, contributions, and results for the Applied Image Processing course 2024/2025.",
-        tags: ["Computer Vision", "Python"],
+        tags: ["Grade: 8/10", "Computer Vision", "Python"],
         paperLink: "https://drive.google.com/file/d/1c6DutNdOe7_ifEenEBA9bR5JigKbgQ_9/view?usp=sharing",
         codeLink: "https://drive.google.com/file/d/1GnIklHuFMKDmHaqtNKw9ipK36vkBU77t/view?usp=sharing",
+      }
+    ],
+    pub: [
+      {
+        title: "To come..."
       }
     ]
   };
 
   const tabLabels = {
     bachelor: "Undergraduate",
-    nlp: "Natural Language Processing",
-    applied_image_processing: "Applied Image Processing",
+    grad: "Graduate",
+    pub: "Publications",
   };
 
   return (

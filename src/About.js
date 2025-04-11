@@ -56,9 +56,9 @@ function About() {
             <p>
               I am a <strong>MSc student in Applied Mathematics</strong> at TU Delft. 
               I am an aspiring scientist with the hopes of joining a PhD program after finishing my MSc. 
-              My research interests revolve around NLP and AI/ML. Besides technology, I'm also interested 
-              in finance & economy, fitness (running) & health, psychology, and philosophy. I enjoy reading 
-              anything and everything.
+              My research interests revolve around applied mathematics and AI/ML. Besides technology, I'm also interested 
+              in faith, finance & economy, fitness (running) & health, psychology & philosophy. I enjoy reading 
+              anything and everything. I read everything from Dostoevsky to C.S. Lewis and everything in between.
             </p>
           </div>
 
@@ -69,8 +69,7 @@ function About() {
               <h3>Research Interests</h3>
               <ul>
                 <li><FontAwesomeIcon icon={faBook} /> Improving SOTA in ML</li>
-                <li><FontAwesomeIcon icon={faBook} /> NLP Applications</li>
-                <li><FontAwesomeIcon icon={faBook} /> Privacy & Security in ML Systems</li>
+                <li><FontAwesomeIcon icon={faBook} /> Applied Mathematics in Finance & Health</li>
               </ul>
             </div>
 
@@ -80,7 +79,7 @@ function About() {
               <div className="education-item">
                 <FontAwesomeIcon icon={faGraduationCap} className="edu-icon" />
                 <div className="edu-details">
-                  <h4>Ph.D. in Machine Learning (Expected 2026)</h4>
+                  <h4>Ph.D. in Applied Mathematics (Expected 2026)</h4>
                 </div>
               </div>
               <div className="education-item">

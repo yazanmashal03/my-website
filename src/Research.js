@@ -54,16 +54,23 @@ const Research = () => {
     ],
     grad: [
       {
+        title: "NTK analysis for finite width and depth",
+        description: "This paper explores the Neural Tangent Kernel (NTK) for finite width and depth neural networks.",
+        tags: ["Grade: 9/10", "Machine Learning"],
+        paperLink: "https://drive.google.com/file/d/19KqXkUTSxfgApSLAwLrBlYemgyrPeU9m/view?usp=sharing",
+        codeLink: "https://github.com/yazanmashal03/ntk_analysis",
+      },
+      {
         title: "Charactersing toxicity in Generative Large Language Models",
         description: "This paper explores the linguistic factors that might cause generative models to output toxic content. We aim to identify how prone large language models (LLMs) are to generate toxic content when prompted, along with the lexical and syntactic structures that trigger toxicity in the predefined LLMs.",
-        tags: ["Grade: 9/10", "Natural Language Processing"],
+        tags: ["Grade: 8/10", "Natural Language Processing"],
         paperLink: "https://drive.google.com/file/d/1aD4txp7KNLjEfj0frm9kXpeo4sIBfiJt/view?usp=sharing",
         codeLink: "https://github.com/yazanmashal03/nlp-project",
       },
       { 
         title: "Style transfer for image processing", 
         description: "In this report, we outline our Style Transfer Project, detailing the implementation of features, contributions, and results for the Applied Image Processing course 2024/2025.",
-        tags: ["Grade: 8/10", "Computer Vision", "Python"],
+        tags: ["Grade: 9/10", "Computer Vision", "Python"],
         paperLink: "https://drive.google.com/file/d/1c6DutNdOe7_ifEenEBA9bR5JigKbgQ_9/view?usp=sharing",
         codeLink: "https://drive.google.com/file/d/1GnIklHuFMKDmHaqtNKw9ipK36vkBU77t/view?usp=sharing",
       }

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './Research.css'; // Optional for your custom styling
+import { Helmet } from "react-helmet";
 
 const Research = () => {
   const [activeTab, setActiveTab] = useState('bachelor');
@@ -90,6 +91,9 @@ const Research = () => {
 
   return (
     <div className="research-container">
+      <Helmet>
+        <title>Yazan Mash'Al</title>
+      </Helmet>
       <h1>Research</h1>
 
       {/* Tab Buttons */}

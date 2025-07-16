@@ -1,10 +1,14 @@
 // Now.js
 import React from "react";
 import "./Now.css";
+import { Helmet } from "react-helmet";
 
 const Now = () => {
   return (
     <div className="now-page">
+      <Helmet>
+        <title>Yazan Mash'Al</title>
+      </Helmet>
       <h1>Now</h1>
       
       <h2>In the first year of my MSc in Applied Mathematics @ Delft.</h2>

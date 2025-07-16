@@ -5,10 +5,14 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBook, faGraduationCap } from '@fortawesome/free-solid-svg-icons';
 import { faGithub, faLinkedin, faGoogleScholar } from '@fortawesome/free-brands-svg-icons';
 import { faXTwitter } from '@fortawesome/free-brands-svg-icons';
+import { Helmet } from "react-helmet";
 
 function About() {
   return (
     <div className="container">
+      <Helmet>
+        <title>Yazan Mash'Al</title>
+      </Helmet>
       <div className="profile-container">
         {/* Left Column - Profile Info */}
         <div className="profile-sidebar">
@@ -69,7 +73,7 @@ function About() {
               <h3>Research Interests</h3>
               <ul>
                 <li><FontAwesomeIcon icon={faBook} /> Improving SOTA in ML</li>
-                <li><FontAwesomeIcon icon={faBook} /> Applied Mathematics in Finance & Health</li>
+                <li><FontAwesomeIcon icon={faBook} /> Applied Mathematics in Optimization</li>
               </ul>
             </div>
 

@@ -4,7 +4,8 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import About from './About';
 import ProjectList from './ProjectList';
 import Research from './Research';
-import Now from './Now'; // Ensure file name matches case (Now.js)
+import Now from './Now';
+import Tutoring from './Tutoring';
 
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faBook, faGraduationCap } from '@fortawesome/free-solid-svg-icons';
@@ -25,6 +26,7 @@ function App() {
               <li><Link to="/projects">PROJECTS</Link></li>
               <li><a href="https://drive.google.com/file/d/1SXxs3LmhiQcj3Ci0fODxVCW88_KO1uW3/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
               <li><Link to="/research">RESEARCH</Link></li>
+              <li><Link to="/tutoring">TUTORING</Link></li>
             </ul>
           </nav>
         </header>
@@ -34,6 +36,7 @@ function App() {
             <Route path="/now" element={<Now />} />
             <Route path="/projects" element={<ProjectList />} />
             <Route path="/research" element={<Research />} />
+            <Route path="/tutoring" element={<Tutoring />} />
           </Routes>
         </main>
       </div>

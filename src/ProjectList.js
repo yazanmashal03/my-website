@@ -4,6 +4,7 @@ import './ProjectList.css';
 import querio from "./assets/querio.jpg";
 import mids from "./assets/mids.jpg";
 import first from "./assets/first-principles.png";
+import { Helmet } from "react-helmet";
 
 function ProjectList() {
   const projects = [
@@ -35,6 +36,9 @@ function ProjectList() {
 
   return (
     <div className="project-list">
+      <Helmet>
+        <title>Yazan Mash'Al</title>
+      </Helmet>
       {projects.map((project, index) => (
         <ProjectCard 
           key={index} 

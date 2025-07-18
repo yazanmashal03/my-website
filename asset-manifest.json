@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.4bf4e80e.css",
-    "main.js": "/static/js/main.c298e415.js",
+    "main.css": "/static/css/main.a3abbd87.css",
+    "main.js": "/static/js/main.c07eeee1.js",
     "static/js/453.195b869a.chunk.js": "/static/js/453.195b869a.chunk.js",
     "static/media/querio.jpg": "/static/media/querio.d87fa763e6cb28e5a3b0.jpg",
     "static/media/mids.jpg": "/static/media/mids.b4e93ef1556e8094f323.jpg",
@@ -10,18 +10,19 @@
     "static/media/first-principles.png": "/static/media/first-principles.291186cb4b1839b705ff.png",
     "static/media/fa-brands-400.ttf": "/static/media/fa-brands-400.0ff70dcbf135d859ebf3.ttf",
     "static/media/fa-solid-900.woff2": "/static/media/fa-solid-900.93f719f4d62bfa3e748c.woff2",
+    "static/media/ijmuiden.jpg": "/static/media/ijmuiden.079f23113c1a1daf59a1.jpg",
     "static/media/fa-brands-400.woff2": "/static/media/fa-brands-400.bb8d5a145e22822103fb.woff2",
     "static/media/fa-regular-400.ttf": "/static/media/fa-regular-400.17a6e1aebccdbaa39e78.ttf",
     "static/media/fa-regular-400.woff2": "/static/media/fa-regular-400.bc3722686635b5f86132.woff2",
     "static/media/fa-v4compatibility.ttf": "/static/media/fa-v4compatibility.0f6cb412603527bda691.ttf",
     "static/media/fa-v4compatibility.woff2": "/static/media/fa-v4compatibility.6cfec8414be20e2c3426.woff2",
     "index.html": "/index.html",
-    "main.4bf4e80e.css.map": "/static/css/main.4bf4e80e.css.map",
-    "main.c298e415.js.map": "/static/js/main.c298e415.js.map",
+    "main.a3abbd87.css.map": "/static/css/main.a3abbd87.css.map",
+    "main.c07eeee1.js.map": "/static/js/main.c07eeee1.js.map",
     "453.195b869a.chunk.js.map": "/static/js/453.195b869a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.4bf4e80e.css",
-    "static/js/main.c298e415.js"
+    "static/css/main.a3abbd87.css",
+    "static/js/main.c07eeee1.js"
   ]
 }

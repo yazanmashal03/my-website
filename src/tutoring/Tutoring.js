@@ -51,7 +51,7 @@ function Tutoring() {
       <Helmet>
         <title>IB & General Tutoring | Yazan Mash'Al</title>
         <meta name="description" content="Personalized tutoring in Math, Physics, Business, History, English, and Arabic by Yazan Mash'Al (BSc Mathematics & CS, MSc Applied Math). 3+ years experience. Problem-solving focused." />
-        <meta name="keywords" content="Tutoring, Mathematics, Physics, Business, History, English, Arabic, Yazan Mash'Al, UTwente, TU Delft, Applied Math, Problem Solving" />
+        <meta name="keywords" content="IB Tutoring, Tutoring, Mathematics, Physics, Business, History, English, Arabic, Yazan Mash'Al, Problem Solving, Improve grade" />
         <link rel="canonical" href="https://yazanmashal.com/tutoring" />
       </Helmet>
       <h1>Tutoring by Yazan Mash'Al</h1>

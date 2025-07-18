@@ -1,11 +1,11 @@
 import React from "react";
 import "./App.css";
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
-import About from './About';
-import ProjectList from './ProjectList';
-import Research from './Research';
-import Now from './Now';
-import Tutoring from './Tutoring';
+import About from './about/About';
+import ProjectList from './projects/ProjectList';
+import Research from './research/Research';
+import Now from './now/Now';
+import Tutoring from './tutoring/Tutoring';
 
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faBook, faGraduationCap } from '@fortawesome/free-solid-svg-icons';

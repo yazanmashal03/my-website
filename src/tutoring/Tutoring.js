@@ -55,7 +55,7 @@ function Tutoring() {
         <link rel="canonical" href="https://yazanmashal.com/tutoring" />
       </Helmet>
       <h1>Tutoring by Yazan Mash'Al</h1>
-      <p>Hi! I offer online and in-person (Delft) tutoring sessions. I have 3+ years of experience helping students excel in a variety of subjects, and I can help you reach your academic goals.</p>
+      <p>Hi! I offer online and in-person (Delft) tutoring sessions. I scored a 7 in all my subjects, resulting in a total score of 44. I have 3+ years of experience helping students excel in a variety of subjects, and I can help you reach your academic goals.</p>
       <section>
         <h3>About me</h3>
         <p>I am currently pursuing an MSc in Applied Mathematics at TU Delft (2024-2026). I hold a BSc in Mathematics & Computer Science from the University of Twente (2021-2024). Since graduating highschool, I have tutored students in all the subjects I studied at both HL and SL levels: Mathematics, Physics, Business, History, English, Arabic, and Computer Science.</p>

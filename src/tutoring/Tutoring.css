@@ -1,0 +1,147 @@
+.tutoring-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 32px 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  font-family: 'Roboto', sans-serif;
+  color: #222;
+}
+
+.tutoring-container h1 {
+  font-size: 2.0rem;
+  margin-bottom: 0.5em;
+  text-align: center;
+  font-weight: 400;
+}
+
+.tutoring-container h3 {
+  margin-top: 2em;
+  color: #3949ab;
+  font-size: 1.2rem;
+}
+
+.tutoring-container p {
+  line-height: 1.7;
+  margin: 1em 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.tutoring-container a {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+.tutoring-container a:hover {
+  text-decoration: underline;
+}
+
+.tutoring-container section {
+  margin-bottom: 1.5em;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+  margin-top: 3em;
+}
+
+.testimonials-container {
+  position: relative;
+  margin-top: 1.5em;
+}
+
+.testimonials-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #3949ab #f0f0f0;
+}
+
+.testimonials-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.testimonials-scroll::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+.testimonials-scroll::-webkit-scrollbar-thumb {
+  background: #3949ab;
+  border-radius: 4px;
+}
+
+.testimonials-scroll::-webkit-scrollbar-thumb:hover {
+  background: #303f9f;
+}
+
+.testimonial-card {
+  min-width: 280px;
+  max-width: 320px;
+  padding: 24px;
+  background: linear-gradient(135deg, #f8f9ff 0%, #e8eaff 100%);
+  border-radius: 12px;
+  border: 1px solid #e0e7ff;
+  box-shadow: 0 2px 8px rgba(57, 73, 171, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(57, 73, 171, 0.15);
+}
+
+.testimonial-stars {
+  color: #ffc107;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.testimonial-text {
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  color: #37474f;
+  font-size: 1rem;
+}
+
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.testimonial-author strong {
+  color: #3949ab;
+  font-size: 1rem;
+}
+
+.testimonial-subject {
+  color: #666;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .tutoring-container {
+    padding: 16px 4vw;
+  }
+  .tutoring-container h1 {
+    font-size: 1.4rem;
+  }
+  
+  .testimonial-card {
+    min-width: 240px;
+    padding: 20px;
+  }
+  
+  .testimonials-scroll {
+    gap: 16px;
+  }
+}

@@ -5,10 +5,18 @@ import querio from "../assets/querio.jpg";
 import mids from "../assets/mids.jpg";
 import first from "../assets/first-principles.png";
 import ijmuiden from "../assets/ijmuiden.jpg";
+import hourglass from "../assets/hourglass.jpg"
 import { Helmet } from "react-helmet";
 
 function ProjectList() {
   const projects = [
+    {
+      title: "Ijmuiden cross current estimation using machine learning ",
+      imageUrl: ijmuiden,
+      tags: ["Machine learning", "ADCP", "Delft3D"],
+      backgroundColor: "gray",
+      link: "https://github.com/yazanmashal03/ijmuiden_cross-current"
+    },
     {
       title: "Machine learning from first principles",
       description: "This repository is an inspiration from https://github.com/eriklindernoren/ML-From-Scratch, but the implementations are my own.",
@@ -30,16 +38,17 @@ function ProjectList() {
         description: "Developed in collaboration with NextSelect specific features that facilitate the day-to-day operations of MASER, one of Europe's leading chip testing companies.",
         imageUrl: mids,
         tags: ["PHP", "MYSQL", "CSS", "Docker", "HTML"],
-        backgroundColor: "gray", // make it green
+        backgroundColor: "gray",
         link: "https://mids.maser.nl/"
     },
     {
-      title: "Ijmuiden cross current estimation using machine learning ",
-      imageUrl: ijmuiden,
-      tags: ["Machine learning", "ADCP", "Delft3D"],
+      title: "Drainer",
+      description: "How much of your year is still left? This is a personal reminder to how much has passed, and how much more is left.",
+      imageUrl: hourglass,
+      tags: ["JavaScript"],
       backgroundColor: "gray",
-      link: "https://github.com/yazanmashal03/ijmuiden_cross-current"
-    }
+      link: "https://yazanmashal.com/drainer"
+  },
   ];
 
   return (

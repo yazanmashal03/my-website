@@ -6,6 +6,7 @@ import ProjectList from './projects/ProjectList';
 import Research from './research/Research';
 import Now from './now/Now';
 import Tutoring from './tutoring/Tutoring';
+import Drainer from './drainer/Drainer';
 
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faBook, faGraduationCap } from '@fortawesome/free-solid-svg-icons';
@@ -37,6 +38,7 @@ function App() {
             <Route path="/projects" element={<ProjectList />} />
             <Route path="/research" element={<Research />} />
             <Route path="/tutoring" element={<Tutoring />} />
+            <Route path="/drainer" element={<Drainer />} />
           </Routes>
         </main>
       </div>

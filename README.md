@@ -10,6 +10,8 @@ This repository contains my personal website, built with **React**. It showcases
 - **CV**: Highlights my professional and academic qualifications.  
 - **Projects**: Displays various projects I’ve worked on, including code links.  
 - **Research**: Features my research endeavors (e.g., Bachelor, NLP) along with papers and code.
+- **Tutoring**: Showcases the tutoring services I provide for the IB diploma.
+- **Sporting**: Displays my most recent runs.
 
 ---
 

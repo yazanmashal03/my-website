@@ -7,12 +7,13 @@ import Research from './research/Research';
 import Now from './now/Now';
 import Tutoring from './tutoring/Tutoring';
 import Drainer from './drainer/Drainer';
+import Sporting from './sporting/Sporting';
 
 import { library } from '@fortawesome/fontawesome-svg-core';
-import { faBook, faGraduationCap } from '@fortawesome/free-solid-svg-icons';
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faBook, faGraduationCap, faRunning, faClock, faMapMarkerAlt, faTachometerAlt, faHeart, faCalendarAlt, faSignInAlt } from '@fortawesome/free-solid-svg-icons';
+import { faGithub, faLinkedin, faStrava } from '@fortawesome/free-brands-svg-icons';
 
-library.add(faBook, faGraduationCap, faGithub, faLinkedin);
+library.add(faBook, faGraduationCap, faRunning, faClock, faMapMarkerAlt, faTachometerAlt, faHeart, faCalendarAlt, faSignInAlt, faGithub, faLinkedin, faStrava);
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
               <li><a href="https://drive.google.com/file/d/1SXxs3LmhiQcj3Ci0fODxVCW88_KO1uW3/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
               <li><Link to="/research">RESEARCH</Link></li>
               <li><Link to="/tutoring">TUTORING</Link></li>
+              <li><Link to="/sporting">SPORTING</Link></li>
             </ul>
           </nav>
         </header>
@@ -39,6 +41,7 @@ function App() {
             <Route path="/research" element={<Research />} />
             <Route path="/tutoring" element={<Tutoring />} />
             <Route path="/drainer" element={<Drainer />} />
+            <Route path="/sporting" element={<Sporting />} />
           </Routes>
         </main>
       </div>

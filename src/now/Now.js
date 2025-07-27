@@ -9,7 +9,7 @@ const Now = () => {
       <Helmet>
         <title>Yazan Mash'Al</title>
       </Helmet>
-      <h2>Now</h2>
+      <h1>Now</h1>
       <ul>
         <li>In the second year of my MSc in Applied Mathematics @ TU Delft. I am looking for interesting
           subjects to take in my last semester, an interesting thesis topic, and an interesting PhD direction to pursue.

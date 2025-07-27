@@ -5,29 +5,78 @@
     font-family: 'Roboto', sans-serif;
 }
 
-.sporting-header {
-    text-align: center;
-    margin-bottom: 50px;
+.fitness-goals {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    margin-bottom: 10px;
 }
 
-.sporting-header h1 {
-    font-size: 48px;
-    margin-bottom: 10px;
+.fitness-goals h1 {
     color: #333;
+    margin-bottom: 20px;
+    font-size: 2.0rem;
+    font-weight: 600;
+}
+
+.fitness-goals h1 sup {
+    color: #333;
+    font-weight: 600;
+    font-size: 16px;
+    margin-left: 4px;
+}
+
+.fitness-note {
+    font-size: 16px !important;
+    color: #666;
+    font-style: italic;
+    margin-top: 5px !important;
+    margin-bottom: 30px;
+    text-align: left;
+    margin-left: 10px;
+}
+
+.fitness-note sup {
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.fitness-goals h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.fitness-goals ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fitness-goals li {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 15px;
+    padding: 12px 0;
+    font-size: 16px;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
 }
 
-.sporting-header h1 svg {
-    color: #fc4c02; /* Strava orange */
+.fitness-goals li:last-child {
+    border-bottom: none;
 }
 
-.sporting-header p {
-    font-size: 20px;
-    color: #666;
-    margin: 0;
+.dot {
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #fc4c02 0%, #ff6b35 100%);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(252, 76, 2, 0.3);
 }
 
 .strava-widget {
@@ -484,12 +533,6 @@
 @media (max-width: 768px) {
     .sporting-container {
         padding: 20px 15px;
-    }
-    
-    .sporting-header h1 {
-        font-size: 36px;
-        flex-direction: column;
-        gap: 10px;
     }
     
     .widget-header {

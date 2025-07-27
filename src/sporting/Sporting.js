@@ -91,11 +91,16 @@ export default function Sporting() {
 
     return (
         <div className="sporting-container">
-            <div className="sporting-header">
-                <h1><FontAwesomeIcon icon={faRunning} /> Yazan's Running</h1>
-                <p>Tracking my running journey one run at a time</p>
+            {/* My personal fitness goals with dot points */}
+            <div className="fitness-goals">
+                <h1>My Fitness Goals<sup>†</sup></h1>
+                <ul>
+                    <li><input type="checkbox" checked={false} className="goal-checkbox" />Run a half-marathon (21km)</li>
+                    <li><input type="checkbox" checked={false} className="goal-checkbox" />Run a marathon (42km)</li>
+                    <li><input type="checkbox" checked={false} className="goal-checkbox" />Do an ironman (3.8km swim, 180.2km bike, 42.2km run)</li>
+                </ul>
             </div>
-
+            <p className="fitness-note"><sup>†</sup> These goals are only fulfilled if I participate in official events.</p>
             {latestRun && (
                 <div className="strava-widget">
                     <div className="widget-header">

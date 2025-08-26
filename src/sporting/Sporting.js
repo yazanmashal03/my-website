@@ -97,6 +97,7 @@ export default function Sporting() {
                 <ul>
                     <li><input type="checkbox" checked={false} className="goal-checkbox" />Run a half-marathon (21km)</li>
                     <li><input type="checkbox" checked={false} className="goal-checkbox" />Run a marathon (42km)</li>
+                    <li><input type="checkbox" checked={false} className="goal-checkbox" />Do an ironman 70.3 (1.9km swim, 90km bike, 21.1km run)</li>
                     <li><input type="checkbox" checked={false} className="goal-checkbox" />Do an ironman (3.8km swim, 180.2km bike, 42.2km run)</li>
                 </ul>
             </div>

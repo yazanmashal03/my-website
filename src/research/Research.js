@@ -53,7 +53,7 @@ const Research = () => {
         codeLink: "",
       }
     ],
-    grad: [
+    master: [
       {
         title: "NTK analysis for finite width and depth",
         description: "This paper explores the Neural Tangent Kernel (NTK) for finite width and depth neural networks.",
@@ -88,8 +88,8 @@ const Research = () => {
   };
 
   const tabLabels = {
-    bachelor: "Undergraduate",
-    grad: "Graduate",
+    bachelor: "Bachelor",
+    master: "Master",
     pub: "Publications",
   };
 

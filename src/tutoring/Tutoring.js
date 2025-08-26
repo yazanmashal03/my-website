@@ -1,8 +1,47 @@
-import React from "react";
+import React, { useState } from "react";
 import { Helmet } from "react-helmet";
 import "./Tutoring.css";
+import ContactForm from "./ContactForm";
 
 function Tutoring() {
+  const [selectedPackage, setSelectedPackage] = useState(null);
+  const [showContactForm, setShowContactForm] = useState(false);
+
+  const lessonPackages = [
+    {
+      id: 'beginner',
+      name: 'Beginner Package',
+      price: 100,
+      description: '2 private lessons (€50/hour)',
+      originalPrice: 100,
+      savings: null
+    },
+    {
+      id: 'starter',
+      name: 'Starter Package',
+      price: 225,
+      description: '5 private lessons (€45/hour)',
+      originalPrice: 250,
+      savings: 'Save €25'
+    },
+    {
+      id: 'standard',
+      name: 'Standard Package',
+      price: 400,
+      description: '10 private lessons (€40/hour)',
+      originalPrice: 500,
+      savings: 'Save €100'
+    },
+    {
+      id: 'premium',
+      name: 'Premium Package',
+      price: 700,
+      description: '20 private lessons (€35/hour)',
+      originalPrice: 1000,
+      savings: 'Save €300'
+    }
+  ];
+
   const testimonials = [
     {
       name: "Sarah M.",
@@ -46,6 +85,29 @@ function Tutoring() {
     return "★".repeat(rating) + "☆".repeat(5 - rating);
   };
 
+  const handlePackageSelection = (packageId) => {
+    const selected = lessonPackages.find(pkg => pkg.id === packageId);
+    setSelectedPackage(selected);
+    setShowContactForm(true);
+  };
+
+  const handleFormSubmit = async (formData, packageDetails) => {
+    // This will send the form data to your email
+    // You can use EmailJS, Formspree, or similar services
+    console.log('Form submitted:', { formData, packageDetails });
+    
+    // For now, we'll just simulate sending an email
+    // In production, you'd integrate with an email service
+    return new Promise((resolve) => {
+      setTimeout(resolve, 1000); // Simulate API call
+    });
+  };
+
+  const handleCloseForm = () => {
+    setShowContactForm(false);
+    setSelectedPackage(null);
+  };
+
   return (
     <div className="tutoring-container">
       <Helmet>
@@ -62,10 +124,36 @@ function Tutoring() {
       </section>
       <section>
         <h3>My teaching style</h3>
-        <p>I emphasize problem-solving and deep understanding in my teaching. Each session is tailored to the student's needs, focusing on breaking down complex concepts and encouraging students to solve problems independently, while providing support and guidance as needed.</p>
-        <p>Private lessons are at 40€ per hour. You can also book a 1-hour group session for 20€ per student. Book your trial lesson <a href="https://calendly.com/yazanmashal03/30min" target="_blank">here</a>.</p>
+        <p>I emphasize problem-solving and solving past-paper questions. My philosophy is that if you can solve exam questions, and feel confident about your answers, you will do well in your exams. Each session is tailored to the student's needs, focusing on breaking down complex concepts and encouraging students to solve problems independently, while providing support and guidance as needed.</p>
+        <p>Private lessons are at 50€ per hour. You can also book a 1-hour group session for 20€ per student. Book your trial lesson <a href="https://calendly.com/yazanmashal03/30min" target="_blank">here</a>.</p>
       </section>
       <section>
+      
+      <section className="packages-section">
+        <h3>Choose Your Lesson Package</h3>
+        <div className="packages-container">
+          {lessonPackages.map((pkg) => (
+            <div key={pkg.id} className="package-card">
+              {pkg.savings && <div className="savings-badge">{pkg.savings}</div>}
+              <h4>{pkg.name}</h4>
+              <div className="price-container">
+                <span className="current-price">€{pkg.price}</span>
+                {pkg.originalPrice > pkg.price && (
+                  <span className="original-price">€{pkg.originalPrice}</span>
+                )}
+              </div>
+              <p className="package-description">{pkg.description}</p>
+              <button 
+                className="book-button"
+                onClick={() => handlePackageSelection(pkg.id)}
+              >
+                {pkg.id === 'group' ? 'Book Session' : 'Purchase Package'}
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
         <h3>Contact me if you have any questions</h3>
         <p>Email: <a href="mailto:info@yazanmashal.com">info@yazanmashal.com</a></p>
       </section>
@@ -87,6 +175,15 @@ function Tutoring() {
           </div>
         </div>
       </section>
+
+      {showContactForm && (
+        <ContactForm
+          packageDetails={selectedPackage}
+          onClose={handleCloseForm}
+          onSubmit={handleFormSubmit}
+        />
+      )}
+
     </div>
   );
 }

@@ -11,34 +11,34 @@ function Tutoring() {
     {
       id: 'beginner',
       name: 'Beginner Package',
-      price: 100,
-      description: '2 private lessons (€50/hour)',
-      originalPrice: 100,
+      price: 80,
+      description: '2 private lessons (€40/hour)',
+      originalPrice: 80,
       savings: null
     },
     {
       id: 'starter',
       name: 'Starter Package',
-      price: 225,
-      description: '5 private lessons (€45/hour)',
-      originalPrice: 250,
-      savings: 'Save €25'
+      price: 200,
+      description: '5 private lessons (€40/hour)',
+      originalPrice: 200,
+      savings: null
     },
     {
       id: 'standard',
       name: 'Standard Package',
-      price: 400,
-      description: '10 private lessons (€40/hour)',
-      originalPrice: 500,
-      savings: 'Save €100'
+      price: 350,
+      description: '10 private lessons (€35/hour)',
+      originalPrice: 400,
+      savings: 'Save €50'
     },
     {
       id: 'premium',
       name: 'Premium Package',
-      price: 700,
-      description: '20 private lessons (€35/hour)',
-      originalPrice: 1000,
-      savings: 'Save €300'
+      price: 600,
+      description: '20 private lessons (€30/hour)',
+      originalPrice: 800,
+      savings: 'Save €200'
     }
   ];
 
@@ -117,15 +117,15 @@ function Tutoring() {
         <link rel="canonical" href="https://yazanmashal.com/tutoring" />
       </Helmet>
       <h1>Tutoring by Yazan Mash'Al</h1>
-      <p>Hi! I offer online and in-person (Delft) tutoring sessions. I scored a 7 in all my subjects, resulting in a total score of 44. I have 3+ years of experience helping students excel in a variety of subjects, and I can help you reach your academic goals.</p>
+      <p>Hi! I offer online tutoring lessons. I scored a 7 in all my subjects, resulting in a total score of 44. I have 3+ years of experience helping students in a variety of subjects, and I can help you reach your academic goals.</p>
       <section>
         <h3>About me</h3>
-        <p>I am currently pursuing an MSc in Applied Mathematics at TU Delft (2024-2026). I hold a BSc in Mathematics & Computer Science from the University of Twente (2021-2024). Since graduating highschool, I have tutored students in all the subjects I studied at both HL and SL levels: Mathematics, Physics, Business, History, English, Arabic, and Computer Science.</p>
+        <p>I am currently pursuing an MSc in Applied Mathematics at TU Delft (2024-2026). I hold a BSc in Mathematics & Computer Science from the University of Twente (2021-2024). After graduating highschool, I have tutored students in all the subjects I studied at both HL and SL levels: Mathematics, Physics, Business, History, English, Arabic, and Computer Science.</p>
       </section>
       <section>
         <h3>My teaching style</h3>
         <p>I emphasize problem-solving and solving past-paper questions. My philosophy is that if you can solve exam questions, and feel confident about your answers, you will do well in your exams. Each session is tailored to the student's needs, focusing on breaking down complex concepts and encouraging students to solve problems independently, while providing support and guidance as needed.</p>
-        <p>Private lessons are at 50€ per hour. You can also book a 1-hour group session for 20€ per student. Book your trial lesson <a href="https://calendly.com/yazanmashal03/30min" target="_blank">here</a>.</p>
+        <p>Private lessons are at 40€ per hour. Book your trial lesson <a href="https://calendly.com/yazanmashal03/30min" target="_blank">here</a>.</p>
       </section>
       <section>
       

@@ -15,7 +15,7 @@ function ProjectList() {
       imageUrl: ijmuiden,
       tags: ["Machine learning", "ADCP", "Delft3D"],
       backgroundColor: "gray",
-      link: "https://github.com/yazanmashal03/ijmuiden_cross-current"
+      link: "https://yazanmashal03.github.io/ijmuiden_cross-current/"
     },
     {
       title: "Machine learning from first principles",

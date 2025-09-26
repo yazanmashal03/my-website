@@ -83,12 +83,6 @@ function About() {
               <div className="education-item">
                 <FontAwesomeIcon icon={faGraduationCap} className="edu-icon" />
                 <div className="edu-details">
-                  <h4>Ph.D. in Applied Mathematics (Expected 2026)</h4>
-                </div>
-              </div>
-              <div className="education-item">
-                <FontAwesomeIcon icon={faGraduationCap} className="edu-icon" />
-                <div className="edu-details">
                   <h4>MSc Applied Mathematics (2024-Ongoing)</h4>
                   <p>Technical University of Delft, Netherlands</p>
                 </div>

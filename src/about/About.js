@@ -72,8 +72,9 @@ function About() {
             <div className="interests-section">
               <h3>Research Interests</h3>
               <ul>
-                <li><FontAwesomeIcon icon={faBook} /> Improving SOTA in ML</li>
-                <li><FontAwesomeIcon icon={faBook} /> Applied Mathematics in Optimization</li>
+                <li><FontAwesomeIcon icon={faBook} /> Causal ML</li>
+                <li><FontAwesomeIcon icon={faBook} /> Concentration Bounds</li>
+                <li><FontAwesomeIcon icon={faBook} /> Analysis of Neural Networks</li>
               </ul>
             </div>
 

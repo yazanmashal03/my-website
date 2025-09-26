@@ -15,15 +15,7 @@ const Now = () => {
           subjects to take in my last semester, an interesting thesis topic, and an interesting PhD direction to pursue.
         </li>
         <li>I am currently doing my internship at VORtech, with the Rijkswaterstaat on modelling cross-current at Ijmuiden with a neural network.</li>
-        <li>I believe that we passed peak data relevance some time ago, and that future models will draw most 
-          of their training signal from some kind of reinforcement learning or self-distillation. 
-          Look at <a href="https://github.com/deepseek-ai/DeepSeek-R1/blob/main/DeepSeek_R1.pdf" target="_blank" rel="noopener noreferrer">DeepSeek.</a></li> 
-      </ul>
-
-      <h2>Thinking about what to do next. Some ideas:</h2>
-      <ul className="now-list">
-        <li>Begin focusing on the implementation layer of my research. I love research, but I find also joy in coding, but I never did it very much. 
-          Open-source is the way to go, and learning has never been easier with AI.</li>
+        <li>I am currently looking for interesting MSc thesis topics. My interests range from causality, ML, concertration bounds, to analysis of neural networks.</li>
       </ul>
 
       <h2>Recent posts:</h2>

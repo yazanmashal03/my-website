@@ -90,7 +90,7 @@ const Research = () => {
   const tabLabels = {
     bachelor: "Bachelor",
     master: "Master",
-    pub: "Publications",
+    pub: "Papers",
   };
 
   return (

@@ -131,7 +131,7 @@ const Research = () => {
             {/* Supervisors */}
             {researchItem.supervisors?.length > 0 && (
               <p className="supervisors">
-                <strong>Supervised by:</strong>{" "}
+                <strong>Supervisors:</strong>{" "}
                 {researchItem.supervisors.map((supervisor, i) => (
                   <span key={supervisor.link}>
                     <a

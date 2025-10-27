@@ -58,7 +58,7 @@ function About() {
         <div className="profile-content">
           <div className="bio-section">
             <p>
-              I am a <strong>MSc student in Applied Mathematics</strong> at TU Delft. 
+              I am a MSc student in Applied Mathematics at TU Delft. 
               I am an aspiring scientist with the hopes of joining a PhD program after finishing my MSc. 
               My research interests revolve around applied mathematics and AI/ML. Besides technology, I'm also interested 
               in faith, finance & economy, fitness (running) & health, psychology & philosophy. I enjoy reading 

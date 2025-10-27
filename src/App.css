@@ -93,7 +93,7 @@ h1 {
   color: #4338ca;
 }
 
-p {
+.profile p {
   max-width: 800px; /* Increased max width for larger text blocks */
   margin: 20px auto; /* Increased margin for spacing */
   font-size: 20px; /* Increased font size for better readability */

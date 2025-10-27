@@ -102,7 +102,7 @@ p {
   text-align: left; /* Align text to the left */
 }
 
-p:first-of-type {
+.profile p:first-of-type {
   font-weight: bold;
   font-size: 24px; /* Increased the font size for the first paragraph */
   margin-top: 40px; /* Added margin at the top of the first paragraph */

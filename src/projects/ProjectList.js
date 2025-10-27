@@ -57,7 +57,7 @@ function ProjectList() {
       <Helmet>
         <title>Yazan Mash'Al</title>
       </Helmet>
-      <div className="project-cards-container">
+      <div className="project-items-container">
         {projects.map((project, index) => (
           <ProjectCard 
             key={index} 

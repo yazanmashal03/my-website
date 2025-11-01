@@ -6,10 +6,19 @@ import mids from "../assets/mids.jpg";
 import first from "../assets/first-principles.png";
 import ijmuiden from "../assets/ijmuiden.jpg";
 import hourglass from "../assets/hourglass.jpg"
+import euler from "../assets/euler_portrait.png";
 import { Helmet } from "react-helmet";
 
 function ProjectList() {
   const projects = [
+    {
+      title: "Project Euler",
+      description: "This is a repo where I solve Project Euler problems for fun.",
+      imageUrl: euler,
+      tags: ["Python"],
+      backgroundColor: "gray",
+      link: "https://github.com/yazanmashal03/project-euler"
+    },
     {
       title: "Ijmuiden cross current estimation using machine learning ",
       imageUrl: ijmuiden,

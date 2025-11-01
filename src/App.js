@@ -26,7 +26,7 @@ function App() {
               <li><Link to="/now">NOW</Link></li>
               <li><a href="https://medium.com/@YazanMashal" target="_blank" rel="noopener noreferrer">BLOG</a></li>
               <li><Link to="/projects">PROJECTS</Link></li>
-              <li><a href="https://drive.google.com/file/d/1SXxs3LmhiQcj3Ci0fODxVCW88_KO1uW3/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
+              <li><a href="https://drive.google.com/file/d/1G96QyNyspNXk0oSwOnwRxZuistjDoMZ2/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
               <li><Link to="/research">RESEARCH</Link></li>
               <li><Link to="/tutoring">TUTORING</Link></li>
               {/* <li><Link to="/sporting">SPORTING</Link></li> */}

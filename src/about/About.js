@@ -61,8 +61,8 @@ function About() {
               I am a MSc student in Applied Mathematics at TU Delft. 
               I am an aspiring scientist with the hopes of joining a PhD program after finishing my MSc. 
               My research interests revolve around applied mathematics and AI/ML. Besides technology, I'm also interested 
-              in faith, finance & economy, fitness (running) & health, psychology & philosophy. I enjoy reading 
-              anything and everything. I read everything from Dostoevsky to C.S. Lewis and everything in between.
+              in fitness (running), neuroscience, finance, psychology & philosophy. I enjoy reading 
+              anything and everything. I read everything from Dostoevsky to C.S. Lewis (my favorite author) and everything in between.
             </p>
           </div>
 

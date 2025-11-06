@@ -32,7 +32,7 @@ function ProjectList() {
       imageUrl: first,
       tags: ["Machine learning", "Tensorflow", "Numpy", "Pandas"],
       backgroundColor: "gray",
-      link: "https://github.com/yazanmashal03/ml_from_scratch"
+      link: "https://github.com/yazanmashal03/ml-from-first"
     },
     {
       title: "Querio",

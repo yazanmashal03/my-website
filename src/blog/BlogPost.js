@@ -1,25 +1,61 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import './BlogPost.css';
 import { Helmet } from "react-helmet";
+import TexRenderer from './TexRenderer';
 
 function BlogPost() {
   const { postId } = useParams();
+  const [post, setPost] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  // Blog posts content - you can move this to a separate file or fetch from an API
-  const blogPosts = {
-    'post-1': {
-        date: 'Aug 23, 2025',
-        title: 'On keeping an online diary',
-        content: `
-          <p>Not long ago, I started this online blog. Maybe a bit longer with this hiatus. But I am glad I did. Nobody reads it, and I can think a bit on here. It is a weird feeling, thinking pseudo-publicly, but it is quite nice for someone who thinks.</p>
-          
-          <p>Usually, I like taking a walk every day towards the end of the day and think. Think about personal circumstances, mathematical concepts, concepts from books, dilemmas, anything. And I believe it is of utmost importance today, where the world seems to be heading to a brave new world dominated by dopamine and instant gratification. From the phones in our pockets to the relationships we foster with people, everything aims to be instantaneous, have a "spark", and fuel our desire for more. Therefore, during my walks, I can disconnect, think, and preserve one of the most important human aspects: autonomy and thought.</p>
-        `,
-      }
-  };
+  useEffect(() => {
+    fetch('/blog-posts-manifest.json')
+      .then(response => response.json())
+      .then(data => {
+        const foundPost = data.find(p => p.id === postId);
+        if (foundPost) {
+          // Fetch the actual .tex content
+          fetch(`/blog-posts/${postId}.tex`)
+            .then(response => response.text())
+            .then(texContent => {
+              // Parse the content (skip metadata lines)
+              const lines = texContent.split('\n');
+              let contentStart = 0;
+              for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (!line.startsWith('%') && line.length > 0) {
+                  contentStart = i;
+                  break;
+                }
+              }
+              const content = lines.slice(contentStart).join('\n');
+              setPost({ ...foundPost, content });
+              setLoading(false);
+            })
+            .catch(error => {
+              console.error('Error loading post content:', error);
+              setLoading(false);
+            });
+        } else {
+          setLoading(false);
+        }
+      })
+      .catch(error => {
+        console.error('Error loading blog posts:', error);
+        setLoading(false);
+      });
+  }, [postId]);
 
-  const post = blogPosts[postId];
+  if (loading) {
+    return (
+      <div className="blog-post-container">
+        <div className="blog-post-content">
+          <p>Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!post) {
     return (
@@ -41,10 +77,9 @@ function BlogPost() {
         <Link to="/blog" className="back-link">← Back to Blog</Link>
         <div className="blog-post-date">{post.date}</div>
         <h1>{post.title}</h1>
-        <div 
-          className="blog-post-body"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
+        <div className="blog-post-body">
+          <TexRenderer content={post.content} />
+        </div>
       </div>
     </div>
   );

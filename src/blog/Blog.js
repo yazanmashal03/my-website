@@ -1,18 +1,35 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './Blog.css';
 import { Helmet } from "react-helmet";
 
 function Blog() {
-  // Blog posts data - you can move this to a separate file or fetch from an API
-  const blogPosts = [
-    {
-      id: 'post-1',
-      date: 'Aug 23, 2025',
-      title: 'On keeping an online diary',
-      excerpt: 'Not long ago, I started this online blog. Maybe a bit longer with this hiatus. But I am glad I did. Nobody reads it, and I can think a bit on here. It is a weird feeling, thinking pseudo-publicly, but it is quite nice for someone who thinks.',
-    },
-  ];
+  const [blogPosts, setBlogPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('/blog-posts-manifest.json')
+      .then(response => response.json())
+      .then(data => {
+        setBlogPosts(data);
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error('Error loading blog posts:', error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="blog-container">
+        <div className="blog-content">
+          <h1>Blog</h1>
+          <p>Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="blog-container">

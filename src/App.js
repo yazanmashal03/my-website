@@ -24,8 +24,8 @@ function App() {
             <ul>
               <li><Link to="/">HOME</Link></li>
               <li><Link to="/now">NOW</Link></li>
-              <li><a href="https://medium.com/@YazanMashal" target="_blank" rel="noopener noreferrer">BLOG</a></li>
-              {/* <li><Link to="/blog">BLOG</Link></li> */}
+              {/* <li><a href="https://medium.com/@YazanMashal" target="_blank" rel="noopener noreferrer">BLOG</a></li> */}
+              <li><Link to="/blog">BLOG</Link></li>
               <li><Link to="/projects">PROJECTS</Link></li>
               <li><a href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a></li>
               <li><Link to="/research">RESEARCH</Link></li>

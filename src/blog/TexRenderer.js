@@ -59,6 +59,45 @@ function TexRenderer({ content }) {
     }
   );
 
+  // \begin{figure}...\end{figure} with \caption → <figure>...</figure>
+  processedContent = processedContent.replace(
+    /\\begin\{figure\}([\s\S]*?)\\end\{figure\}/g,
+    (match, figureContent) => {
+      // Extract caption if present
+      const captionMatch = figureContent.match(/\\caption\{([^}]+)\}/);
+      const caption = captionMatch ? captionMatch[1] : '';
+      
+      // Remove caption from content before processing includegraphics
+      const contentWithoutCaption = figureContent.replace(/\\caption\{[^}]+\}/, '');
+      
+      // Process the includegraphics inside (this will be handled by the next replacement)
+      // But we need to wrap it in a figure tag
+      return `<figure style="text-align: center; margin: 1em 0;">${contentWithoutCaption.trim()}${caption ? `<figcaption style="font-style: italic; margin-top: 0.5em; color: #666;">${caption}</figcaption>` : ''}</figure>`;
+    }
+  );
+
+  // \includegraphics{path} → <img src="path" />
+  processedContent = processedContent.replace(
+    /\\includegraphics(?:\[([^\]]+)\])?\{([^}]+)\}/g,
+    (match, options, path) => {
+      // Extract width/height from options if provided (e.g., [width=0.5\textwidth])
+      let style = '';
+      if (options) {
+        const widthMatch = options.match(/width=([^,}]+)/);
+        const heightMatch = options.match(/height=([^,}]+)/);
+        if (widthMatch) {
+          style += `width: ${widthMatch[1]}; `;
+        }
+        if (heightMatch) {
+          style += `height: ${heightMatch[1]}; `;
+        }
+      }
+      // Ensure path starts with /blog-posts/ if it's a relative path
+      const imagePath = path.startsWith('/') ? path : `/blog-posts/${path}`;
+      return `<img src="${imagePath}" alt="Martingale" style="${style}" />`;
+    }
+  );
+
   // 2. Replace math with KaTeX HTML strings
   // Block math first ($$...$$)
   const blockMathRegex = /\$\$([\s\S]+?)\$\$/g;

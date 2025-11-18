@@ -1,97 +1,92 @@
 import React from 'react';
-import { BlockMath, InlineMath } from 'react-katex';
+import katex from 'katex';
 import 'katex/dist/katex.min.css';
 
 function TexRenderer({ content }) {
-  // Split content by LaTeX math blocks
-  // Supports both inline $...$ and block $$...$$ math
-  const parts = [];
-  let currentIndex = 0;
-  
-  // Match inline math: $...$ (not $$)
-  const inlineMathRegex = /(?<!\$)\$(?!\$)([^$]+)\$(?!\$)/g;
-  // Match block math: $$...$$
-  const blockMathRegex = /\$\$([^$]+)\$\$/g;
-  
-  // Find all math blocks
-  const mathBlocks = [];
-  let match;
-  
-  // Find block math first
-  while ((match = blockMathRegex.exec(content)) !== null) {
-    mathBlocks.push({
-      type: 'block',
-      start: match.index,
-      end: match.index + match[0].length,
-      content: match[1]
-    });
-  }
-  
-  // Find inline math (excluding those already in block math)
-  blockMathRegex.lastIndex = 0;
-  while ((match = inlineMathRegex.exec(content)) !== null) {
-    // Check if this match is inside a block math
-    const isInsideBlock = mathBlocks.some(block => 
-      match.index >= block.start && match.index < block.end
-    );
-    if (!isInsideBlock) {
-      mathBlocks.push({
-        type: 'inline',
-        start: match.index,
-        end: match.index + match[0].length,
-        content: match[1]
-      });
+  // 0. Remove LaTeX-style comments (lines starting with %)
+  let processedContent = content.replace(/^%.*$/gm, '').trim();
+
+  // 1. Convert some LaTeX commands to simple HTML (same as before)
+  // \section{...} → <h2>...</h2>
+  processedContent = processedContent.replace(
+    /\\section\{([^}]+)\}/g,
+    '<h2>$1</h2>'
+  );
+
+  // \subsection{...} → <h3>...</h3>
+  processedContent = processedContent.replace(
+    /\\subsection\{([^}]+)\}/g,
+    '<h3>$1</h3>'
+  );
+
+  // \emph{...} → <em>...</em>
+  processedContent = processedContent.replace(
+    /\\emph\{([^}]+)\}/g,
+    '<em>$1</em>'
+  );
+
+  // \textbf{...} → <strong>...</strong>
+  processedContent = processedContent.replace(
+    /\\textbf\{([^}]+)\}/g,
+    '<strong>$1</strong>'
+  );
+
+  // \begin{enumerate}...\end{enumerate} → <ol>...</ol>
+  processedContent = processedContent.replace(
+    /\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}/g,
+    (match, listContent) => {
+      const items = listContent
+        .split(/\\item/)
+        .filter((item) => item.trim());
+      const listItems = items
+        .map((item) => `<li>${item.trim()}</li>`)
+        .join('');
+      return `<ol>${listItems}</ol>`;
     }
-  }
-  
-  // Sort by position
-  mathBlocks.sort((a, b) => a.start - b.start);
-  
-  // Build the rendered content
-  const elements = [];
-  let lastIndex = 0;
-  
-  mathBlocks.forEach((mathBlock, idx) => {
-    // Add text before this math block
-    if (mathBlock.start > lastIndex) {
-      const text = content.substring(lastIndex, mathBlock.start);
-      if (text) {
-        elements.push(
-          <span key={`text-${idx}`} dangerouslySetInnerHTML={{ __html: text.replace(/\n/g, '<br />') }} />
-        );
-      }
+  );
+
+  // \begin{itemize}...\end{itemize} → <ul>...</ul>
+  processedContent = processedContent.replace(
+    /\\begin\{itemize\}([\s\S]*?)\\end\{itemize\}/g,
+    (match, listContent) => {
+      const items = listContent
+        .split(/\\item/)
+        .filter((item) => item.trim());
+      const listItems = items
+        .map((item) => `<li>${item.trim()}</li>`)
+        .join('');
+      return `<ul>${listItems}</ul>`;
     }
-    
-    // Add the math block
-    if (mathBlock.type === 'block') {
-      elements.push(
-        <BlockMath key={`math-${idx}`} math={mathBlock.content} />
-      );
-    } else {
-      elements.push(
-        <InlineMath key={`math-${idx}`} math={mathBlock.content} />
-      );
-    }
-    
-    lastIndex = mathBlock.end;
-  });
-  
-  // Add remaining text
-  if (lastIndex < content.length) {
-    const text = content.substring(lastIndex);
-    if (text) {
-      elements.push(
-        <span key="text-final" dangerouslySetInnerHTML={{ __html: text.replace(/\n/g, '<br />') }} />
-      );
-    }
-  }
-  
-  // If no math blocks found, just render the content
-  if (elements.length === 0) {
-    return <div dangerouslySetInnerHTML={{ __html: content.replace(/\n/g, '<br />') }} />;
-  }
-  
-  return <div>{elements}</div>;
+  );
+
+  // 2. Replace math with KaTeX HTML strings
+  // Block math first ($$...$$)
+  const blockMathRegex = /\$\$([\s\S]+?)\$\$/g;
+  processedContent = processedContent.replace(blockMathRegex, (match, math) =>
+    katex.renderToString(math.trim(), {
+      throwOnError: false,
+      displayMode: true,
+      output: 'html',
+    })
+  );
+
+  // Inline math ($...$)
+  const inlineMathRegex = /(?<!\$)\$(?!\$)([^$]+?)\$(?!\$)/g;
+  processedContent = processedContent.replace(inlineMathRegex, (match, math) =>
+    katex.renderToString(math.trim(), {
+      throwOnError: false,
+      displayMode: false,
+      output: 'html',
+    })
+  );
+
+  // 3. Render the entire processed string
+  return (
+    <div
+      style={{ whiteSpace: 'normal' }}
+      dangerouslySetInnerHTML={{ __html: processedContent }}
+    />
+  );
 }
 
 export default TexRenderer;

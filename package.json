@@ -33,7 +33,7 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "postbuild": "cp build/index.html build/404.html",
-    "process-blog": "node scripts/process-blog-posts.js"
+    "process-blogs": "node scripts/process-blog-posts.js"
   },
   "eslintConfig": {
     "extends": [

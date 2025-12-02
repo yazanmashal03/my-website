@@ -13,6 +13,9 @@ function TexRenderer({ content }) {
     '<h2>$1</h2>'
   );
 
+  processedContent = processedContent.replace(/\\newline/g, '<br>');
+  processedContent = processedContent.replace(/\\newpar/g, '<br> <br>');
+
   // \subsection{...} → <h3>...</h3>
   processedContent = processedContent.replace(
     /\\subsection\{([^}]+)\}/g,

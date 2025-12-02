@@ -11,22 +11,18 @@ A martingale is one of the most elegant and useful concepts in probability theor
 \subsection{Definition}
 
 Formally, a martingale is a sequence of random variables $\{X_n\}_{n \geq 0}$ adapted to a filtration $\{\mathcal{F}_n\}_{n \geq 0}$ such that:
-
 \begin{enumerate}
     \item $E[|X_n|] < \infty$ for all $n$ (integrability)
     \item $E[X_{n+1} \mid \mathcal{F}_n] = X_n$ for all $n$ (martingale property)
 \end{enumerate}
-
 The filtration $\mathcal{F}_n$ represents the information available up to time $n$. The martingale property says that, given all information up to time $n$, the expected value of the process at the next time step equals its current value.
 
 \section{Intuition}
 
 Think of a gambler playing a fair game. At each step, they may win or lose, but the game is fair in the sense that their expected winnings are zero. If $X_n$ represents their total wealth after $n$ rounds, then $E[X_{n+1} \mid X_0, \ldots, X_n] = X_n$. No matter what has happened so far, the expected future wealth equals the current wealth.
-
 This is different from a \emph{submartingale}, where $E[X_{n+1} \mid \mathcal{F}_n] \geq X_n$ (favorable to the player), and a \emph{supermartingale}, where $E[X_{n+1} \mid \mathcal{F}_n] \leq X_n$ (unfavorable to the player).
 
 \section{Examples}
-
 \subsection{Symmetric Random Walk}
 
 The simplest example is a symmetric random walk on the integers. Let $X_0 = 0$ and $X_n = \sum_{i=1}^n Y_i$ where each $Y_i$ is independent and takes values $\pm 1$ with probability $1/2$. Then:
@@ -71,7 +67,7 @@ Martingales appear throughout mathematics and its applications:
 
 \section{Continuous-Time Martingales}
 
-In continuous time, a martingale $\{X_t\}_{t \geq 0}$ satisfies $E[X_t \mid \mathcal{F}_s] = X_s$ for all $s \leq t$. Brownian motion is the canonical example of a continuous-time martingale. The theory becomes even richer, connecting to stochastic calculus, Itô's lemma, and stochastic differential equations.
+In continuous time, a martingale $\{X_t\}_{t \geq 0}$ satisfies $E[X_t \mid \mathcal{F}_s] = X_s$ for all $s \leq t$. Brownian motion is the typical example of a continuous-time martingale. The theory becomes even richer, connecting to stochastic calculus, Itô's lemma, and stochastic differential equations.
 
 \section{Conclusion}
 

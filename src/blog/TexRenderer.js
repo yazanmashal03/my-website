@@ -6,6 +6,18 @@ function TexRenderer({ content }) {
   // 0. Remove LaTeX-style comments (lines starting with %)
   let processedContent = content.replace(/^%.*$/gm, '').trim();
 
+  processedContent = processedContent.replace(
+    /\\begin\{verbatim\}([\s\S]*?)\\end\{verbatim\}/g,
+    (match, verbatimContent) => {
+      // Escape HTML entities to prevent interpretation as HTML
+      const escaped = verbatimContent
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return `<pre><code>${escaped}</code></pre>`;
+    }
+  );
+
   // 1. Convert some LaTeX commands to simple HTML (same as before)
   // \section{...} → <h2>...</h2>
   processedContent = processedContent.replace(

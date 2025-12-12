@@ -12,14 +12,6 @@ import { Helmet } from "react-helmet";
 function ProjectList() {
   const projects = [
     {
-      title: "Project Euler",
-      description: "This is a repo where I solve Project Euler problems for fun.",
-      imageUrl: euler,
-      tags: ["Python"],
-      backgroundColor: "gray",
-      link: "https://github.com/yazanmashal03/project-euler"
-    },
-    {
       title: "Ijmuiden cross current estimation using machine learning ",
       imageUrl: ijmuiden,
       tags: ["Machine learning", "ADCP", "Delft3D"],
@@ -49,6 +41,14 @@ function ProjectList() {
         tags: ["PHP", "MYSQL", "CSS", "Docker", "HTML"],
         backgroundColor: "gray",
         link: "https://mids.maser.nl/"
+    },
+    {
+      title: "Project Euler",
+      description: "This is a repo where I solve Project Euler problems for fun.",
+      imageUrl: euler,
+      tags: ["Python"],
+      backgroundColor: "gray",
+      link: "https://github.com/yazanmashal03/project-euler"
     },
     {
       title: "Drainer",

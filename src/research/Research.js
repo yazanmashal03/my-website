@@ -78,10 +78,10 @@ const Research = () => {
     ],
     pub: [
       {
-        title: "Randomly Weighted Gradient Descent in the Linear Model",
-        description: "We analyze the convergence of gradient descent with randomly weighted data points in a linear regression model, under a generic weighting distribution.",
-        tags:["In Progress"],
-        paperLink: "https://drive.google.com/file/d/1whUP1dsVvImxggLopBQfsVXb6rh8cCLz/view?usp=sharing",
+        title: "The Interplay of Statistics and Noisy Optimization: Learning Linear Predictors with Random Data Weights",
+        description: "We analyze gradient descent with randomly weighted data points in a linear regression model, under a generic weighting distribution.",
+        tags:["Prepring", "StatML"],
+        paperLink: "https://arxiv.org/abs/2512.10188",
         codeLink: "https://github.com/yazanmashal03/random-minibatches",
       }
     ]

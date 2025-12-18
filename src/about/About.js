@@ -71,7 +71,7 @@ function About() {
             <div className="interests-section">
               <h3>Research Interests</h3>
               <ul>
-                <li><FontAwesomeIcon icon={faBook} /> Applied Harmonic Analysis</li>
+                <li><FontAwesomeIcon icon={faBook} /> Statistical Machine Learning</li>
                 <li><FontAwesomeIcon icon={faBook} /> Concentration Inequalities</li>
                 <li><FontAwesomeIcon icon={faBook} /> Analysis of Neural Networks</li>
               </ul>

@@ -80,7 +80,7 @@ const Research = () => {
       {
         title: "The Interplay of Statistics and Noisy Optimization: Learning Linear Predictors with Random Data Weights",
         description: "We analyze gradient descent with randomly weighted data points in a linear regression model, under a generic weighting distribution.",
-        tags:["Prepring", "StatML"],
+        tags:["Preprint", "StatML"],
         paperLink: "https://arxiv.org/abs/2512.10188",
         codeLink: "https://github.com/yazanmashal03/random-minibatches",
       }
@@ -90,7 +90,7 @@ const Research = () => {
   const tabLabels = {
     bachelor: "Bachelor",
     master: "Master",
-    pub: "Papers",
+    pub: "Preprints",
   };
 
   return (

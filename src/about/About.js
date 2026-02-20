@@ -60,7 +60,7 @@ function About() {
             <p>
               I am a MSc student in Applied Mathematics at TU Delft. 
               I am an aspiring scientist with the hopes of joining a PhD program after finishing my MSc. 
-              My research interests are at the intersection of applied mathematics and machine learning. Besides technology, I'm also interested 
+              My research interests are in theoretical/applied stochastics. Besides technology, I'm also interested 
               in fitness (running), neuroscience, finance, psychology, and philosophy. I also read everything from Dostoevsky to C.S. Lewis (my favorite author) and everything in between.
             </p>
           </div>

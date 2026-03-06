@@ -1,11 +1,11 @@
 {
   "files": {
     "main.css": "/static/css/main.4aa7293d.css",
-    "main.js": "/static/js/main.3f0d5c56.js",
+    "main.js": "/static/js/main.570b80ec.js",
     "static/js/453.195b869a.chunk.js": "/static/js/453.195b869a.chunk.js",
+    "static/media/profile-picture.jpg": "/static/media/profile-picture.d056c8fc3f5b976e6180.jpg",
     "static/media/querio.jpg": "/static/media/querio.d87fa763e6cb28e5a3b0.jpg",
     "static/media/mids.jpg": "/static/media/mids.b4e93ef1556e8094f323.jpg",
-    "static/media/profile-picture.jpg": "/static/media/profile-picture.603f3804cdad074c1c1b.jpg",
     "static/media/fa-solid-900.ttf": "/static/media/fa-solid-900.07ed6d5fa32c1d54af0f.ttf",
     "static/media/first-principles.png": "/static/media/first-principles.291186cb4b1839b705ff.png",
     "static/media/fa-brands-400.ttf": "/static/media/fa-brands-400.0ff70dcbf135d859ebf3.ttf",
@@ -80,11 +80,11 @@
     "static/media/KaTeX_Size3-Regular.woff2": "/static/media/KaTeX_Size3-Regular.e1951519f6f0596f7356.woff2",
     "index.html": "/index.html",
     "main.4aa7293d.css.map": "/static/css/main.4aa7293d.css.map",
-    "main.3f0d5c56.js.map": "/static/js/main.3f0d5c56.js.map",
+    "main.570b80ec.js.map": "/static/js/main.570b80ec.js.map",
     "453.195b869a.chunk.js.map": "/static/js/453.195b869a.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.4aa7293d.css",
-    "static/js/main.3f0d5c56.js"
+    "static/js/main.570b80ec.js"
   ]
 }

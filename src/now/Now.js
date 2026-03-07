@@ -17,12 +17,6 @@ const Now = () => {
         <li>I am currently doing my internship at VORtech, with the Rijkswaterstaat on modelling cross-current at Ijmuiden with a neural network.</li>
         <li>I am currently looking for interesting MSc thesis topics. My interests range from causality, ML, concertration bounds, to analysis of neural networks.</li>
       </ul>
-
-      <h2>Recent posts:</h2>
-      <ul className="now-list">
-        <li><a href="https://yazanmashal.medium.com/why-i-am-writing-again-f02bcd0a6b31" target="_blank" rel="noopener noreferrer">Why I am writing (again)</a></li>
-        <li><a href="https://medium.com/@YazanMashal/exploring-the-infinite-the-fascinating-world-of-infinity-in-mathematics-d6e1c1209f4" target="_blank" rel="noopener noreferrer">Exploring the Infinite: The Fascinating World of Infinity in Mathematics</a></li>
-      </ul>
     </div>
   );
 };

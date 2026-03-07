@@ -20,16 +20,13 @@
 
 /* In your About.css */
 .profile-image {
-  /* Existing styles */
-  width: 200px;
-  height: 200px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
   object-fit: cover;
-  
-  /* New adjustments */
-  object-position: 50% 30%; /* Adjust vertical position */
-  transform: scale(0.9); /* Zoom out slightly */
-  margin: -10px; /* Compensate for zoom-out */
+  object-position: 50% 30%;
+  image-rendering: auto; /* Browser default for best quality */
+  -webkit-backface-visibility: hidden; /* Prevent jitter in some browsers */
 }
 
 .profile-info h1 {

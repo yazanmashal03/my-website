@@ -72,7 +72,7 @@ function About() {
               <h3>Research Interests</h3>
               <ul>
                 <li><FontAwesomeIcon icon={faBook} /> Statistical Machine Learning</li>
-                <li><FontAwesomeIcon icon={faBook} /> Concentration Inequalities</li>
+                <li><FontAwesomeIcon icon={faBook} /> Causality</li>
                 <li><FontAwesomeIcon icon={faBook} /> Analysis of Neural Networks</li>
               </ul>
             </div>

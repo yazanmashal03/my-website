@@ -59,7 +59,7 @@ function About() {
           <div className="bio-section">
             <p>
               I am a MSc student in Applied Mathematics at TU Delft. 
-              I am an aspiring scientist with the hopes of joining a PhD program after finishing my MSc. 
+              I am an aspiring scientist with the hopes of joining a PhD program after finishing my masters. 
               My research interests are in theoretical/applied stochastics. Besides technology, I'm also interested 
               in fitness (running), neuroscience, finance, psychology, and philosophy. I also read everything from Dostoevsky to C.S. Lewis (my favorite author) and everything in between.
             </p>
@@ -72,8 +72,8 @@ function About() {
               <h3>Research Interests</h3>
               <ul>
                 <li><FontAwesomeIcon icon={faBook} /> Statistical Machine Learning</li>
-                <li><FontAwesomeIcon icon={faBook} /> Causality</li>
-                <li><FontAwesomeIcon icon={faBook} /> Analysis of Neural Networks</li>
+                <li><FontAwesomeIcon icon={faBook} /> Mean-field Analysis</li>
+                <li><FontAwesomeIcon icon={faBook} /> Theory of Neural Networks</li>
               </ul>
             </div>
 

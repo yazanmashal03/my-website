@@ -55,6 +55,15 @@ const Research = () => {
     ],
     master: [
       {
+        title: "Mean Field Analysis of Dropout Neural Networks",
+        description: "This paper illustrates how neural networks can be studied via stochastic analysis, and develops approaches for addressing some of the technical challenges which arise.",
+        tags: ["Ongoing", "Master Thesis"],
+        supervisors: [
+          { name: "Prof. Frank Redig", link: "https://diamhomes.ewi.tudelft.nl/~jredig/" },
+          { name: "Dr. Anna Shalova", link: "https://sites.google.com/view/annashalova" }
+        ],
+      },
+      {
         title: "NTK analysis for finite width and depth",
         description: "This paper explores the Neural Tangent Kernel (NTK) for finite width and depth neural networks.",
         tags: ["Grade: 9/10", "Machine Learning"],

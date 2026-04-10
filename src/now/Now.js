@@ -1,22 +1,51 @@
-// Now.js
 import React from "react";
 import "./Now.css";
 import { Helmet } from "react-helmet";
 
+const items = [
+  {
+    title: "Master's final stretch",
+    description:
+      "I am in the second year of my MSc in Applied Mathematics at TU Delft and thinking carefully about my final courses, thesis direction, and long-term PhD trajectory.",
+  },
+  {
+    title: "Applied modeling work",
+    description:
+      "I am doing an internship at VORtech with Rijkswaterstaat on modeling cross-current behavior at Ijmuiden using a neural network.",
+  },
+  {
+    title: "Open questions",
+    description:
+      "Right now I am especially interested in causality, machine learning, concentration bounds, and the analysis of neural networks.",
+  },
+];
+
 const Now = () => {
   return (
-    <div className="now-page">
+    <div className="now-page page-shell">
       <Helmet>
-        <title>Yazan Mash'Al</title>
+        <title>Now | Yazan Mash'Al</title>
       </Helmet>
-      <h1>Now</h1>
-      <ul>
-        <li>In the second year of my MSc in Applied Mathematics @ TU Delft. I am looking for interesting
-          subjects to take in my last semester, an interesting thesis topic, and an interesting PhD direction to pursue.
-        </li>
-        <li>I am currently doing my internship at VORtech, with the Rijkswaterstaat on modelling cross-current at Ijmuiden with a neural network.</li>
-        <li>I am currently looking for interesting MSc thesis topics. My interests range from causality, ML, concertration bounds, to analysis of neural networks.</li>
-      </ul>
+
+      <section className="now-hero section-panel">
+        <span className="eyebrow">Now</span>
+        <h1 className="page-title">What currently has my attention.</h1>
+        <p className="page-intro">
+          This is the short version of what I am working on and thinking about at the moment.
+        </p>
+      </section>
+
+      <section className="now-stream">
+        {items.map((item, index) => (
+          <article key={item.title} className="now-card section-panel">
+            <span className="now-card__index">0{index + 1}</span>
+            <div>
+              <h2>{item.title}</h2>
+              <p>{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </section>
     </div>
   );
 };

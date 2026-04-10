@@ -1,8 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen, within } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("renders primary navigation", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  const navigation = screen.getByRole("navigation", { name: /main navigation/i });
+
+  expect(screen.getByRole("link", { name: /yazan mash'al home/i })).toBeInTheDocument();
+  expect(within(navigation).getByRole("link", { name: /^projects$/i })).toBeInTheDocument();
 });

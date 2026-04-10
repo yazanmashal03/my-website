@@ -1,171 +1,290 @@
-/* About.css */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.profile-container {
+.about-page {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
-.profile-sidebar {
-  background: #f8f9fa;
-  padding: 2rem;
-  border-radius: 10px;
-  text-align: center;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.8fr);
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
 }
 
-/* In your About.css */
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.hero__profile {
+  display: flex;
+  align-items: stretch;
+}
+
+.portrait-card {
+  width: 100%;
+  padding: 1.25rem;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 239, 0.98), rgba(243, 234, 222, 0.98)),
+    #fff;
+  border: 1px solid rgba(42, 55, 63, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.portrait-card__image-wrap {
+  aspect-ratio: 4 / 4.8;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
 .profile-image {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  image-rendering: auto; /* Browser default for best quality */
-  -webkit-backface-visibility: hidden; /* Prevent jitter in some browsers */
 }
 
-.profile-info h1 {
-  font-size: 1.8rem;
-  color: #2c3e50;
-  margin-bottom: 0.5rem;
+.portrait-card__meta h2 {
+  margin: 0.2rem 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
 }
 
-.profile-info h2 {
-  font-size: 1.1rem;
-  color: #4a5568;
-  margin-bottom: 1rem;
+.portrait-card__role,
+.portrait-card__institution {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
 }
 
 .social-links {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(42, 55, 63, 0.08);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.95);
 }
 
 .social-icon {
-  font-size: 1.8rem;
-  color: #4a5568;
-  transition: color 0.3s ease;
-}
-
-.social-icon:hover {
-  color: #2b6cb0;
-}
-
-.profile-content {
-  padding: 0 1rem;
-}
-
-.bio-section p {
   font-size: 1.1rem;
-  line-height: 1.7;
-  color: #4a5568;
-  margin-bottom: 2rem;
+  color: var(--accent-deep);
 }
 
-.sections-container {
-  display: flex;
-  gap: 2rem;
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+  gap: 1.5rem;
 }
 
-.interests-section {
-  flex: 1;
-  min-width: 250px;
+.about-grid__main,
+.stats-panel,
+.timeline-panel,
+.interest-band {
+  padding: 1.6rem;
 }
 
-.education-section {
-  flex: 2;
-  min-width: 400px;
-}
-
-.interests-section h3,
-.education-section h3 {
-  font-size: 1.4rem;
-  color: #2c3e50;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.interests-section ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.interests-section li {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
+.section-heading {
   margin-bottom: 1rem;
-  font-size: 1.1rem;
-  color: #4a5568;
 }
 
-.edu-icon {
-  color: #2b6cb0;
-  font-size: 1.5rem;
-  margin-top: 0.3rem;
+.section-heading h2 {
+  margin: 0.45rem 0 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 0.98;
 }
-/* In your About.css */
-.education-item {
+
+.about-grid__main p {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+  font-size: 1.04rem;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.focus-card {
+  padding: 1.2rem;
+  border-radius: 24px;
+  background: rgba(247, 239, 230, 0.72);
+  border: 1px solid rgba(42, 55, 63, 0.06);
+}
+
+.focus-card h3,
+.timeline-item h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.focus-card p,
+.timeline-item p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.about-grid__side {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.stats-list {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.stat-card {
+  padding: 1.15rem 1.1rem;
+  border-radius: 22px;
+  background: rgba(247, 239, 230, 0.72);
+  border: 1px solid rgba(42, 55, 63, 0.06);
+}
+
+.stat-card strong {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.stat-card span {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 800;
+}
+
+.stat-card p {
+  margin: 0.45rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.timeline-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.timeline-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 18px;
+  background: rgba(200, 95, 38, 0.12);
+  color: var(--accent-deep);
+}
+
+.timeline-item__period {
+  margin-bottom: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.interest-band {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.interest-list {
   display: flex;
-  gap: 1rem;  /* Reduced from 1.2rem */
-  margin-bottom: 1rem;  /* Reduced from 1.5rem */
+  flex-wrap: wrap;
+  gap: 0.9rem;
 }
 
-.edu-details h4 {
-  font-size: 1.1rem;
-  margin-bottom: 0.2rem;  /* Reduced from 0.3rem */
-  color: #2c3e50;
+.interest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 20px;
+  background: rgba(247, 239, 230, 0.72);
+  border: 1px solid rgba(42, 55, 63, 0.06);
+  font-weight: 700;
 }
 
-.edu-details p {
-  font-size: 1rem;
-  color: #718096;
-  margin: 0;  /* Remove any default margins */
+.interest-pill svg {
+  color: var(--teal);
 }
 
-@media (max-width: 768px) {
-  .profile-container {
+@media (max-width: 980px) {
+  .hero,
+  .about-grid {
     grid-template-columns: 1fr;
   }
-  
-  .sections-container {
+
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero,
+  .about-grid__main,
+  .stats-panel,
+  .timeline-panel,
+  .interest-band {
+    padding: 1.2rem;
+  }
+
+  .portrait-card {
+    padding: 1rem;
+  }
+
+  .hero__pills,
+  .interest-list {
     flex-direction: column;
   }
-  
-  .interests-section,
-  .education-section {
-    min-width: 100%;
-  }
-}
-
-/* Add to your existing CSS */
-.institution-info a {
-  font-size: 1.2rem;
-  color: #718096;
-  text-decoration: none;
-  transition: color 0.3s ease;
-  display: block;
-  margin-top: 0.5rem;
-}
-
-.institution-info a:hover {
-  color: #2b6cb0;
-  text-decoration: underline;
-}
-
-/* Ensure the parent container is properly centered */
-.profile-info {
-  text-align: center;
-}
-
-.institution-info {
-  margin: 0 auto;
 }

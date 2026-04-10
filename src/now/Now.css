@@ -1,67 +1,49 @@
-/* Now.css */
 .now-page {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 2rem 1rem;
-    line-height: 1.6;
-    color: #333;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.now-hero {
+  padding: 1.75rem;
+}
+
+.now-hero .page-intro {
+  max-width: 44rem;
+  margin-top: 1rem;
+}
+
+.now-stream {
+  display: grid;
+  gap: 1rem;
+}
+
+.now-card {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.4rem;
+}
+
+.now-card__index {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.8rem, 7vw, 4.4rem);
+  line-height: 0.9;
+  color: rgba(125, 52, 23, 0.55);
+}
+
+.now-card h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.now-card p {
+  margin: 0.7rem 0 0;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+}
+
+@media (max-width: 640px) {
+  .now-card {
+    grid-template-columns: 1fr;
   }
-  
-  .now-page h1 {
-    font-size: 2.0rem;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
-    color: #333;
-  }
-  
-  .now-page h2 {
-    font-size: 1.25rem;
-    margin-bottom: 1.5rem;
-    font-weight: 400;
-    color: #666;
-  }
-  
-  .now-page h3 {
-    font-size: 1.1rem;
-    margin: 1.5rem 0 1rem;
-    font-weight: 500;
-    color: #444;
-  }
-  
-  .now-list {
-    padding-left: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  
-  .now-list li {
-    margin-bottom: 0.75rem;
-    line-height: 1.5;
-  }
-  
-  .now-list em {
-    font-style: italic;
-    color: #d97706;
-  }
-  
-  /* Link styling */
-  a {
-    color: #2563eb;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s;
-  }
-  
-  a:hover {
-    border-bottom-color: currentColor;
-  }
-  
-  /* Responsive design */
-  @media (max-width: 768px) {
-    .now-page {
-      padding: 1.5rem;
-    }
-    
-    .now-page h1 {
-      font-size: 2rem;
-    }
-  }
+}

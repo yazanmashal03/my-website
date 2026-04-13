@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import profilePicture from "../assets/profile-picture.jpg";
 import "./About.css";
@@ -8,9 +8,23 @@ import { faGithub, faLinkedin, faXTwitter } from "@fortawesome/free-brands-svg-i
 import { Helmet } from "react-helmet";
 
 const hobbies = [
-  { number: "01", label: "Reading" },
-  { number: "02", label: "Language learning (Dutch)" },
-  { number: "03", label: "Running" },
+  {
+    number: "01",
+    label: "Reading",
+    accomplishment: "I read anything and everything. Ask me for my Goodreads if you are interested :)",
+  },
+  {
+    number: "02",
+    label: "Language learning (Dutch)",
+    accomplishment: "Completed up to Intermediate II (Dutch B1) with the Delftse methode.",
+  },
+  {
+    number: "03",
+    label: "Running",
+    accomplishment: "Ran the marathon here.",
+    link: "https://uitslagen.nl/uitslag?id=2025113009236",
+    linkLabel: "here",
+  },
 ];
 
 const focusAreas = [
@@ -71,6 +85,12 @@ const socialLinks = [
 ];
 
 function About() {
+  const [expandedHobby, setExpandedHobby] = useState(null);
+
+  const toggleHobby = (label) => {
+    setExpandedHobby((current) => (current === label ? null : label));
+  };
+
   return (
     <div className="about-page page-shell">
       <Helmet>
@@ -160,9 +180,40 @@ function About() {
             <span className="eyebrow">Hobbys</span>
             <div className="stats-list">
               {hobbies.map((hobby) => (
-                <div key={hobby.label} className="stat-card">
-                  <strong>{hobby.number}</strong>
-                  <span>{hobby.label}</span>
+                <div
+                  key={hobby.label}
+                  className={`stat-card stat-card--expandable${expandedHobby === hobby.label ? " is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="stat-card__button"
+                    onClick={() => toggleHobby(hobby.label)}
+                    aria-expanded={expandedHobby === hobby.label}
+                  >
+                    <div className="stat-card__summary">
+                      <strong>{hobby.number}</strong>
+                      <span>{hobby.label}</span>
+                    </div>
+                    <span className="stat-card__toggle" aria-hidden="true">
+                      {expandedHobby === hobby.label ? "−" : "+"}
+                    </span>
+                  </button>
+
+                  {expandedHobby === hobby.label && (
+                    <p className="stat-card__detail">
+                      {hobby.link ? (
+                        <>
+                          Ran the marathon{" "}
+                          <a href={hobby.link} target="_blank" rel="noopener noreferrer">
+                            {hobby.linkLabel}
+                          </a>
+                          .
+                        </>
+                      ) : (
+                        hobby.accomplishment
+                      )}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

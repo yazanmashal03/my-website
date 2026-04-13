@@ -17,7 +17,6 @@ const Drainer = () => {
       <div
         style={{
           height: '100vh',
-          width: '100vw',
           background: 'black',
           display: 'flex',
           alignItems: 'center',

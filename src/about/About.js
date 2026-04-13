@@ -3,14 +3,14 @@ import { Link } from "react-router-dom";
 import profilePicture from "../assets/profile-picture.jpg";
 import "./About.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faBook, faGraduationCap, faStar } from "@fortawesome/free-solid-svg-icons";
-import { faGithub, faLinkedin, faGoogleScholar, faXTwitter } from "@fortawesome/free-brands-svg-icons";
+import { faArrowRight, faBook, faEnvelope, faGraduationCap, faStar } from "@fortawesome/free-solid-svg-icons";
+import { faGithub, faLinkedin, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { Helmet } from "react-helmet";
 
-const profileStats = [
-  { value: "2x", label: "BSc degrees completed", detail: "Mathematics and computer science" },
-  { value: "2026", label: "MSc finish", detail: "Applied Mathematics at TU Delft" },
-  { value: "3", label: "Main themes", detail: "Stochastics, learning theory, neural networks" },
+const hobbies = [
+  { number: "01", label: "Reading" },
+  { number: "02", label: "Language learning (Dutch)" },
+  { number: "03", label: "Running" },
 ];
 
 const focusAreas = [
@@ -64,8 +64,8 @@ const socialLinks = [
     href: "https://twitter.com/yazanmashal03",
   },
   {
-    label: "Scholar",
-    icon: faGoogleScholar,
+    label: "Email",
+    icon: faEnvelope,
     href: "mailto:y.mashal@student.tudelft.nl",
   },
 ];
@@ -157,13 +157,12 @@ function About() {
 
         <div className="about-grid__side">
           <div className="stats-panel section-panel">
-            <span className="eyebrow">Snapshot</span>
+            <span className="eyebrow">Hobbys</span>
             <div className="stats-list">
-              {profileStats.map((stat) => (
-                <div key={stat.label} className="stat-card">
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                  <p>{stat.detail}</p>
+              {hobbies.map((hobby) => (
+                <div key={hobby.label} className="stat-card">
+                  <strong>{hobby.number}</strong>
+                  <span>{hobby.label}</span>
                 </div>
               ))}
             </div>

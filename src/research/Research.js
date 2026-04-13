@@ -69,7 +69,7 @@ const Research = () => {
       {
         title: "Characterising Toxicity in Generative Large Language Models",
         description: "This paper explores which lexical and syntactic structures are more likely to trigger toxic output from generative language models.",
-        tags: ["Grade: 8/10", "Natural language processing"],
+        tags: ["Grade: 8/10", "NLP"],
         paperLink: "https://drive.google.com/file/d/1aD4txp7KNLjEfj0frm9kXpeo4sIBfiJt/view?usp=sharing",
         codeLink: "https://github.com/yazanmashal03/nlp-project",
       },

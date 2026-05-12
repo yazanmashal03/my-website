@@ -61,6 +61,12 @@ const timeline = [
   },
 ];
 
+const recentNews = [
+  "01/02/2026 - Started my thesis on the meanfield analysis of dropout neural networks.",
+  "01/06/2025 - Started my internship at VORtech with a project at the Rijkswaterstaat"
+
+];
+
 const socialLinks = [
   {
     label: "GitHub",
@@ -257,6 +263,20 @@ function About() {
             <FontAwesomeIcon icon={faBook} />
             <span>Theory of neural networks</span>
           </div>
+        </div>
+      </section>
+
+      <section className="recent-news section-panel">
+        <div className="section-heading">
+          <span className="eyebrow">Recent news</span>
+          <h2>What&apos;s new</h2>
+        </div>
+        <div className="recent-news__list-wrap">
+          <ul className="recent-news__list">
+            {recentNews.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

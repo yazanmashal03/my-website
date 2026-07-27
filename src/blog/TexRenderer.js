@@ -1,6 +1,7 @@
 import React from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import { slugifyHeading } from './blogUtils';
 
 function TexRenderer({ content }) {
   // 0. Remove LaTeX-style comments (lines starting with %)
@@ -22,7 +23,7 @@ function TexRenderer({ content }) {
   // \section{...} → <h2>...</h2>
   processedContent = processedContent.replace(
     /\\section\{([^}]+)\}/g,
-    '<h2>$1</h2>'
+    (match, title) => `<h2 id="${slugifyHeading(title)}">${title}</h2>`
   );
 
   processedContent = processedContent.replace(/\\newline/g, '<br>');
@@ -31,7 +32,7 @@ function TexRenderer({ content }) {
   // \subsection{...} → <h3>...</h3>
   processedContent = processedContent.replace(
     /\\subsection\{([^}]+)\}/g,
-    '<h3>$1</h3>'
+    (match, title) => `<h3 id="${slugifyHeading(title)}">${title}</h3>`
   );
 
   // \emph{...} → <em>...</em>
@@ -137,7 +138,7 @@ function TexRenderer({ content }) {
   // 3. Render the entire processed string
   return (
     <div
-      style={{ whiteSpace: 'normal' }}
+      style={{ whiteSpace: 'pre-line' }}
       dangerouslySetInnerHTML={{ __html: processedContent }}
     />
   );

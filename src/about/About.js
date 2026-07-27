@@ -86,7 +86,7 @@ const socialLinks = [
   {
     label: "Email",
     icon: faEnvelope,
-    href: "mailto:y.mashal@student.tudelft.nl",
+    href: "mailto:yazanmashal03@gmail.com",
   },
 ];
 

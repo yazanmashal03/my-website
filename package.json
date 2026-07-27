@@ -30,7 +30,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "predeploy": "npm run build",
+    "predeploy": "npm run process-blogs && npm run build",
     "deploy": "gh-pages -d build",
     "postbuild": "cp build/index.html build/404.html",
     "process-blogs": "node scripts/process-blog-posts.js"

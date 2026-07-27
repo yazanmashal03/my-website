@@ -75,9 +75,12 @@ function AppShell() {
                 );
               })}
               <li>
-                <a href="https://substack.com/@yazanmashal" target="_blank" rel="noopener noreferrer">
+                <Link
+                  className={location.pathname.startsWith("/blog") ? "is-active" : ""}
+                  to="/blog"
+                >
                   Writing
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Writing — Yazan Mash'Al</title>
+    <link>https://yazanmashal.com/blog</link>
+    <description>Notes on mathematics, machine learning, research, and the ideas connecting them.</description>
+    <language>en</language>
+    <item>
+      <title>The Manhattan Project and the Atomic Bomb</title>
+      <link>https://yazanmashal.com/blog/manhattan</link>
+      <guid>https://yazanmashal.com/blog/manhattan</guid>
+      <pubDate>Sun, 07 Dec 2025 12:00:00 GMT</pubDate>
+      <description>The Manhattan Project and the Atomic Bomb were two of the most important events in the 20th century. But what were the ethical implications of these events?</description>
+      <category>History of science</category>
+    </item>
+    <item>
+      <title>Reinforcement learning: What is it, why is it working, and where is it going</title>
+      <link>https://yazanmashal.com/blog/reinforcement</link>
+      <guid>https://yazanmashal.com/blog/reinforcement</guid>
+      <pubDate>Tue, 02 Dec 2025 12:00:00 GMT</pubDate>
+      <description>Reinforcement learning has been the buzzword recently. But beyond the hype lies a mechanism that mirrors the way biological life actually learns.</description>
+      <category>Machine learning</category>
+    </item>
+    <item>
+      <title>On martingales</title>
+      <link>https://yazanmashal.com/blog/martingales</link>
+      <guid>https://yazanmashal.com/blog/martingales</guid>
+      <pubDate>Tue, 18 Nov 2025 12:00:00 GMT</pubDate>
+      <description>Martingales are fundamental objects in probability theory that capture the idea of a &quot;fair game&quot; and have profound applications in analysis, finance, and beyond.</description>
+      <category>Mathematics</category>
+    </item>
+  </channel>
+</rss>

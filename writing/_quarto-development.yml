@@ -1,0 +1,10 @@
+project:
+  render:
+    - index-development.qmd
+    - manhattan/index.qmd
+    - martingales/index.qmd
+    - reinforcement/index.qmd
+    - mean-field/index.qmd
+
+website:
+  draft-mode: visible

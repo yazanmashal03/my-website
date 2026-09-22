@@ -1,0 +1,28 @@
+---
+title: Writing
+description: "Explorations in mathematics, machine learning, history, and whatever sits between them. Some are polished essays; others are working notes."
+output-file: index.html
+title-block-style: none
+page-layout: full
+listing:
+  contents:
+    - manhattan/index.qmd
+    - martingales/index.qmd
+    - mean-field/index.qmd
+    - reinforcement/index.qmd
+  type: default
+  sort: "date desc"
+  fields: [date, title, description, categories]
+  date-format: "D MMMM YYYY"
+  filter-ui: true
+  sort-ui: false
+  categories: false
+---
+
+<header class="writing-hero">
+<div>
+<span class="eyebrow">Notes &amp; essays</span>
+<h1 class="writing-title">Writing</h1>
+</div>
+<p class="writing-intro">Explorations in mathematics, machine learning, history, and whatever sits between them. Some are polished essays; others are working notes.</p>
+</header>

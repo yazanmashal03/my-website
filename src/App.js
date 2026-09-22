@@ -4,10 +4,7 @@ import { BrowserRouter as Router, Route, Routes, Link, useLocation } from "react
 import About from "./about/About";
 import ProjectList from "./projects/ProjectList";
 import Research from "./research/Research";
-import Now from "./now/Now";
 import Drainer from "./drainer/Drainer";
-import Blog from "./blog/Blog";
-import BlogPost from "./blog/BlogPost";
 
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -40,7 +37,7 @@ library.add(
 
 const navigationLinks = [
   { label: "Home", to: "/" },
-  { label: "Now", to: "/now" },
+  // { label: "Now", to: "/now" },
   { label: "Projects", to: "/projects" },
   { label: "Research", to: "/research" },
 ];
@@ -75,12 +72,9 @@ function AppShell() {
                 );
               })}
               <li>
-                <Link
-                  className={location.pathname.startsWith("/blog") ? "is-active" : ""}
-                  to="/blog"
-                >
+                <a href="/blog/">
                   Writing
-                </Link>
+                </a>
               </li>
               <li>
                 <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">
@@ -95,9 +89,7 @@ function AppShell() {
       <main className="site-main">
         <Routes>
           <Route path="/" element={<About />} />
-          <Route path="/now" element={<Now />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:postId" element={<BlogPost />} />
+          {/* <Route path="/now" element={<Now />} /> */}
           <Route path="/projects" element={<ProjectList />} />
           <Route path="/research" element={<Research />} />
           <Route path="/drainer" element={<Drainer />} />

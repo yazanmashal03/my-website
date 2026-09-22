@@ -322,6 +322,10 @@
   border: 1px solid rgba(42, 55, 63, 0.06);
 }
 
+.recent-news__list-wrap--auto-height {
+  height: auto;
+}
+
 .recent-news__list {
   margin: 0;
   padding-left: 1.2rem;

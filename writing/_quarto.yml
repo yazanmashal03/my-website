@@ -1,0 +1,43 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  site-url: https://yazanmashal.com/blog
+  draft-mode: gone
+  repo-url: https://github.com/yazanmashal03/my-website
+  title: "Writing — Yazan Mash'Al"
+  search: false
+  navbar:
+    pinned: true
+    title: "Yazan Mash'Al"
+    right:
+      - text: Home
+        href: "#"
+      - text: Projects
+        href: "#"
+      - text: Research
+        href: "#"
+      - text: Writing
+        href: "#"
+      - text: CV
+        href: "#"
+
+format:
+  html:
+    theme: default
+    css: article.css
+    toc: true
+    toc-title: On this page
+    toc-depth: 3
+    smooth-scroll: true
+    html-math-method: mathjax
+    code-copy: true
+    code-overflow: wrap
+    include-before-body: _includes/header.html
+    include-after-body: _includes/footer.html
+    canonical-url: true
+
+author: "Yazan Mash'Al"
+date-format: "D MMMM YYYY"
+lang: en

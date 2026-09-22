@@ -1,0 +1,117 @@
+---
+title: "Mean-Field Analysis of Dropout Neural Networks"
+date: 2026-09-20
+description: "We study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias."
+category: Mathematics
+categories: [Mean-Field, Neural-Networks, Dropout]
+draft: true
+---
+
+Mean-field theory has been developed in order to understand large interacting particle systems, specifically where the particles are strongly coupled so that each particle affects every other particle. In order to understand the (currently) opaque training dynamics that underlie neural networks, we apply mean-field to neural networks.
+
+We study one-hidden-layer neural networks such that the output is given by
+
+$$
+g_\theta^N(x) = \frac{1}{N} \sum_{i=1}^N c^i \sigma(w^i\cdot x),
+$$
+
+where $N$ is the number of neurons. We work on a deterministic, finite data set $\mathcal D=\left\{(x_m,y_m)\right\}_{m=1}^n$, where $n$ is the number of data points. The recursive update formula for the parameter $\theta = (c^1,w^1,\ldots,c^N,w^N) \in \mathbb R^{(1+d)N}$ is given by
+
+$$
+w_{k+1}^{i,j} = w_k^{i,j} + \frac{\alpha}{Nn} \sum_{m=1}^n \left( y_m-g_{\theta_k,\eta_k}^N(x_m) \right) (1+\eta_k^i)c_k^i \sigma'(w_k^i\cdot x_m)x_m^j,
+$$ {#eq-weight-update}
+
+$$
+c_{k+1}^i = c_k^i + \frac{\alpha}{Nn} \sum_{m=1}^n \left(y_m-g_{\theta_k,\eta_k}^N(x_m)\right)(1+\eta_k^i)\sigma(w_k^i\cdot x_m).
+$$ {#eq-output-weight-update}
+
+@eq-weight-update and @eq-output-weight-update define the strongly coupled dynamics that characterises neural network training. Another defining characteristic is permutation symmetry. Specifically, let $\pi$ be a permutation. Then,
+
+$$
+\frac{1}{N} \sum_{i=1}^N c^i\sigma(w^i\cdot x) = \frac{1}{N} \sum_{i=1}^N c^{\pi(i)} \sigma(w^{\pi(i)}\cdot x),
+$$
+
+so that the network model is permutation invariant. We define the empirical measure that is going to be the central object of our analysis:
+
+$$
+\nu_k^N(dc,dw) = \frac{1}{N} \sum_{i=1}^N \delta_{\theta_k^i}(dc,dw).
+$$
+
+Since each update is of order $1/N$, it takes $O(N)$ updates to observe an order-one evolution. This motivates the rescaling
+
+$$
+\mu_t^N = \nu_{\lfloor Nt\rfloor}^N, \quad t\in[0,T].
+$$
+
+## Law of large numbers
+
+::: {#thm-law-large-numbers}
+Let $T<\infty$, and suppose that the required assumptions hold. Then, as $N\to\infty$, the empirical measure $\mu^N=(\mu_t^N)_{t\in[0,T]}$ converges in distribution in $D_E([0,T])$ to a deterministic limit measure path $\bar\mu = (\bar\mu_t)_{t\in[0,T]}$. The path $\bar\mu$ is the unique solution of the following evolution equation: for every $f\in C_b^2(\mathbb R^{1+d})$ and every $t\in[0,T]$,
+
+$$
+\langle f,\bar\mu_t\rangle = \langle f,\bar\mu_0\rangle + \int_0^t A_f(\bar\mu_s)\,ds,
+$$ {#eq-limit-evolution}
+
+where
+
+$$
+A_f(\mu) := \frac{\alpha}{n} \sum_{m=1}^{n} \left( y_m - \langle c \, \sigma(w \cdot x_m), \mu \rangle \right) \langle \sigma(w \cdot x_m) \partial_c f + c \, \sigma'(w \cdot x_m) x_m \cdot \nabla_w f, \mu \rangle.
+$$
+
+The limiting path $\bar\mu$ is continuous in the weak topology. Moreover, since the limit is deterministic, the convergence holds uniformly in probability. In particular, for every $\varepsilon>0$,
+
+$$
+\lim_{N\to\infty} \mathbb P \left( \sup_{0\le t\le T} d_E(\mu_t^N,\bar\mu_t)>\varepsilon \right) = 0.
+$$
+:::
+
+This is the culmination of a relative compactness argument, the fact that the solution concentrates on sets satisfying the PDE, and the solution being unique. It is interesting to motivate why we proved this in the weak topology. Would a stronger topology not work? Let $A_N = (\theta_1, \ldots, \theta_N)$ be the compact support.
+
+Then, we bring forth to the reader that the empirical measure is atomic, in the sense that it is made up of Dirac deltas. The limiting $\bar \mu$ admits a density. Then $\|\mu^N - \bar\mu \|_{\text{TV}} = \sup_B |\mu^N(B)-\bar\mu(B)| \geq |\mu^N(A_N)-\bar\mu(A_N)| = 1$, so it can never be zero. On the other hand, weak convergence ignores the atomic structure, and compares the average against functions. This is what matters for neural networks, because the output is in the form $\langle c\sigma, \mu \rangle$.
+
+## Fluctuations around the limit
+
+::: {#thm-martingale-limit}
+Let $T < \infty$, suppose that the required assumptions hold, and suppose that $\mu^N \Rightarrow \bar\mu$, where the limit is deterministic and continuous. Then, for every $f\in C_b^2(\mathbb R^{1+d})$,
+
+$$
+N M^N_f \Rightarrow G_f,
+$$ {#eq-martingale-convergence}
+
+in $D([0,T];\mathbb R)$, where $G_f$ is a continuous centred Gaussian martingale that satisfies $\langle G_f\rangle_t = \int_0^t \Gamma_f(\bar \mu_s)ds$.
+:::
+
+::: {#thm-predictable-bias}
+Let $T < \infty$, suppose that the required assumptions hold, and suppose that $\mu^N \Rightarrow \bar\mu$, where the limit is deterministic and continuous. Then, for every $f\in C_b^2(\mathbb R^{1+d})$, we have that
+
+$$
+\sup_{0\leq t\leq T} \left| N B_f^N(t) + \frac{\alpha V}{n}
+\sum_{m=1}^n \int_0^t \left\langle c_m^f,\bar\mu_s\right\rangle ds
+\right|
+\xrightarrow{\mathbb P}0.
+$$ {#eq-predictable-bias}
+:::
+
+## Central limit theorem
+
+::: {#thm-central-limit}
+Suppose the required assumptions hold and let $J \geq 3\lceil \frac{D}{2} \rceil + 7$. Then
+
+$$
+\Xi^N = \sqrt N(\mu^N-\bar\mu) \Rightarrow \Xi
+$$
+
+in $D\bigl([0,T];W^{-J,2}(\Theta)\bigr)$, where $\Xi$ is the unique continuous solution of
+
+$$
+\langle f,\Xi_t\rangle = \langle f,\Xi_0\rangle + \int_0^t \langle\mathcal L_s f,\Xi_s\rangle\,ds
+$$ {#eq-fluctuation-evolution}
+
+for every $f\in C_c^\infty(\Theta)$.
+:::
+
+## Discussion
+
+### Second-order fluctuations around the limit
+
+### Singular limit analysis

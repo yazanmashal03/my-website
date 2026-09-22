@@ -51,9 +51,10 @@ const Research = () => {
     ],
     master: [
       {
-        title: "Mean Field Analysis of Dropout Neural Networks",
-        description: "This paper illustrates how neural networks can be studied via stochastic analysis and develops approaches for addressing technical challenges that arise.",
-        tags: ["Ongoing", "Master thesis"],
+        title: "Mean-Field Analysis of Dropout Neural Networks",
+        description: "We study the empirical measure of the neuron parameters. Under suitable regularity and moment assumptions, we prove a law of large numbers, convergence of the fluctuations, and a central-limit theorem.",
+        tags: ["Ongoing", "Mean-Field", "Dropout Neural Networks", "Master thesis"],
+        paperLink: "https://resolver.tudelft.nl/uuid:1a8dfbea-0496-40af-9ff9-8c68e4d0d35d",
         supervisors: [
           { name: "Prof. Frank Redig", link: "https://diamhomes.ewi.tudelft.nl/~jredig/" },
           { name: "Dr. Anna Shalova", link: "https://sites.google.com/view/annashalova" },

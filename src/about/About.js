@@ -61,6 +61,13 @@ const timeline = [
   },
 ];
 
+const awards = [
+  {
+    title: "Illiad Intensive ML Program",
+    description: "Selected for the Illiad intensive machine learning program in San Francisco, with a $5,000 stipend.",
+  },
+];
+
 const recentNews = [
   "01/02/2026 - Started my thesis on the meanfield analysis of dropout neural networks.",
   "01/06/2025 - Started my internship at VORtech with a project at the Rijkswaterstaat"
@@ -266,12 +273,26 @@ function About() {
         </div>
       </section>
 
+      <section className="recent-news section-panel" aria-labelledby="awards-heading">
+        <div className="section-heading">
+          <span className="eyebrow">Recognition</span>
+          <h2 id="awards-heading">Awards</h2>
+        </div>
+        <div className="recent-news__list-wrap recent-news__list-wrap--auto-height">
+          <ul className="recent-news__list">
+            {awards.map((award) => (
+              <li key={award.title}>{award.description}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="recent-news section-panel">
         <div className="section-heading">
           <span className="eyebrow">Recent news</span>
           <h2>What&apos;s new</h2>
         </div>
-        <div className="recent-news__list-wrap">
+        <div className="recent-news__list-wrap recent-news__list-wrap--auto-height">
           <ul className="recent-news__list">
             {recentNews.map((item) => (
               <li key={item}>{item}</li>

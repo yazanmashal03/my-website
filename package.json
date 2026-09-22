@@ -14,13 +14,10 @@
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
-    "katex": "^0.16.25",
-    "marked": "^15.0.12",
     "node-fetch": "^3.3.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-helmet": "^6.1.0",
-    "react-katex": "^3.1.0",
     "react-router-dom": "^6.26.1",
     "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
@@ -30,10 +27,14 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "predeploy": "npm run process-blogs && npm run build",
+    "predeploy": "npm run build:cv && npm run build",
+    "build:cv": "node scripts/build-cv.js",
     "deploy": "gh-pages -d build",
     "postbuild": "cp build/index.html build/404.html",
-    "process-blogs": "node scripts/process-blog-posts.js"
+    "build:writing": "node scripts/build-writing.js",
+    "writing:watch": "node scripts/build-writing.js --watch",
+    "prebuild": "npm run build:writing",
+    "dev": "run-p start writing:watch"
   },
   "eslintConfig": {
     "extends": [

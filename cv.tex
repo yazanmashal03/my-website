@@ -1,0 +1,145 @@
+% Edit this file, then run npm run build:cv to preview public/cv.pdf.
+% npm run deploy also compiles this file before building the website.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{graphicx}
+
+\definecolor{accent}{HTML}{294C56}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Yazan Mash'Al - CV},pdfauthor={Yazan Mash'Al}}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=1.2em,topsep=3pt,itemsep=2pt,parsep=0pt}
+
+% Shared section and entry formatting keeps both columns aligned.
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{12pt}
+  {\large\bfseries\color{accent}\strut #1}\par\nobreak
+  \vspace{2pt}\hrule\vspace{6pt}}
+\newcommand{\cventry}[3]{%
+  {\bfseries #1}\par\nobreak
+  #2\par\nobreak
+  {\small\color{accent} #3}\par\nobreak}
+
+\begin{document}
+\begin{minipage}[t]{0.78\textwidth}
+\vspace{0pt}\raggedright
+{\LARGE\bfseries Yazan Mash'Al}\par
+{\large Applied Mathematics}\par
+\href{https://github.com/yazanmashal03}{GitHub}
+\quad\href{https://www.linkedin.com/in/yazan-mash-al-236a88220/}{LinkedIn}
+\quad\href{https://yazanmashal.com}{yazanmashal.com}
+
+\medskip
+I am an aspiring scientist hoping to join a PhD program at the intersection of
+machine learning and mathematics. I am also interested in running, neuroscience,
+psychology, and philosophy. I read everything from Dostoevsky to C.S. Lewis.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.18\textwidth}
+\vspace{0pt}\raggedleft
+\includegraphics[width=\linewidth,height=3.8cm,keepaspectratio]{src/assets/profile-picture.jpg}
+\end{minipage}
+\par
+
+\medskip
+\begin{minipage}[t]{0.33\textwidth}
+\vspace{0pt}\raggedright
+\cvsection{Education}
+\textbf{MSc Applied Mathematics}
+\begin{itemize}
+  \item Nov 2024 -- Sep 2026
+  \item Average grade: 8.2/10
+  \item Delft, Netherlands
+\end{itemize}
+
+\medskip
+\textbf{Double BSc Applied Mathematics \& Computer Science}
+\begin{itemize}
+  \item Sep 2021 -- Nov 2024
+  \item Top 10, Average grade: 7.9/10
+  \item Enschede, Netherlands
+\end{itemize}
+
+\medskip
+\textbf{International Baccalaureate}
+\begin{itemize}
+  \item Sep 2019 -- Jul 2021
+  \item Top 1\%, Grade: 44/45
+  \item Dubai, United Arab Emirates
+\end{itemize}
+
+\cvsection{Certifications}
+\begin{itemize}
+  \item Negotiation Project Twente
+\end{itemize}
+
+\cvsection{Skills}
+\begin{itemize}
+  \item Python
+  \item Java
+  \item Git
+  \item PyTorch
+  \item JAX
+  \item \LaTeX
+\end{itemize}
+
+\cvsection{Languages}
+\begin{itemize}
+  \item English (C2)
+  \item Arabic (C2)
+  \item Romanian (C2)
+  \item Dutch (B1)
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}\raggedright
+\cvsection{Work Experience}
+\cventry{Machine Learning Intern}{VORtech \& Rijkswaterstaat}{Jun 2025 -- Aug 2025}
+Developed a machine learning model that uses ADCP measurements to improve upon
+a legacy neural network.
+\href{https://yazanmashal03.github.io/ijmuiden_cross-current/}{View project.}
+
+\medskip
+\cventry{Junior Software Developer \& Intern}{NextSelect \& imec}{May 2023 -- Apr 2024}
+Developed web applications and hosting services for clients including imec and
+Eurofins MASER. Co-developed a stock management system for full turnkey (FTK)
+projects at imec.
+
+\cvsection{Teaching}
+\cventry{Teaching Assistant}{Delft University of Technology}{Jan 2026 -- Jun 2026}
+Applied Mathematics TA at TU Delft. Teaching experience includes Calculus I,
+Analysis 3, and Machine Learning.
+
+\medskip
+\cventry{Teaching Assistant}{University of Twente}{Apr 2023 -- Nov 2023}
+Guided students during tutorials and graded homework and assignments for
+Data \& Information, Operating Systems, and Project Graph Isomorphism.
+
+\cvsection{Publications}
+\subsection*{Preprints}
+\textbf{The Interplay of Statistics and Noisy Optimization: Learning Linear
+Predictors with Random Data Weights}\par
+\href{https://www.yazanmashal.com/research}{View research.}
+
+\cvsection{Awards}
+% Add further awards here, using the same title and paragraph layout.
+\textbf{2026 \quad Illiad Intensive ML Program}\par
+{\leftskip=3.8em
+Selected for the Illiad intensive machine learning program in San Francisco,
+with a \$5,000 stipend.\par}
+
+\medskip
+\textbf{2021 \quad AIS Mathematics Award}\par
+
+\medskip
+\textbf{2021 \quad AIS Physics Award}
+\end{minipage}
+\end{document}

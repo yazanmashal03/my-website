@@ -21,3 +21,62 @@ This repository contains my personal website, built with **React**. It showcases
    ```bash
    git clone https://github.com/yazanmashal03/my-website.git
    cd my-website
+   ```
+
+## Writing and previewing essays
+
+Run the local writing environment:
+
+```bash
+npm run dev
+```
+
+This requires [Quarto](https://quarto.org/docs/get-started/) to be installed
+(`brew install --cask quarto` on macOS).
+Then open `http://localhost:3000/blog` and edit a `.qmd` file under `writing/`.
+Saving it rerenders the articles and refreshes the writing index; it does not
+publish anything.
+
+Documents with `draft: true` appear while `npm run dev` is running. They are
+labelled as drafts and excluded from production builds and the RSS feed. Change
+the value to `false` when the article is ready to publish.
+
+Create `writing/my-essay/index.qmd` with YAML metadata at the top:
+
+```markdown
+---
+title: "Essay title"
+date: 2026-08-20
+description: "A short description shown on the writing page."
+category: Mathematics
+categories: [Probability, Learning]
+draft: true
+---
+
+Your essay starts here.
+```
+
+The directory name becomes its URL. This example is previewed at
+`http://localhost:3000/blog/my-essay/`. Quarto supports labels such as
+`{#eq-example}` after display equations and references such as `@eq-example`.
+Run `npm run deploy` only when you are ready to publish.
+
+## Updating the CV
+
+Edit `cv.tex` in the project root. It contains the CV content and shared layout
+commands, including the Awards section. Escape LaTeX special characters such as
+`\&`, `\%`, and `\$` in your text.
+
+Preview your changes by running:
+
+```bash
+npm run build:cv
+```
+
+Open `public/cv.pdf` to review the result. The compiler requires `pdflatex` on
+your PATH (provided by MacTeX or TeX Live; already installed on this machine).
+
+`npm run deploy` automatically compiles the CV before building and publishing
+the website. Compilation errors or overflowing content stop deployment and
+leave the last successful PDF intact. Keep both `cv.tex` and `public/cv.pdf` in
+version control. The site's CV link remains `/cv.pdf`.

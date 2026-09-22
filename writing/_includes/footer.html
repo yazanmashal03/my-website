@@ -1,0 +1,26 @@
+</div>
+<script>
+  document.querySelectorAll('[data-root-href]').forEach(function (element) {
+    element.setAttribute('href', element.dataset.rootHref);
+  });
+  const siteRoutes = {
+    Home: '/',
+    Projects: '/projects',
+    Research: '/research',
+    Writing: '/blog/',
+    CV: '/cv.pdf'
+  };
+  document.querySelectorAll('.navbar .nav-link').forEach(function (element) {
+    const label = element.textContent.trim();
+    if (siteRoutes[label]) element.setAttribute('href', siteRoutes[label]);
+  });
+  const brand = document.querySelector('.navbar-brand');
+  if (brand) brand.setAttribute('href', '/');
+  document.querySelectorAll('.quarto-listing a[href$="/index.html"]').forEach(function (element) {
+    const match = element.getAttribute('href').match(/(?:\.\/)?([^/]+)\/index\.html$/);
+    if (match) element.setAttribute('href', `/blog/${match[1]}/`);
+  });
+  document.querySelectorAll('.quarto-title-meta-heading').forEach(function (element) {
+    if (element.textContent.trim() === 'Published') element.textContent = 'Published';
+  });
+</script>

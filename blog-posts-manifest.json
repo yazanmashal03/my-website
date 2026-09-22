@@ -2,7 +2,7 @@
   {
     "id": "manhattan",
     "title": "The Manhattan Project and the Atomic Bomb",
-    "date": "Dec 07, 2025",
+    "date": "2025-12-07",
     "excerpt": "The Manhattan Project and the Atomic Bomb were two of the most important events in the 20th century. But what were the ethical implications of these events?",
     "category": "History of science",
     "tags": [
@@ -12,12 +12,13 @@
     ],
     "isoDate": "2025-12-07",
     "wordCount": 236,
-    "readingTime": 2
+    "readingTime": 2,
+    "url": "/blog/manhattan/"
   },
   {
     "id": "reinforcement",
     "title": "Reinforcement learning: What is it, why is it working, and where is it going",
-    "date": "Dec 02, 2025",
+    "date": "2025-12-02",
     "excerpt": "Reinforcement learning has been the buzzword recently. But beyond the hype lies a mechanism that mirrors the way biological life actually learns.",
     "category": "Machine learning",
     "tags": [
@@ -26,14 +27,15 @@
       "Exposition"
     ],
     "isoDate": "2025-12-02",
-    "wordCount": 814,
-    "readingTime": 4
+    "wordCount": 731,
+    "readingTime": 4,
+    "url": "/blog/reinforcement/"
   },
   {
     "id": "martingales",
     "title": "On martingales",
-    "date": "Nov 18, 2025",
-    "excerpt": "Martingales are fundamental objects in probability theory that capture the idea of a \"fair game\" and have profound applications in analysis, finance, and beyond.",
+    "date": "2025-11-18",
+    "excerpt": "Martingales are fundamental objects in probability theory that capture the idea of a fair game and have profound applications in analysis, finance, and beyond.",
     "category": "Mathematics",
     "tags": [
       "Probability",
@@ -41,7 +43,8 @@
       "Exposition"
     ],
     "isoDate": "2025-11-18",
-    "wordCount": 671,
-    "readingTime": 4
+    "wordCount": 572,
+    "readingTime": 3,
+    "url": "/blog/martingales/"
   }
 ]

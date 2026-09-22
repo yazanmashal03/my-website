@@ -1,0 +1,100 @@
+[
+  {
+    "objectID": "reinforcement/index.html#what-is-reinforcement-learning",
+    "href": "reinforcement/index.html#what-is-reinforcement-learning",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "What is reinforcement learning?",
+    "text": "What is reinforcement learning?\nThis intuition is the product of Reinforcement Learning (RL). Unlike Supervised Learning, where a machine is fed labeled examples (like a student memorizing a textbook), RL is equivalent to a child learning to walk. There is no textbook. There is only an Agent, an Environment, and a Reward.\n\nThe Definition\nFormally, the process is defined as a Markov Decision Process (MDP). At every time step \\(t\\), the agent observes a state \\(S_t\\), takes an action \\(A_t\\), and receives a scalar reward \\(R_{t+1}\\) and a new state \\(S_{t+1}\\). The goal is not to maximize the immediate reward, but the expected cumulative future return, denoted as \\(G_t\\):\n\\[\nG_t = R_{t+1} + \\gamma R_{t+2} + \\gamma^2 R_{t+3} + \\dots = \\sum_{k=0}^{\\infty} \\gamma^k R_{t+k+1}\n\\tag{1}\\]\nHere, \\(\\gamma \\in [0, 1]\\) is the discount factor, which determines how much the agent cares about the future versus the present. AlphaGo learned that Move 37, while looking weak in the immediate state (\\(t\\)), maximized the return in Equation 1 a hundred moves later.\n\n\nCode Example: Q-Learning\nThe simplest form of learning this behavior is Q-Learning, where the agent maintains a table of values estimating the quality of an action in a given state.\n# A simplified view of the Q-learning update rule\ndef update_q_table(state, action, reward, next_state):\n    # Predict current value\n    current_q = q_table[state][action]\n\n    # Estimate maximum future value\n    max_future_q = max(q_table[next_state])\n\n    # Bellman Equation Update\n    new_q = (1 - alpha) * current_q + alpha * (reward + gamma * max_future_q)\n\n    q_table[state][action] = new_q"
+  },
+  {
+    "objectID": "reinforcement/index.html#why-has-it-been-so-successful",
+    "href": "reinforcement/index.html#why-has-it-been-so-successful",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "Why has it been so successful?",
+    "text": "Why has it been so successful?\nReinforcement Learning is not new; the mathematical foundations were laid in the 1980s. Why, then, are we only now seeing it conquer Go, Dota 2, and protein folding? The success comes down to the collision of three factors.\n\nThe Bitter Lesson\nComputer scientist Rich Sutton famously coined “The Bitter Lesson”: we have learned that trying to build human knowledge into AI (hand-coding how a Knight should move) ultimately fails. The only thing that scales is search and learning. We stopped trying to teach the machine how to play and simply gave it the goal and the compute to figure it out itself.\n\n\nDeep Learning and Simulation\nClassic RL was limited to simple spreadsheets (tables) of states. But the real world is too complex for a spreadsheet. By combining RL with Deep Neural Networks, we created Deep Reinforcement Learning. We can now simulate physics at lightning speeds, allowing an agent to live through 10,000 lifetimes of trial and error in a single day of training."
+  },
+  {
+    "objectID": "reinforcement/index.html#where-are-we-going-from-here",
+    "href": "reinforcement/index.html#where-are-we-going-from-here",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "Where are we going from here?",
+    "text": "Where are we going from here?\nWe are currently witnessing RL break out of the “toy world” of games and into the fabric of general intelligence.\n\nReasoning (System 2)\nThe most exciting frontier is the application of RL to “thinking” itself. Large Language Models (LLMs) initially just predicted the next word. But models like OpenAI’s o1 are now trained using RL to “think” before they answer. Just as AlphaGo simulated future moves on a board, these new models simulate “chains of thought,” exploring different reasoning paths to converge on the correct answer.\n\n\nRLHF: Aligning the Alien\nFurthermore, RL is the safety rail that keeps modern AI usable. Reinforcement Learning from Human Feedback (RLHF) uses humans as the reward function, giving a “thumbs up” or “thumbs down” to model responses."
+  },
+  {
+    "objectID": "reinforcement/index.html#conclusion",
+    "href": "reinforcement/index.html#conclusion",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "Conclusion",
+    "text": "Conclusion\nVon Neumann wondered if a machine could ever mimic the complexity of the brain. He didn’t live to see Move 37, but he would have recognized the mathematics behind it. We are moving toward a future where intelligence is not programmed, but grown—cultivated through the simple, evolutionary pressure of maximizing a reward in an increasingly complex environment."
+  },
+  {
+    "objectID": "manhattan/index.html#background-and-those-involved",
+    "href": "manhattan/index.html#background-and-those-involved",
+    "title": "The Manhattan Project and the Atomic Bomb",
+    "section": "Background and those involved",
+    "text": "Background and those involved\nThe Manhattan Project was a research project that undertook the development of the atomic bomb during World War II. The project was led by the United States, specifically by the Army Corps of Engineers at Los Alamos.\nThe project was initiated in 1942, and the project was led by Robert Oppenheimer, who was the scientific director of the project. To add to that, we have General Leslie Groves. He was the military director who actually built the facilities, managed the budget, and kept the project moving. It was a partnership between the military and science."
+  },
+  {
+    "objectID": "manhattan/index.html#gadget-little-boy-fat-man",
+    "href": "manhattan/index.html#gadget-little-boy-fat-man",
+    "title": "The Manhattan Project and the Atomic Bomb",
+    "section": "Gadget, Little Boy, Fat Man",
+    "text": "Gadget, Little Boy, Fat Man\nThe first atomic bomb was called Gadget. It was detonated on July 16, 1945, at the Trinity Site in New Mexico. The bomb was a 15-kiloton device, and it was the first atomic bomb to be detonated.\nThe second atomic bomb was called Little Boy. It was detonated on August 6, 1945, at the city of Hiroshima in Japan. The bomb was a 13-kiloton device, and it was the first atomic bomb to be used in a war.\nThe third atomic bomb was called Fat Man. It was detonated on August 9, 1945, at the city of Nagasaki in Japan. The bomb was a 21-kiloton device, and it was the first atomic bomb to be used in a war."
+  },
+  {
+    "objectID": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
+    "href": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
+    "title": "The Manhattan Project and the Atomic Bomb",
+    "section": "The ethical considerations: points for and against the use of the atomic bomb",
+    "text": "The ethical considerations: points for and against the use of the atomic bomb"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Writing",
+    "section": "",
+    "text": "← All writing\n\n\n\nYazan Mash’Al\n\n\n\n\n\n\nNotes & essays\n\nWriting\n\n\n\nExplorations in mathematics, machine learning, history, and whatever sits between them. Some are polished essays; others are working notes.\n\n\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\nThe Manhattan Project and the Atomic Bomb\n\n\n\nEthics\n\nPhysics\n\nHistory\n\n\n\nThe Manhattan Project and the Atomic Bomb were two of the most important events in the 20th century. But what were the ethical implications of these events?\n\n\n\n\n\n7 December 2025\n\n\n\n\n\n\n\nReinforcement learning: What is it, why is it working, and where is it going\n\n\n\nReinforcement learning\n\nArtificial intelligence\n\nExposition\n\n\n\nReinforcement learning has been the buzzword recently. But beyond the hype lies a mechanism that mirrors the way biological life actually learns.\n\n\n\n\n\n2 December 2025\n\n\n\n\n\n\n\nOn martingales\n\n\n\nProbability\n\nMartingales\n\nExposition\n\n\n\nMartingales are fundamental objects in probability theory that capture the idea of a fair game and have profound applications in analysis, finance, and beyond.\n\n\n\n\n\n18 November 2025\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "martingales/index.html#intuition",
+    "href": "martingales/index.html#intuition",
+    "title": "On martingales",
+    "section": "Intuition",
+    "text": "Intuition\nThink of a gambler playing a fair game. At each step, they may win or lose, but the game is fair in the sense that their expected winnings are zero. If \\(X_n\\) represents their total wealth after \\(n\\) rounds, then \\(E[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n\\). No matter what has happened so far, the expected future wealth equals the current wealth.\nThis is different from a submartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\geq X_n\\) (favorable to the player), and a supermartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\leq X_n\\) (unfavorable to the player)."
+  },
+  {
+    "objectID": "martingales/index.html#examples",
+    "href": "martingales/index.html#examples",
+    "title": "On martingales",
+    "section": "Examples",
+    "text": "Examples\n\nSymmetric Random Walk\nThe simplest example is a symmetric random walk on the integers. Let \\(X_0 = 0\\) and \\(X_n = \\sum_{i=1}^n Y_i\\) where each \\(Y_i\\) is independent and takes values \\(\\pm 1\\) with probability \\(1/2\\). Then:\n\\[\nE[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n + E[Y_{n+1}] = X_n + 0 = X_n\n\\tag{1}\\]\nEquation Equation 1 shows that the process is a martingale.\n\n\nPartial Sums of Zero-Mean Random Variables\nMore generally, if \\(\\{Y_n\\}\\) is a sequence of independent random variables with \\(E[Y_n] = 0\\) for all \\(n\\), then \\(X_n = \\sum_{i=1}^n Y_i\\) (with \\(X_0 = 0\\)) is a martingale.\n\n\nDoob Martingale\nGiven a random variable \\(X\\) and a filtration \\(\\{\\mathcal{F}_n\\}\\), the sequence \\(M_n = E[X \\mid \\mathcal{F}_n]\\) is a martingale. This captures how our best estimate of \\(X\\) evolves as we gain more information."
+  },
+  {
+    "objectID": "martingales/index.html#key-properties",
+    "href": "martingales/index.html#key-properties",
+    "title": "On martingales",
+    "section": "Key Properties",
+    "text": "Key Properties\nMartingales have remarkable properties that make them powerful tools:\n\nOptional Stopping Theorem: Under certain conditions, if \\(T\\) is a stopping time, then \\(E[X_T] = E[X_0]\\). This formalizes the idea that you cannot beat a fair game, even with a clever stopping strategy.\nMartingale Convergence Theorem: Under boundedness conditions, martingales converge almost surely. This is a cornerstone of modern probability theory.\nDoob’s Inequalities: These provide powerful bounds on the maximum of a martingale, generalizing Kolmogorov’s inequality."
+  },
+  {
+    "objectID": "martingales/index.html#applications",
+    "href": "martingales/index.html#applications",
+    "title": "On martingales",
+    "section": "Applications",
+    "text": "Applications\nMartingales appear throughout mathematics and its applications:\n\nFinance: In mathematical finance, the fundamental theorem of asset pricing states that a market is arbitrage-free if and only if there exists an equivalent martingale measure. This connects martingales to option pricing and risk management.\nAnalysis: Martingales provide a unified framework for understanding convergence in various function spaces, leading to powerful results in harmonic analysis and potential theory.\nStatistics: Martingale methods are central to sequential analysis, survival analysis, and the theory of estimating equations.\nCombinatorics: The method of bounded differences uses martingale concentration inequalities to prove sharp bounds on the deviation of random combinatorial quantities."
+  },
+  {
+    "objectID": "martingales/index.html#continuous-time-martingales",
+    "href": "martingales/index.html#continuous-time-martingales",
+    "title": "On martingales",
+    "section": "Continuous-Time Martingales",
+    "text": "Continuous-Time Martingales\nIn continuous time, a martingale \\(\\{X_t\\}_{t \\geq 0}\\) satisfies \\(E[X_t \\mid \\mathcal{F}_s] = X_s\\) for all \\(s \\leq t\\). Brownian motion is the typical example of a continuous-time martingale. The theory becomes even richer, connecting to stochastic calculus, Itô’s lemma, and stochastic differential equations."
+  },
+  {
+    "objectID": "martingales/index.html#conclusion",
+    "href": "martingales/index.html#conclusion",
+    "title": "On martingales",
+    "section": "Conclusion",
+    "text": "Conclusion\nMartingales elegantly capture the notion of fairness and provide a powerful framework for understanding random processes. From the simple symmetric random walk to sophisticated applications in finance and analysis, martingales reveal deep structure in seemingly chaotic systems. They remind us that even in randomness, there is order—and that order can be harnessed to solve problems across mathematics and science."
+  }
+]

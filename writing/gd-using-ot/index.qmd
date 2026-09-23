@@ -1,0 +1,11 @@
+---
+title: "Gradient Descent Using Optimal Transport"
+date: 2026-09-24
+description: "An introduction to interpreting gradient descent through optimal transport."
+category: Mathematics
+categories: [Optimization, Optimal Transport, Gradient Descent]
+draft: true
+---
+
+## Introduction
+In gradient descent

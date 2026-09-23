@@ -1,117 +1,1178 @@
 ---
 title: "Mean-Field Analysis of Dropout Neural Networks"
-date: 2026-09-20
+date: 2026-09-23
 description: "We study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias."
 category: Mathematics
 categories: [Mean-Field, Neural-Networks, Dropout]
-draft: true
+draft: false
 ---
 
-Mean-field theory has been developed in order to understand large interacting particle systems, specifically where the particles are strongly coupled so that each particle affects every other particle. In order to understand the (currently) opaque training dynamics that underlie neural networks, we apply mean-field to neural networks.
+Mean-field theory provides a way to understand large interacting particle systems. In a mean-field system, every particle interacts with the entire population, but each individual interaction is weakly scaled so that the collective effect remains of order one as the number of particles grows.
 
-We study one-hidden-layer neural networks such that the output is given by
+Neural networks fit into this framework because each neuron is updated using the network prediction, and that prediction depends on all of the other neurons. Instead of tracking an increasingly large collection of individual parameters, mean-field theory asks whether the distribution of those parameters converges to a simpler deterministic evolution as the width of the network tends to infinity.
 
-$$
-g_\theta^N(x) = \frac{1}{N} \sum_{i=1}^N c^i \sigma(w^i\cdot x),
-$$
+## The neural network as an interacting particle system
 
-where $N$ is the number of neurons. We work on a deterministic, finite data set $\mathcal D=\left\{(x_m,y_m)\right\}_{m=1}^n$, where $n$ is the number of data points. The recursive update formula for the parameter $\theta = (c^1,w^1,\ldots,c^N,w^N) \in \mathbb R^{(1+d)N}$ is given by
+We study one-hidden-layer neural networks whose output is
 
 $$
-w_{k+1}^{i,j} = w_k^{i,j} + \frac{\alpha}{Nn} \sum_{m=1}^n \left( y_m-g_{\theta_k,\eta_k}^N(x_m) \right) (1+\eta_k^i)c_k^i \sigma'(w_k^i\cdot x_m)x_m^j,
+g_\theta^N(x)
+=
+\frac{1}{N}
+\sum_{i=1}^N
+c^i \sigma(w^i\cdot x),
+$$
+
+where $N$ is the number of hidden neurons. The parameters of neuron $i$ are
+
+$$
+\theta^i=(c^i,w^i)\in\mathbb R^{1+d}.
+$$
+
+We train on a deterministic finite dataset
+
+$$
+\mathcal D
+=
+\left\{
+(x_m,y_m)
+\right\}_{m=1}^n.
+$$
+
+Dropout is represented through random multipliers $1+\eta_k^i$, so that the dropout network at iteration $k$ is
+
+$$
+g_{\theta_k,\eta_k}^N(x)
+=
+\frac1N
+\sum_{i=1}^N
+(1+\eta_k^i)c_k^i
+\sigma(w_k^i\cdot x).
+$$
+
+The parameter updates are
+
+$$
+w_{k+1}^{i,j}
+=
+w_k^{i,j}
++
+\frac{\alpha}{Nn}
+\sum_{m=1}^n
+\left(
+y_m-g_{\theta_k,\eta_k}^N(x_m)
+\right)
+(1+\eta_k^i)c_k^i
+\sigma'(w_k^i\cdot x_m)x_m^j,
 $$ {#eq-weight-update}
 
+and
+
 $$
-c_{k+1}^i = c_k^i + \frac{\alpha}{Nn} \sum_{m=1}^n \left(y_m-g_{\theta_k,\eta_k}^N(x_m)\right)(1+\eta_k^i)\sigma(w_k^i\cdot x_m).
+c_{k+1}^{i}
+=
+c_k^{i}
++
+\frac{\alpha}{Nn}
+\sum_{m=1}^n
+\left(
+y_m-g_{\theta_k,\eta_k}^N(x_m)
+\right)
+(1+\eta_k^i)
+\sigma(w_k^i\cdot x_m).
 $$ {#eq-output-weight-update}
 
-@eq-weight-update and @eq-output-weight-update define the strongly coupled dynamics that characterises neural network training. Another defining characteristic is permutation symmetry. Specifically, let $\pi$ be a permutation. Then,
+@eq-weight-update and @eq-output-weight-update exhibit the interaction structure: the update of neuron $i$ depends on the prediction error, while the prediction error itself depends on all $N$ neurons.
+
+Another important property is permutation symmetry. If $\pi$ is a permutation of $\{1,\ldots,N\}$, then
 
 $$
-\frac{1}{N} \sum_{i=1}^N c^i\sigma(w^i\cdot x) = \frac{1}{N} \sum_{i=1}^N c^{\pi(i)} \sigma(w^{\pi(i)}\cdot x),
+\frac1N
+\sum_{i=1}^N
+c^i\sigma(w^i\cdot x)
+=
+\frac1N
+\sum_{i=1}^N
+c^{\pi(i)}
+\sigma(w^{\pi(i)}\cdot x).
 $$
 
-so that the network model is permutation invariant. We define the empirical measure that is going to be the central object of our analysis:
+The labels of the neurons therefore do not matter. This motivates forgetting the labels entirely and describing the population through its empirical measure.
+
+Define
 
 $$
-\nu_k^N(dc,dw) = \frac{1}{N} \sum_{i=1}^N \delta_{\theta_k^i}(dc,dw).
+\nu_k^N(dc,dw)
+=
+\frac1N
+\sum_{i=1}^N
+\delta_{\theta_k^i}(dc,dw).
 $$
 
-Since each update is of order $1/N$, it takes $O(N)$ updates to observe an order-one evolution. This motivates the rescaling
+The neural-network output can then be written as
 
 $$
-\mu_t^N = \nu_{\lfloor Nt\rfloor}^N, \quad t\in[0,T].
+g_{\theta_k}^N(x)
+=
+\left\langle
+c\sigma(w\cdot x),
+\nu_k^N
+\right\rangle.
 $$
+
+Since each parameter update is of order $1/N$, it takes $O(N)$ iterations to observe an order-one evolution. This motivates the time rescaling
+
+$$
+\mu_t^N
+=
+\nu_{\lfloor Nt\rfloor}^N,
+\qquad
+t\in[0,T].
+$$
+
+The random object we now study is no longer a vector in a space whose dimension grows with $N$. Instead,
+
+$$
+\mu^N
+=
+(\mu_t^N)_{t\in[0,T]}
+$$
+
+is a measure-valued path living in a fixed state space.
 
 ## Law of large numbers
 
+Our first question is whether this random empirical-measure process becomes deterministic when the network becomes infinitely wide.
+
 ::: {#thm-law-large-numbers}
-Let $T<\infty$, and suppose that the required assumptions hold. Then, as $N\to\infty$, the empirical measure $\mu^N=(\mu_t^N)_{t\in[0,T]}$ converges in distribution in $D_E([0,T])$ to a deterministic limit measure path $\bar\mu = (\bar\mu_t)_{t\in[0,T]}$. The path $\bar\mu$ is the unique solution of the following evolution equation: for every $f\in C_b^2(\mathbb R^{1+d})$ and every $t\in[0,T]$,
+Let $T<\infty$, and suppose that the required assumptions hold. Then, as $N\to\infty$,
 
 $$
-\langle f,\bar\mu_t\rangle = \langle f,\bar\mu_0\rangle + \int_0^t A_f(\bar\mu_s)\,ds,
+\mu^N
+\Rightarrow
+\bar\mu
+$$
+
+in $D_E([0,T])$, where
+
+$$
+E=\mathcal P(\mathbb R^{1+d})
+$$
+
+is equipped with the weak topology.
+
+The limit
+
+$$
+\bar\mu
+=
+(\bar\mu_t)_{t\in[0,T]}
+$$
+
+is deterministic and is the unique solution of
+
+$$
+\langle f,\bar\mu_t\rangle
+=
+\langle f,\bar\mu_0\rangle
++
+\int_0^t
+A_f(\bar\mu_s)\,ds
 $$ {#eq-limit-evolution}
+
+for every $f\in C_b^2(\mathbb R^{1+d})$, where
+
+$$
+A_f(\mu)
+:=
+\frac{\alpha}{n}
+\sum_{m=1}^n
+\left(
+y_m
+-
+\left\langle
+c\sigma(w\cdot x_m),
+\mu
+\right\rangle
+\right)
+$$
+
+$$
+\qquad\qquad\times
+\left\langle
+\sigma(w\cdot x_m)\partial_cf
++
+c\sigma'(w\cdot x_m)
+x_m\cdot\nabla_wf,
+\mu
+\right\rangle.
+$$
+
+The limiting path $\bar\mu$ is continuous in the weak topology. Since the limit is deterministic, the convergence moreover holds uniformly in probability:
+
+$$
+\lim_{N\to\infty}
+\mathbb P
+\left(
+\sup_{0\leq t\leq T}
+d_E(\mu_t^N,\bar\mu_t)
+>
+\varepsilon
+\right)
+=
+0
+$$
+
+for every $\varepsilon>0$.
+:::
+
+This theorem is obtained in three steps:
+
+1. prove relative compactness of the empirical-measure processes;
+2. show that every subsequential limit satisfies @eq-limit-evolution;
+3. prove uniqueness of the solution.
+
+Uniqueness then forces all convergent subsequences to have the same limit.
+
+Perhaps the most important conclusion is that **dropout does not modify the leading-order mean-field dynamics**. Its contributions disappear as $N\to\infty$.
+
+### Why do we use weak convergence?
+
+It is worth asking why the theorem is formulated in the weak topology rather than in a stronger topology such as total variation.
+
+At every finite $N$, the empirical measure is atomic:
+
+$$
+\mu_t^N
+=
+\frac1N
+\sum_{i=1}^N
+\delta_{\theta_{\lfloor Nt\rfloor}^i}.
+$$
+
+Suppose, for example, that the limiting measure $\bar\mu_t$ is non-atomic, as would be the case if it admitted a density. Define the finite set
+
+$$
+A_N
+=
+\left\{
+\theta_{\lfloor Nt\rfloor}^1,
+\ldots,
+\theta_{\lfloor Nt\rfloor}^N
+\right\}.
+$$
+
+Then
+
+$$
+\mu_t^N(A_N)=1,
+$$
+
+whereas
+
+$$
+\bar\mu_t(A_N)=0.
+$$
+
+Consequently,
+
+$$
+\|\mu_t^N-\bar\mu_t\|_{\mathrm{TV}}
+\geq
+\left|
+\mu_t^N(A_N)
+-
+\bar\mu_t(A_N)
+\right|
+=
+1.
+$$
+
+Thus convergence in total variation is impossible.
+
+Weak convergence, on the other hand, forgets the microscopic atomic structure and compares measures through observables:
+
+$$
+\mu^N\Rightarrow\bar\mu
+\qquad\Longrightarrow\qquad
+\langle f,\mu^N\rangle
+\to
+\langle f,\bar\mu\rangle.
+$$
+
+This is exactly the relevant notion for the neural network, because the output itself is an observable of the empirical measure:
+
+$$
+g_\theta^N(x)
+=
+\left\langle
+c\sigma(w\cdot x),
+\mu^N
+\right\rangle.
+$$
+
+## The dropout corrections
+
+The law of large numbers says that dropout disappears at leading order. The natural next question is therefore:
+
+> At what scale does dropout become visible?
+
+The empirical-measure evolution can be decomposed schematically as
+
+$$
+\langle f,\mu_t^N\rangle
+-
+\langle f,\mu_0^N\rangle
+=
+\int_0^t
+A_f(\mu_s^N)\,ds
++
+B_f^N(t)
++
+M_f^N(t)
++
+R_f^N(t),
+$$
 
 where
 
+- $A_f$ is the deterministic mean-field drift,
+- $B_f^N$ is a predictable dropout bias,
+- $M_f^N$ is a centred martingale generated by dropout,
+- $R_f^N$ contains higher-order Taylor and discretisation errors.
+
+Both $B_f^N$ and $M_f^N$ turn out to be of order $N^{-1}$.
+
+For convenience, define
+
 $$
-A_f(\mu) := \frac{\alpha}{n} \sum_{m=1}^{n} \left( y_m - \langle c \, \sigma(w \cdot x_m), \mu \rangle \right) \langle \sigma(w \cdot x_m) \partial_c f + c \, \sigma'(w \cdot x_m) x_m \cdot \nabla_w f, \mu \rangle.
+\phi_m(c,w)
+:=
+c\sigma(w\cdot x_m)
 $$
 
-The limiting path $\bar\mu$ is continuous in the weak topology. Moreover, since the limit is deterministic, the convergence holds uniformly in probability. In particular, for every $\varepsilon>0$,
+and
 
 $$
-\lim_{N\to\infty} \mathbb P \left( \sup_{0\le t\le T} d_E(\mu_t^N,\bar\mu_t)>\varepsilon \right) = 0.
+b_m^f(c,w)
+:=
+\sigma(w\cdot x_m)\partial_cf(c,w)
++
+c\sigma'(w\cdot x_m)
+x_m\cdot\nabla_wf(c,w).
 $$
-:::
 
-This is the culmination of a relative compactness argument, the fact that the solution concentrates on sets satisfying the PDE, and the solution being unique. It is interesting to motivate why we proved this in the weak topology. Would a stronger topology not work? Let $A_N = (\theta_1, \ldots, \theta_N)$ be the compact support.
+We furthermore write
 
-Then, we bring forth to the reader that the empirical measure is atomic, in the sense that it is made up of Dirac deltas. The limiting $\bar \mu$ admits a density. Then $\|\mu^N - \bar\mu \|_{\text{TV}} = \sup_B |\mu^N(B)-\bar\mu(B)| \geq |\mu^N(A_N)-\bar\mu(A_N)| = 1$, so it can never be zero. On the other hand, weak convergence ignores the atomic structure, and compares the average against functions. This is what matters for neural networks, because the output is in the form $\langle c\sigma, \mu \rangle$.
+$$
+c_m^f(c,w)
+:=
+c\sigma(w\cdot x_m)b_m^f(c,w).
+$$
 
-## Fluctuations around the limit
+### Martingale limit
 
 ::: {#thm-martingale-limit}
-Let $T < \infty$, suppose that the required assumptions hold, and suppose that $\mu^N \Rightarrow \bar\mu$, where the limit is deterministic and continuous. Then, for every $f\in C_b^2(\mathbb R^{1+d})$,
+Let $T<\infty$, suppose that the required assumptions hold, and suppose that
 
 $$
-N M^N_f \Rightarrow G_f,
+\mu^N\Rightarrow\bar\mu,
+$$
+
+where the limit is deterministic and continuous. Then, for every
+
+$$
+f\in C_b^2(\mathbb R^{1+d}),
+$$
+
+we have
+
+$$
+N M_f^N
+\Rightarrow
+G_f
 $$ {#eq-martingale-convergence}
 
-in $D([0,T];\mathbb R)$, where $G_f$ is a continuous centred Gaussian martingale that satisfies $\langle G_f\rangle_t = \int_0^t \Gamma_f(\bar \mu_s)ds$.
-:::
-
-::: {#thm-predictable-bias}
-Let $T < \infty$, suppose that the required assumptions hold, and suppose that $\mu^N \Rightarrow \bar\mu$, where the limit is deterministic and continuous. Then, for every $f\in C_b^2(\mathbb R^{1+d})$, we have that
+in $D([0,T];\mathbb R)$, where $G_f$ is a continuous centred Gaussian martingale satisfying
 
 $$
-\sup_{0\leq t\leq T} \left| N B_f^N(t) + \frac{\alpha V}{n}
-\sum_{m=1}^n \int_0^t \left\langle c_m^f,\bar\mu_s\right\rangle ds
+\langle G_f\rangle_t
+=
+\int_0^t
+\Gamma_f(\bar\mu_s)\,ds.
+$$
+:::
+
+Thus the dropout martingale has magnitude
+
+$$
+M_f^N
+=
+O_{\mathbb P}(N^{-1}).
+$$
+
+The Gaussian process $G_f$ gives the first non-trivial stochastic contribution generated specifically by dropout.
+
+### Predictable bias
+
+Dropout is not merely centred noise. It also produces a systematic deterministic correction.
+
+::: {#thm-predictable-bias}
+Let $T<\infty$, suppose that the required assumptions hold, and suppose that
+
+$$
+\mu^N\Rightarrow\bar\mu,
+$$
+
+where the limit is deterministic and continuous. Then, for every
+
+$$
+f\in C_b^2(\mathbb R^{1+d}),
+$$
+
+we have
+
+$$
+\sup_{0\leq t\leq T}
+\left|
+N B_f^N(t)
++
+\frac{\alpha V}{n}
+\sum_{m=1}^n
+\int_0^t
+\left\langle
+c_m^f,\bar\mu_s
+\right\rangle ds
 \right|
-\xrightarrow{\mathbb P}0.
+\xrightarrow{\mathbb P}
+0.
 $$ {#eq-predictable-bias}
 :::
 
+Therefore,
+
+$$
+B_f^N
+=
+O_{\mathbb P}(N^{-1}).
+$$
+
+Together, the two results give
+
+$$
+N(M_f^N+B_f^N)
+\Rightarrow
+G_f
+-
+\frac{\alpha V}{n}
+\sum_{m=1}^n
+\int_0^\cdot
+\left\langle
+c_m^f,\bar\mu_s
+\right\rangle ds.
+$$
+
+Hence dropout first becomes visible at the $N^{-1}$ scale through two distinct effects:
+
+1. a random Gaussian forcing;
+2. a deterministic predictable bias.
+
 ## Central limit theorem
 
+The dropout corrections above live at order $N^{-1}$. But the empirical measure itself already has larger fluctuations caused by the random initialization.
+
+This motivates defining
+
+$$
+\Xi_t^N
+:=
+\sqrt N
+\left(
+\mu_t^N-\bar\mu_t
+\right).
+$$
+
+Let
+
+$$
+D=1+d.
+$$
+
+We work in a negative Sobolev space
+
+$$
+W^{-J,2}(\Theta),
+$$
+
+where $\Theta\subset\mathbb R^D$ is a bounded domain containing the parameter trajectories.
+
+To describe the limiting dynamics, first linearize $A_f$. For a signed measure or distribution $\xi$,
+
+$$
+D A_f(\mu)[\xi]
+=
+\frac{\alpha}{n}
+\sum_{m=1}^n
+\left[
+\left(
+y_m-\langle\phi_m,\mu\rangle
+\right)
+\langle b_m^f,\xi\rangle
+-
+\langle\phi_m,\xi\rangle
+\langle b_m^f,\mu\rangle
+\right].
+$$
+
+We define the time-dependent linear operator $\mathcal L_s$ weakly by
+
+$$
+\left\langle
+\mathcal L_s f,\xi
+\right\rangle
+:=
+D A_f(\bar\mu_s)[\xi].
+$$
+
 ::: {#thm-central-limit}
-Suppose the required assumptions hold and let $J \geq 3\lceil \frac{D}{2} \rceil + 7$. Then
+Suppose the required assumptions hold and let
 
 $$
-\Xi^N = \sqrt N(\mu^N-\bar\mu) \Rightarrow \Xi
+J
+\geq
+3
+\left\lceil
+\frac{D}{2}
+\right\rceil
++7.
 $$
 
-in $D\bigl([0,T];W^{-J,2}(\Theta)\bigr)$, where $\Xi$ is the unique continuous solution of
+Then
 
 $$
-\langle f,\Xi_t\rangle = \langle f,\Xi_0\rangle + \int_0^t \langle\mathcal L_s f,\Xi_s\rangle\,ds
+\Xi^N
+=
+\sqrt N
+(\mu^N-\bar\mu)
+\Rightarrow
+\Xi
+$$
+
+in
+
+$$
+D
+\left(
+[0,T];
+W^{-J,2}(\Theta)
+\right),
+$$
+
+where $\Xi$ is the unique continuous solution of
+
+$$
+\langle f,\Xi_t\rangle
+=
+\langle f,\Xi_0\rangle
++
+\int_0^t
+\langle\mathcal L_sf,\Xi_s\rangle\,ds
 $$ {#eq-fluctuation-evolution}
 
-for every $f\in C_c^\infty(\Theta)$.
+for every
+
+$$
+f\in C_c^\infty(\Theta).
+$$
 :::
+
+The initial condition is Gaussian. More precisely,
+
+$$
+\operatorname{Cov}
+\left(
+\langle f,\Xi_0\rangle,
+\langle g,\Xi_0\rangle
+\right)
+=
+\langle fg,\bar\mu_0\rangle
+-
+\langle f,\bar\mu_0\rangle
+\langle g,\bar\mu_0\rangle.
+$$
+
+Thus the randomness in the central limit theorem comes from the i.i.d. initialization.
+
+There is no new Gaussian forcing term in @eq-fluctuation-evolution.
+
+This may initially look surprising because @thm-martingale-limit showed that the dropout martingale itself has a Gaussian limit. The difference is the scale.
+
+Indeed,
+
+$$
+M_f^N
+=
+O_{\mathbb P}(N^{-1}),
+$$
+
+and therefore
+
+$$
+\sqrt N M_f^N
+=
+\frac1{\sqrt N}
+\left(
+N M_f^N
+\right)
+\xrightarrow{\mathbb P}
+0.
+$$
+
+Likewise,
+
+$$
+\sqrt N B_f^N
+\xrightarrow{\mathbb P}
+0.
+$$
+
+The dropout forcing is therefore too small to survive at the $N^{-1/2}$ central-limit scale.
+
+The CLT can be summarized formally as
+
+$$
+\mu_t^N
+\approx
+\bar\mu_t
++
+\frac1{\sqrt N}\Xi_t.
+$$
+
+The nonlinear mean-field equation determines the trajectory $\bar\mu_t$, and its linearization propagates the Gaussian initialization fluctuations.
 
 ## Discussion
 
+The three results above reveal a hierarchy of scales.
+
+At leading order,
+
+$$
+\mu_t^N
+\approx
+\bar\mu_t,
+$$
+
+and dropout disappears.
+
+At the first fluctuation scale,
+
+$$
+\mu_t^N
+=
+\bar\mu_t
++
+O_{\mathbb P}(N^{-1/2}),
+$$
+
+the randomness is generated by initialization.
+
+Dropout only becomes visible at the finer $N^{-1}$ scale.
+
+Schematically,
+
+$$
+\boxed{
+\mu_t^N
+=
+\underbrace{\bar\mu_t}_{\text{mean field}}
++
+\underbrace{
+N^{-1/2}\Xi_t
+}_{\text{initialization}}
++
+\underbrace{
+N^{-1}(\text{dropout effects})
+}_{\text{martingale + bias}}
++\cdots
+}
+$$
+
+This gives the hierarchy
+
+| Scale | Effect |
+|---|---|
+| $1$ | deterministic mean-field dynamics |
+| $N^{-1/2}$ | initialization fluctuations |
+| $N^{-1}$ | dropout martingale and predictable bias |
+
+The $N^{-1}$ term in the expansion is still heuristic: although we have identified the dropout martingale and predictable bias individually at this scale, we have not proved a complete second-order expansion of the empirical-measure process.
+
+### Why is dropout noise smaller than SGD noise?
+
+There is also an interesting comparison with stochastic gradient descent.
+
+In one-sample SGD, one random observation is sampled at each iteration. The same sampled observation then affects all $N$ neurons simultaneously. The resulting randomness is therefore strongly correlated across the population.
+
+Dropout is different. The variables
+
+$$
+\eta_k^1,\ldots,\eta_k^N
+$$
+
+are independent across neurons. The leading martingale increment has the schematic form
+
+$$
+\frac1{N^2}
+\sum_{i=1}^N
+\eta_k^i a_k^i.
+$$
+
+Because the $N$ terms are independent and centred, their sum has magnitude $O_{\mathbb P}(\sqrt N)$. Hence one increment is
+
+$$
+O_{\mathbb P}(N^{-3/2}).
+$$
+
+Accumulating $O(N)$ independent martingale increments produces total size
+
+$$
+O_{\mathbb P}(N^{-1}).
+$$
+
+For one-sample SGD, by contrast, the randomness is shared across all neurons and the resulting martingale is typically of order
+
+$$
+O_{\mathbb P}(N^{-1/2}).
+$$
+
+Independent neuron-wise dropout noise therefore averages out one additional time.
+
 ### Second-order fluctuations around the limit
 
-### Singular limit analysis
+The central limit theorem identifies the $N^{-1/2}$ correction. If our goal is specifically to study dropout, however, this scale is too coarse.
+
+To expose the $N^{-1}$ contribution, we first subtract the fluctuation generated by initialization.
+
+Let $Y^N=(Y_t^N)_{t\in[0,T]}$ solve
+
+$$
+\langle f,Y_t^N\rangle
+=
+\langle f,\Xi_0^N\rangle
++
+\int_0^t
+\langle\mathcal L_sf,Y_s^N\rangle\,ds.
+$$
+
+Thus $Y^N$ is the first-order approximation obtained by propagating the finite-$N$ initialization fluctuation through the linearized mean-field dynamics.
+
+Define the second-order residual
+
+$$
+Z_t^N
+:=
+N
+\left(
+\mu_t^N
+-
+\bar\mu_t
+-
+\frac1{\sqrt N}Y_t^N
+\right).
+$$
+
+Equivalently,
+
+$$
+Z_t^N
+=
+\sqrt N
+\left(
+\Xi_t^N-Y_t^N
+\right).
+$$
+
+A second-order fluctuation theorem would consist of proving relative compactness of
+
+$$
+\{Z^N\}_{N\geq1}
+$$
+
+and identifying its limiting evolution.
+
+Such a result would justify an expansion of the form
+
+$$
+\mu_t^N
+=
+\bar\mu_t
++
+\frac1{\sqrt N}Y_t^N
++
+\frac1N Z_t
++
+o_{\mathbb P}(N^{-1}).
+$$
+
+The Gaussian dropout martingale from @thm-martingale-limit and the deterministic bias from @thm-predictable-bias should then appear in the equation for $Z$.
+
+The first-order CLT therefore tells us how a finite network differs from its mean-field limit, while a second-order theorem should tell us how **dropout itself** modifies the finite-width dynamics.
+
+## Singular limit analysis
+
+The predictable bias also has a natural interpretation as an implicit regularizer.
+
+Define the noise-free objective on measures by
+
+$$
+\mathcal L(\mu)
+=
+\frac1{2n}
+\sum_{m=1}^n
+\left(
+y_m
+-
+\left\langle
+c\sigma(w\cdot x_m),
+\mu
+\right\rangle
+\right)^2.
+$$
+
+The set of zero-loss solutions is
+
+$$
+\Gamma
+:=
+\left\{
+\mu:
+\mathcal L(\mu)=0
+\right\}.
+$$
+
+For a loss depending on a noise variable $\eta$, singular-limit analyses of noise injection associate to the noise the regularizer
+
+$$
+\operatorname{Reg}
+=
+\frac12
+\Delta_\eta
+\widehat{\mathcal L}(\cdot,0).
+$$
+
+For our dropout network,
+
+$$
+g_{\theta,\eta}^N(x)
+=
+\frac1N
+\sum_{i=1}^N
+(1+\eta^i)c^i\sigma(w^i\cdot x).
+$$
+
+The dropout loss is
+
+$$
+\mathcal L^N(\theta,\eta)
+=
+\frac1{2n}
+\sum_{m=1}^n
+\left(
+y_m
+-
+g_{\theta,\eta}^N(x_m)
+\right)^2.
+$$
+
+Differentiating twice with respect to the dropout variables gives
+
+$$
+\Delta_\eta
+\mathcal L^N(\theta,0)
+=
+\frac1{nN^2}
+\sum_{m=1}^n
+\sum_{i=1}^N
+(c^i)^2
+\sigma(w^i\cdot x_m)^2.
+$$
+
+This motivates the functional
+
+$$
+\mathcal R(\mu)
+:=
+\frac1{2n}
+\sum_{m=1}^n
+\left\langle
+c^2\sigma(w\cdot x_m)^2,
+\mu
+\right\rangle.
+$$
+
+We then have
+
+$$
+\frac12
+\Delta_\eta
+\mathcal L^N(\theta,0)
+=
+\frac1N
+\mathcal R(\nu^N).
+$$
+
+Thus the dropout regularizer is weaker than the original loss by a factor $N^{-1}$.
+
+Since $\mathcal R$ is linear in $\mu$, its first variation is
+
+$$
+\frac{\delta\mathcal R}{\delta\mu}(c,w)
+=
+\frac1{2n}
+\sum_{m=1}^n
+c^2
+\sigma(w\cdot x_m)^2.
+$$
+
+Its gradient with respect to the neuron parameter $\theta=(c,w)$ is
+
+$$
+\nabla_\theta
+\frac{\delta\mathcal R}{\delta\mu}(c,w)
+=
+\frac1n
+\sum_{m=1}^n
+\begin{pmatrix}
+c\sigma(w\cdot x_m)^2
+\\[4pt]
+c^2
+\sigma(w\cdot x_m)
+\sigma'(w\cdot x_m)x_m
+\end{pmatrix}.
+$$
+
+In Wasserstein notation, define
+
+$$
+\operatorname{grad}_{W_2}\mathcal R(\mu)
+:=
+-
+\nabla_\theta\cdot
+\left(
+\mu
+\nabla_\theta
+\frac{\delta\mathcal R}{\delta\mu}
+\right).
+$$
+
+Its weak action on a smooth test function is
+
+$$
+\left\langle
+f,
+\operatorname{grad}_{W_2}\mathcal R(\mu)
+\right\rangle
+=
+\left\langle
+\nabla_\theta f
+\cdot
+\nabla_\theta
+\frac{\delta\mathcal R}{\delta\mu},
+\mu
+\right\rangle.
+$$
+
+Substituting the first variation gives
+
+$$
+\left\langle
+f,
+\operatorname{grad}_{W_2}\mathcal R(\mu)
+\right\rangle
+=
+\frac1n
+\sum_{m=1}^n
+\langle c_m^f,\mu\rangle.
+$$
+
+The predictable dropout bias can therefore be written as
+
+$$
+B_f^N(t)
+\approx
+-
+\frac{\alpha V}{N}
+\int_0^t
+\left\langle
+f,
+\operatorname{grad}_{W_2}
+\mathcal R(\mu_s^N)
+\right\rangle
+ds.
+$$
+
+Similarly, the leading mean-field drift is generated by the Wasserstein gradient of the noise-free loss.
+
+Formally, the empirical-measure evolution therefore has the structure
+
+$$
+\partial_t\mu_t^N
+\approx
+-
+\alpha
+\operatorname{grad}_{W_2}
+\mathcal L(\mu_t^N)
+-
+\frac{\alpha V}{N}
+\operatorname{grad}_{W_2}
+\mathcal R(\mu_t^N)
++
+\text{noise}.
+$$
+
+This reveals two time scales.
+
+The first is a fast scale, governed by
+
+$$
+\text{grad}_{W_2}\mathcal L.
+$$
+
+The second is a slow regularization scale, governed by
+
+$$
+\text{grad}_{W_2}\mathcal R.
+$$
+
+On the ordinary mean-field time scale, the second term disappears as $N\to\infty$, precisely as predicted by the law of large numbers.
+
+But suppose the fast dynamics have already driven the system close to
+
+$$
+\Gamma
+=
+\{\mu:\mathcal L(\mu)=0\}.
+$$
+
+There,
+
+$$
+\operatorname{grad}_{W_2}\mathcal L
+\approx0,
+$$
+
+and the smaller dropout-induced drift may become significant.
+
+To observe this slow dynamics, accelerate time by another factor $N$:
+
+$$
+\widetilde\mu_t^N
+:=
+\mu_{Nt}^N
+=
+\nu_{\lfloor N^2t\rfloor}^N.
+$$
+
+Formally,
+
+$$
+\partial_t
+\widetilde\mu_t^N
+\approx
+-
+N\alpha
+\operatorname{grad}_{W_2}
+\mathcal L(\widetilde\mu_t^N)
+-
+\alpha V
+\operatorname{grad}_{W_2}
+\mathcal R(\widetilde\mu_t^N)
++
+\text{rescaled noise}.
+$$
+
+As $N\to\infty$, the first term becomes infinitely fast. This suggests that the system should remain confined near the zero-loss manifold $\Gamma$, while the remaining order-one dynamics select among the measures in $\Gamma$ according to $\mathcal R$.
+
+Schematically,
+
+$$
+\boxed{
+\text{fast optimization}
+\quad\longrightarrow\quad
+\Gamma
+\quad\longrightarrow\quad
+\text{slow dropout-driven selection}.
+}
+$$
+
+In this interpretation, dropout may be invisible in the leading mean-field limit while still determining **which zero-loss solution is selected over a longer time scale**.
+
+Making this rigorous remains an open problem. One would need, among other things, compactness and confinement estimates near $\Gamma$, control of the martingale and Taylor remainders over $O(N^2)$ training iterations, and identification and uniqueness of the resulting constrained flow.
+
+## Conclusion
+
+The central question was:
+
+> **How does dropout affect the training dynamics of a wide one-hidden-layer neural network?**
+
+The answer depends on the scale at which the dynamics are observed.
+
+At leading order, dropout does not affect the mean-field evolution:
+
+$$
+\mu_t^N
+\longrightarrow
+\bar\mu_t.
+$$
+
+At the $N^{-1/2}$ central-limit scale, the dominant finite-width fluctuations are generated by the random initialization:
+
+$$
+\mu_t^N
+=
+\bar\mu_t
++
+\frac1{\sqrt N}\Xi_t
++
+o_{\mathbb P}(N^{-1/2}).
+$$
+
+The initialization fluctuations are Gaussian and are propagated by the linearization of the deterministic mean-field dynamics.
+
+Dropout first becomes visible at the finer $N^{-1}$ scale. There it produces both
+
+$$
+\text{random Gaussian forcing}
+$$
+
+and
+
+$$
+\text{deterministic predictable bias}.
+$$
+
+The resulting hierarchy is therefore
+
+$$
+\boxed{
+\begin{array}{rcl}
+1
+&:&
+\text{deterministic mean-field dynamics},
+\\[5pt]
+N^{-1/2}
+&:&
+\text{Gaussian initialization fluctuations},
+\\[5pt]
+N^{-1}
+&:&
+\text{dropout martingale and bias}.
+\end{array}
+}
+$$
+
+The predictable bias additionally admits the interpretation of a Wasserstein gradient generated by an implicit dropout regularizer. This suggests a further separation between fast optimization toward the zero-loss manifold and slow dropout-induced selection along that manifold.
+
+The main lesson is therefore not that dropout disappears in wide neural networks. Rather, **its effect moves to a finer scale**.
+
+Mean-field theory allows us to separate these scales: the deterministic training dynamics, the leading finite-width fluctuations, and finally the smaller stochastic and regularizing effects produced specifically by dropout.

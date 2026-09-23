@@ -4,4 +4,5 @@ project:
     - manhattan/index.qmd
     - martingales/index.qmd
     - reinforcement/index.qmd
+    - mean-field/index.qmd
 

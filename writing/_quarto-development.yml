@@ -1,6 +1,7 @@
 project:
   render:
     - index-development.qmd
+    - gd-using-ot/index.qmd
     - manhattan/index.qmd
     - martingales/index.qmd
     - reinforcement/index.qmd

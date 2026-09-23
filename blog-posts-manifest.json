@@ -1,5 +1,21 @@
 [
   {
+    "id": "mean-field",
+    "title": "Mean-Field Analysis of Dropout Neural Networks",
+    "date": "2026-09-20",
+    "excerpt": "We study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.",
+    "category": "Mathematics",
+    "tags": [
+      "Mean-Field",
+      "Neural-Networks",
+      "Dropout"
+    ],
+    "isoDate": "2026-09-20",
+    "wordCount": 1780,
+    "readingTime": 9,
+    "url": "/blog/mean-field/"
+  },
+  {
     "id": "manhattan",
     "title": "The Manhattan Project and the Atomic Bomb",
     "date": "2025-12-07",

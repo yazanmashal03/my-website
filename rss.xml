@@ -6,6 +6,14 @@
     <description>Notes on mathematics, machine learning, research, and the ideas connecting them.</description>
     <language>en</language>
     <item>
+      <title>Mean-Field Analysis of Dropout Neural Networks</title>
+      <link>https://yazanmashal.com/blog/mean-field/</link>
+      <guid>https://yazanmashal.com/blog/mean-field/</guid>
+      <pubDate>Sun, 20 Sep 2026 12:00:00 GMT</pubDate>
+      <description>We study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.</description>
+      <category>Mathematics</category>
+    </item>
+    <item>
       <title>The Manhattan Project and the Atomic Bomb</title>
       <link>https://yazanmashal.com/blog/manhattan/</link>
       <guid>https://yazanmashal.com/blog/manhattan/</guid>

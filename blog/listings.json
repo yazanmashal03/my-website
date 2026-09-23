@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/mean-field/index.html",
       "/manhattan/index.html",
       "/reinforcement/index.html",
       "/martingales/index.html"

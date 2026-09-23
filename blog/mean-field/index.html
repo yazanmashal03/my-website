@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Yazan Mash’Al">
+<meta name="dcterms.date" content="2026-09-23">
+<meta name="description" content="We study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.">
+
+<title>Mean-Field Analysis of Dropout Neural Networks – Writing — Yazan Mash’Al</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2eda9410ff62c821f08dbbdc9e31697e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../article.css">
+<link rel="canonical" href="https://yazanmashal.com/blog/mean-field/">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Yazan Mash’Al</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../#"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../#"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../#"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../#"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../#"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-neural-network-as-an-interacting-particle-system" id="toc-the-neural-network-as-an-interacting-particle-system" class="nav-link active" data-scroll-target="#the-neural-network-as-an-interacting-particle-system">The neural network as an interacting particle system</a></li>
+  <li><a href="#law-of-large-numbers" id="toc-law-of-large-numbers" class="nav-link" data-scroll-target="#law-of-large-numbers">Law of large numbers</a>
+  <ul class="collapse">
+  <li><a href="#why-do-we-use-weak-convergence" id="toc-why-do-we-use-weak-convergence" class="nav-link" data-scroll-target="#why-do-we-use-weak-convergence">Why do we use weak convergence?</a></li>
+  </ul></li>
+  <li><a href="#the-dropout-corrections" id="toc-the-dropout-corrections" class="nav-link" data-scroll-target="#the-dropout-corrections">The dropout corrections</a>
+  <ul class="collapse">
+  <li><a href="#martingale-limit" id="toc-martingale-limit" class="nav-link" data-scroll-target="#martingale-limit">Martingale limit</a></li>
+  <li><a href="#predictable-bias" id="toc-predictable-bias" class="nav-link" data-scroll-target="#predictable-bias">Predictable bias</a></li>
+  </ul></li>
+  <li><a href="#central-limit-theorem" id="toc-central-limit-theorem" class="nav-link" data-scroll-target="#central-limit-theorem">Central limit theorem</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a>
+  <ul class="collapse">
+  <li><a href="#why-is-dropout-noise-smaller-than-sgd-noise" id="toc-why-is-dropout-noise-smaller-than-sgd-noise" class="nav-link" data-scroll-target="#why-is-dropout-noise-smaller-than-sgd-noise">Why is dropout noise smaller than SGD noise?</a></li>
+  <li><a href="#second-order-fluctuations-around-the-limit" id="toc-second-order-fluctuations-around-the-limit" class="nav-link" data-scroll-target="#second-order-fluctuations-around-the-limit">Second-order fluctuations around the limit</a></li>
+  </ul></li>
+  <li><a href="#singular-limit-analysis" id="toc-singular-limit-analysis" class="nav-link" data-scroll-target="#singular-limit-analysis">Singular limit analysis</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<div class="background-orb orb-a" aria-hidden="true"></div>
+<div class="background-orb orb-b" aria-hidden="true"></div>
+<div class="background-grid" aria-hidden="true"></div>
+<div class="article-shell">
+  <a class="article-back" href="#" data-root-href="/blog/"><span aria-hidden="true">←</span> All writing</a>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mean-Field Analysis of Dropout Neural Networks</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Mean-Field</div>
+    <div class="quarto-category">Neural-Networks</div>
+    <div class="quarto-category">Dropout</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    We study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Yazan Mash’Al </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">23 September 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Mean-field theory provides a way to understand large interacting particle systems. In a mean-field system, every particle interacts with the entire population, but each individual interaction is weakly scaled so that the collective effect remains of order one as the number of particles grows.</p>
+<p>Neural networks fit into this framework because each neuron is updated using the network prediction, and that prediction depends on all of the other neurons. Instead of tracking an increasingly large collection of individual parameters, mean-field theory asks whether the distribution of those parameters converges to a simpler deterministic evolution as the width of the network tends to infinity.</p>
+<section id="the-neural-network-as-an-interacting-particle-system" class="level2">
+<h2 class="anchored" data-anchor-id="the-neural-network-as-an-interacting-particle-system">The neural network as an interacting particle system</h2>
+<p>We study one-hidden-layer neural networks whose output is</p>
+<p><span class="math display">\[
+g_\theta^N(x)
+=
+\frac{1}{N}
+\sum_{i=1}^N
+c^i \sigma(w^i\cdot x),
+\]</span></p>
+<p>where <span class="math inline">\(N\)</span> is the number of hidden neurons. The parameters of neuron <span class="math inline">\(i\)</span> are</p>
+<p><span class="math display">\[
+\theta^i=(c^i,w^i)\in\mathbb R^{1+d}.
+\]</span></p>
+<p>We train on a deterministic finite dataset</p>
+<p><span class="math display">\[
+\mathcal D
+=
+\left\{
+(x_m,y_m)
+\right\}_{m=1}^n.
+\]</span></p>
+<p>Dropout is represented through random multipliers <span class="math inline">\(1+\eta_k^i\)</span>, so that the dropout network at iteration <span class="math inline">\(k\)</span> is</p>
+<p><span class="math display">\[
+g_{\theta_k,\eta_k}^N(x)
+=
+\frac1N
+\sum_{i=1}^N
+(1+\eta_k^i)c_k^i
+\sigma(w_k^i\cdot x).
+\]</span></p>
+<p>The parameter updates are</p>
+<p><span id="eq-weight-update"><span class="math display">\[
+w_{k+1}^{i,j}
+=
+w_k^{i,j}
++
+\frac{\alpha}{Nn}
+\sum_{m=1}^n
+\left(
+y_m-g_{\theta_k,\eta_k}^N(x_m)
+\right)
+(1+\eta_k^i)c_k^i
+\sigma'(w_k^i\cdot x_m)x_m^j,
+\tag{1}\]</span></span></p>
+<p>and</p>
+<p><span id="eq-output-weight-update"><span class="math display">\[
+c_{k+1}^{i}
+=
+c_k^{i}
++
+\frac{\alpha}{Nn}
+\sum_{m=1}^n
+\left(
+y_m-g_{\theta_k,\eta_k}^N(x_m)
+\right)
+(1+\eta_k^i)
+\sigma(w_k^i\cdot x_m).
+\tag{2}\]</span></span></p>
+<p><a href="#eq-weight-update" class="quarto-xref">Equation&nbsp;1</a> and <a href="#eq-output-weight-update" class="quarto-xref">Equation&nbsp;2</a> exhibit the interaction structure: the update of neuron <span class="math inline">\(i\)</span> depends on the prediction error, while the prediction error itself depends on all <span class="math inline">\(N\)</span> neurons.</p>
+<p>Another important property is permutation symmetry. If <span class="math inline">\(\pi\)</span> is a permutation of <span class="math inline">\(\{1,\ldots,N\}\)</span>, then</p>
+<p><span class="math display">\[
+\frac1N
+\sum_{i=1}^N
+c^i\sigma(w^i\cdot x)
+=
+\frac1N
+\sum_{i=1}^N
+c^{\pi(i)}
+\sigma(w^{\pi(i)}\cdot x).
+\]</span></p>
+<p>The labels of the neurons therefore do not matter. This motivates forgetting the labels entirely and describing the population through its empirical measure.</p>
+<p>Define</p>
+<p><span class="math display">\[
+\nu_k^N(dc,dw)
+=
+\frac1N
+\sum_{i=1}^N
+\delta_{\theta_k^i}(dc,dw).
+\]</span></p>
+<p>The neural-network output can then be written as</p>
+<p><span class="math display">\[
+g_{\theta_k}^N(x)
+=
+\left\langle
+c\sigma(w\cdot x),
+\nu_k^N
+\right\rangle.
+\]</span></p>
+<p>Since each parameter update is of order <span class="math inline">\(1/N\)</span>, it takes <span class="math inline">\(O(N)\)</span> iterations to observe an order-one evolution. This motivates the time rescaling</p>
+<p><span class="math display">\[
+\mu_t^N
+=
+\nu_{\lfloor Nt\rfloor}^N,
+\qquad
+t\in[0,T].
+\]</span></p>
+<p>The random object we now study is no longer a vector in a space whose dimension grows with <span class="math inline">\(N\)</span>. Instead,</p>
+<p><span class="math display">\[
+\mu^N
+=
+(\mu_t^N)_{t\in[0,T]}
+\]</span></p>
+<p>is a measure-valued path living in a fixed state space.</p>
+</section>
+<section id="law-of-large-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="law-of-large-numbers">Law of large numbers</h2>
+<p>Our first question is whether this random empirical-measure process becomes deterministic when the network becomes infinitely wide.</p>
+<div id="thm-law-large-numbers" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1</strong></span> Let <span class="math inline">\(T&lt;\infty\)</span>, and suppose that the required assumptions hold. Then, as <span class="math inline">\(N\to\infty\)</span>,</p>
+<p><span class="math display">\[
+\mu^N
+\Rightarrow
+\bar\mu
+\]</span></p>
+<p>in <span class="math inline">\(D_E([0,T])\)</span>, where</p>
+<p><span class="math display">\[
+E=\mathcal P(\mathbb R^{1+d})
+\]</span></p>
+<p>is equipped with the weak topology.</p>
+<p>The limit</p>
+<p><span class="math display">\[
+\bar\mu
+=
+(\bar\mu_t)_{t\in[0,T]}
+\]</span></p>
+<p>is deterministic and is the unique solution of</p>
+<p><span id="eq-limit-evolution"><span class="math display">\[
+\langle f,\bar\mu_t\rangle
+=
+\langle f,\bar\mu_0\rangle
++
+\int_0^t
+A_f(\bar\mu_s)\,ds
+\tag{3}\]</span></span></p>
+<p>for every <span class="math inline">\(f\in C_b^2(\mathbb R^{1+d})\)</span>, where</p>
+<p><span class="math display">\[
+A_f(\mu)
+:=
+\frac{\alpha}{n}
+\sum_{m=1}^n
+\left(
+y_m
+-
+\left\langle
+c\sigma(w\cdot x_m),
+\mu
+\right\rangle
+\right)
+\]</span></p>
+<p><span class="math display">\[
+\qquad\qquad\times
+\left\langle
+\sigma(w\cdot x_m)\partial_cf
++
+c\sigma'(w\cdot x_m)
+x_m\cdot\nabla_wf,
+\mu
+\right\rangle.
+\]</span></p>
+<p>The limiting path <span class="math inline">\(\bar\mu\)</span> is continuous in the weak topology. Since the limit is deterministic, the convergence moreover holds uniformly in probability:</p>
+<p><span class="math display">\[
+\lim_{N\to\infty}
+\mathbb P
+\left(
+\sup_{0\leq t\leq T}
+d_E(\mu_t^N,\bar\mu_t)
+&gt;
+\varepsilon
+\right)
+=
+0
+\]</span></p>
+<p>for every <span class="math inline">\(\varepsilon&gt;0\)</span>.</p>
+</div>
+<p>This theorem is obtained in three steps:</p>
+<ol type="1">
+<li>prove relative compactness of the empirical-measure processes;</li>
+<li>show that every subsequential limit satisfies <a href="#eq-limit-evolution" class="quarto-xref">Equation&nbsp;3</a>;</li>
+<li>prove uniqueness of the solution.</li>
+</ol>
+<p>Uniqueness then forces all convergent subsequences to have the same limit.</p>
+<p>Perhaps the most important conclusion is that <strong>dropout does not modify the leading-order mean-field dynamics</strong>. Its contributions disappear as <span class="math inline">\(N\to\infty\)</span>.</p>
+<section id="why-do-we-use-weak-convergence" class="level3">
+<h3 class="anchored" data-anchor-id="why-do-we-use-weak-convergence">Why do we use weak convergence?</h3>
+<p>It is worth asking why the theorem is formulated in the weak topology rather than in a stronger topology such as total variation.</p>
+<p>At every finite <span class="math inline">\(N\)</span>, the empirical measure is atomic:</p>
+<p><span class="math display">\[
+\mu_t^N
+=
+\frac1N
+\sum_{i=1}^N
+\delta_{\theta_{\lfloor Nt\rfloor}^i}.
+\]</span></p>
+<p>Suppose, for example, that the limiting measure <span class="math inline">\(\bar\mu_t\)</span> is non-atomic, as would be the case if it admitted a density. Define the finite set</p>
+<p><span class="math display">\[
+A_N
+=
+\left\{
+\theta_{\lfloor Nt\rfloor}^1,
+\ldots,
+\theta_{\lfloor Nt\rfloor}^N
+\right\}.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+\mu_t^N(A_N)=1,
+\]</span></p>
+<p>whereas</p>
+<p><span class="math display">\[
+\bar\mu_t(A_N)=0.
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\|\mu_t^N-\bar\mu_t\|_{\mathrm{TV}}
+\geq
+\left|
+\mu_t^N(A_N)
+-
+\bar\mu_t(A_N)
+\right|
+=
+1.
+\]</span></p>
+<p>Thus convergence in total variation is impossible.</p>
+<p>Weak convergence, on the other hand, forgets the microscopic atomic structure and compares measures through observables:</p>
+<p><span class="math display">\[
+\mu^N\Rightarrow\bar\mu
+\qquad\Longrightarrow\qquad
+\langle f,\mu^N\rangle
+\to
+\langle f,\bar\mu\rangle.
+\]</span></p>
+<p>This is exactly the relevant notion for the neural network, because the output itself is an observable of the empirical measure:</p>
+<p><span class="math display">\[
+g_\theta^N(x)
+=
+\left\langle
+c\sigma(w\cdot x),
+\mu^N
+\right\rangle.
+\]</span></p>
+</section>
+</section>
+<section id="the-dropout-corrections" class="level2">
+<h2 class="anchored" data-anchor-id="the-dropout-corrections">The dropout corrections</h2>
+<p>The law of large numbers says that dropout disappears at leading order. The natural next question is therefore:</p>
+<blockquote class="blockquote">
+<p>At what scale does dropout become visible?</p>
+</blockquote>
+<p>The empirical-measure evolution can be decomposed schematically as</p>
+<p><span class="math display">\[
+\langle f,\mu_t^N\rangle
+-
+\langle f,\mu_0^N\rangle
+=
+\int_0^t
+A_f(\mu_s^N)\,ds
++
+B_f^N(t)
++
+M_f^N(t)
++
+R_f^N(t),
+\]</span></p>
+<p>where</p>
+<ul>
+<li><span class="math inline">\(A_f\)</span> is the deterministic mean-field drift,</li>
+<li><span class="math inline">\(B_f^N\)</span> is a predictable dropout bias,</li>
+<li><span class="math inline">\(M_f^N\)</span> is a centred martingale generated by dropout,</li>
+<li><span class="math inline">\(R_f^N\)</span> contains higher-order Taylor and discretisation errors.</li>
+</ul>
+<p>Both <span class="math inline">\(B_f^N\)</span> and <span class="math inline">\(M_f^N\)</span> turn out to be of order <span class="math inline">\(N^{-1}\)</span>.</p>
+<p>For convenience, define</p>
+<p><span class="math display">\[
+\phi_m(c,w)
+:=
+c\sigma(w\cdot x_m)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+b_m^f(c,w)
+:=
+\sigma(w\cdot x_m)\partial_cf(c,w)
++
+c\sigma'(w\cdot x_m)
+x_m\cdot\nabla_wf(c,w).
+\]</span></p>
+<p>We furthermore write</p>
+<p><span class="math display">\[
+c_m^f(c,w)
+:=
+c\sigma(w\cdot x_m)b_m^f(c,w).
+\]</span></p>
+<section id="martingale-limit" class="level3">
+<h3 class="anchored" data-anchor-id="martingale-limit">Martingale limit</h3>
+<div id="thm-martingale-limit" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2</strong></span> Let <span class="math inline">\(T&lt;\infty\)</span>, suppose that the required assumptions hold, and suppose that</p>
+<p><span class="math display">\[
+\mu^N\Rightarrow\bar\mu,
+\]</span></p>
+<p>where the limit is deterministic and continuous. Then, for every</p>
+<p><span class="math display">\[
+f\in C_b^2(\mathbb R^{1+d}),
+\]</span></p>
+<p>we have</p>
+<p><span id="eq-martingale-convergence"><span class="math display">\[
+N M_f^N
+\Rightarrow
+G_f
+\tag{4}\]</span></span></p>
+<p>in <span class="math inline">\(D([0,T];\mathbb R)\)</span>, where <span class="math inline">\(G_f\)</span> is a continuous centred Gaussian martingale satisfying</p>
+<p><span class="math display">\[
+\langle G_f\rangle_t
+=
+\int_0^t
+\Gamma_f(\bar\mu_s)\,ds.
+\]</span></p>
+</div>
+<p>Thus the dropout martingale has magnitude</p>
+<p><span class="math display">\[
+M_f^N
+=
+O_{\mathbb P}(N^{-1}).
+\]</span></p>
+<p>The Gaussian process <span class="math inline">\(G_f\)</span> gives the first non-trivial stochastic contribution generated specifically by dropout.</p>
+</section>
+<section id="predictable-bias" class="level3">
+<h3 class="anchored" data-anchor-id="predictable-bias">Predictable bias</h3>
+<p>Dropout is not merely centred noise. It also produces a systematic deterministic correction.</p>
+<div id="thm-predictable-bias" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3</strong></span> Let <span class="math inline">\(T&lt;\infty\)</span>, suppose that the required assumptions hold, and suppose that</p>
+<p><span class="math display">\[
+\mu^N\Rightarrow\bar\mu,
+\]</span></p>
+<p>where the limit is deterministic and continuous. Then, for every</p>
+<p><span class="math display">\[
+f\in C_b^2(\mathbb R^{1+d}),
+\]</span></p>
+<p>we have</p>
+<p><span id="eq-predictable-bias"><span class="math display">\[
+\sup_{0\leq t\leq T}
+\left|
+N B_f^N(t)
++
+\frac{\alpha V}{n}
+\sum_{m=1}^n
+\int_0^t
+\left\langle
+c_m^f,\bar\mu_s
+\right\rangle ds
+\right|
+\xrightarrow{\mathbb P}
+0.
+\tag{5}\]</span></span></p>
+</div>
+<p>Therefore,</p>
+<p><span class="math display">\[
+B_f^N
+=
+O_{\mathbb P}(N^{-1}).
+\]</span></p>
+<p>Together, the two results give</p>
+<p><span class="math display">\[
+N(M_f^N+B_f^N)
+\Rightarrow
+G_f
+-
+\frac{\alpha V}{n}
+\sum_{m=1}^n
+\int_0^\cdot
+\left\langle
+c_m^f,\bar\mu_s
+\right\rangle ds.
+\]</span></p>
+<p>Hence dropout first becomes visible at the <span class="math inline">\(N^{-1}\)</span> scale through two distinct effects:</p>
+<ol type="1">
+<li>a random Gaussian forcing;</li>
+<li>a deterministic predictable bias.</li>
+</ol>
+</section>
+</section>
+<section id="central-limit-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="central-limit-theorem">Central limit theorem</h2>
+<p>The dropout corrections above live at order <span class="math inline">\(N^{-1}\)</span>. But the empirical measure itself already has larger fluctuations caused by the random initialization.</p>
+<p>This motivates defining</p>
+<p><span class="math display">\[
+\Xi_t^N
+:=
+\sqrt N
+\left(
+\mu_t^N-\bar\mu_t
+\right).
+\]</span></p>
+<p>Let</p>
+<p><span class="math display">\[
+D=1+d.
+\]</span></p>
+<p>We work in a negative Sobolev space</p>
+<p><span class="math display">\[
+W^{-J,2}(\Theta),
+\]</span></p>
+<p>where <span class="math inline">\(\Theta\subset\mathbb R^D\)</span> is a bounded domain containing the parameter trajectories.</p>
+<p>To describe the limiting dynamics, first linearize <span class="math inline">\(A_f\)</span>. For a signed measure or distribution <span class="math inline">\(\xi\)</span>,</p>
+<p><span class="math display">\[
+D A_f(\mu)[\xi]
+=
+\frac{\alpha}{n}
+\sum_{m=1}^n
+\left[
+\left(
+y_m-\langle\phi_m,\mu\rangle
+\right)
+\langle b_m^f,\xi\rangle
+-
+\langle\phi_m,\xi\rangle
+\langle b_m^f,\mu\rangle
+\right].
+\]</span></p>
+<p>We define the time-dependent linear operator <span class="math inline">\(\mathcal L_s\)</span> weakly by</p>
+<p><span class="math display">\[
+\left\langle
+\mathcal L_s f,\xi
+\right\rangle
+:=
+D A_f(\bar\mu_s)[\xi].
+\]</span></p>
+<div id="thm-central-limit" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4</strong></span> Suppose the required assumptions hold and let</p>
+<p><span class="math display">\[
+J
+\geq
+3
+\left\lceil
+\frac{D}{2}
+\right\rceil
++7.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+\Xi^N
+=
+\sqrt N
+(\mu^N-\bar\mu)
+\Rightarrow
+\Xi
+\]</span></p>
+<p>in</p>
+<p><span class="math display">\[
+D
+\left(
+[0,T];
+W^{-J,2}(\Theta)
+\right),
+\]</span></p>
+<p>where <span class="math inline">\(\Xi\)</span> is the unique continuous solution of</p>
+<p><span id="eq-fluctuation-evolution"><span class="math display">\[
+\langle f,\Xi_t\rangle
+=
+\langle f,\Xi_0\rangle
++
+\int_0^t
+\langle\mathcal L_sf,\Xi_s\rangle\,ds
+\tag{6}\]</span></span></p>
+<p>for every</p>
+<p><span class="math display">\[
+f\in C_c^\infty(\Theta).
+\]</span></p>
+</div>
+<p>The initial condition is Gaussian. More precisely,</p>
+<p><span class="math display">\[
+\operatorname{Cov}
+\left(
+\langle f,\Xi_0\rangle,
+\langle g,\Xi_0\rangle
+\right)
+=
+\langle fg,\bar\mu_0\rangle
+-
+\langle f,\bar\mu_0\rangle
+\langle g,\bar\mu_0\rangle.
+\]</span></p>
+<p>Thus the randomness in the central limit theorem comes from the i.i.d. initialization.</p>
+<p>There is no new Gaussian forcing term in <a href="#eq-fluctuation-evolution" class="quarto-xref">Equation&nbsp;6</a>.</p>
+<p>This may initially look surprising because <a href="#thm-martingale-limit" class="quarto-xref">Theorem&nbsp;2</a> showed that the dropout martingale itself has a Gaussian limit. The difference is the scale.</p>
+<p>Indeed,</p>
+<p><span class="math display">\[
+M_f^N
+=
+O_{\mathbb P}(N^{-1}),
+\]</span></p>
+<p>and therefore</p>
+<p><span class="math display">\[
+\sqrt N M_f^N
+=
+\frac1{\sqrt N}
+\left(
+N M_f^N
+\right)
+\xrightarrow{\mathbb P}
+0.
+\]</span></p>
+<p>Likewise,</p>
+<p><span class="math display">\[
+\sqrt N B_f^N
+\xrightarrow{\mathbb P}
+0.
+\]</span></p>
+<p>The dropout forcing is therefore too small to survive at the <span class="math inline">\(N^{-1/2}\)</span> central-limit scale.</p>
+<p>The CLT can be summarized formally as</p>
+<p><span class="math display">\[
+\mu_t^N
+\approx
+\bar\mu_t
++
+\frac1{\sqrt N}\Xi_t.
+\]</span></p>
+<p>The nonlinear mean-field equation determines the trajectory <span class="math inline">\(\bar\mu_t\)</span>, and its linearization propagates the Gaussian initialization fluctuations.</p>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>The three results above reveal a hierarchy of scales.</p>
+<p>At leading order,</p>
+<p><span class="math display">\[
+\mu_t^N
+\approx
+\bar\mu_t,
+\]</span></p>
+<p>and dropout disappears.</p>
+<p>At the first fluctuation scale,</p>
+<p><span class="math display">\[
+\mu_t^N
+=
+\bar\mu_t
++
+O_{\mathbb P}(N^{-1/2}),
+\]</span></p>
+<p>the randomness is generated by initialization.</p>
+<p>Dropout only becomes visible at the finer <span class="math inline">\(N^{-1}\)</span> scale.</p>
+<p>Schematically,</p>
+<p><span class="math display">\[
+\boxed{
+\mu_t^N
+=
+\underbrace{\bar\mu_t}_{\text{mean field}}
++
+\underbrace{
+N^{-1/2}\Xi_t
+}_{\text{initialization}}
++
+\underbrace{
+N^{-1}(\text{dropout effects})
+}_{\text{martingale + bias}}
++\cdots
+}
+\]</span></p>
+<p>This gives the hierarchy</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Scale</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(1\)</span></td>
+<td>deterministic mean-field dynamics</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(N^{-1/2}\)</span></td>
+<td>initialization fluctuations</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(N^{-1}\)</span></td>
+<td>dropout martingale and predictable bias</td>
+</tr>
+</tbody>
+</table>
+<p>The <span class="math inline">\(N^{-1}\)</span> term in the expansion is still heuristic: although we have identified the dropout martingale and predictable bias individually at this scale, we have not proved a complete second-order expansion of the empirical-measure process.</p>
+<section id="why-is-dropout-noise-smaller-than-sgd-noise" class="level3">
+<h3 class="anchored" data-anchor-id="why-is-dropout-noise-smaller-than-sgd-noise">Why is dropout noise smaller than SGD noise?</h3>
+<p>There is also an interesting comparison with stochastic gradient descent.</p>
+<p>In one-sample SGD, one random observation is sampled at each iteration. The same sampled observation then affects all <span class="math inline">\(N\)</span> neurons simultaneously. The resulting randomness is therefore strongly correlated across the population.</p>
+<p>Dropout is different. The variables</p>
+<p><span class="math display">\[
+\eta_k^1,\ldots,\eta_k^N
+\]</span></p>
+<p>are independent across neurons. The leading martingale increment has the schematic form</p>
+<p><span class="math display">\[
+\frac1{N^2}
+\sum_{i=1}^N
+\eta_k^i a_k^i.
+\]</span></p>
+<p>Because the <span class="math inline">\(N\)</span> terms are independent and centred, their sum has magnitude <span class="math inline">\(O_{\mathbb P}(\sqrt N)\)</span>. Hence one increment is</p>
+<p><span class="math display">\[
+O_{\mathbb P}(N^{-3/2}).
+\]</span></p>
+<p>Accumulating <span class="math inline">\(O(N)\)</span> independent martingale increments produces total size</p>
+<p><span class="math display">\[
+O_{\mathbb P}(N^{-1}).
+\]</span></p>
+<p>For one-sample SGD, by contrast, the randomness is shared across all neurons and the resulting martingale is typically of order</p>
+<p><span class="math display">\[
+O_{\mathbb P}(N^{-1/2}).
+\]</span></p>
+<p>Independent neuron-wise dropout noise therefore averages out one additional time.</p>
+</section>
+<section id="second-order-fluctuations-around-the-limit" class="level3">
+<h3 class="anchored" data-anchor-id="second-order-fluctuations-around-the-limit">Second-order fluctuations around the limit</h3>
+<p>The central limit theorem identifies the <span class="math inline">\(N^{-1/2}\)</span> correction. If our goal is specifically to study dropout, however, this scale is too coarse.</p>
+<p>To expose the <span class="math inline">\(N^{-1}\)</span> contribution, we first subtract the fluctuation generated by initialization.</p>
+<p>Let <span class="math inline">\(Y^N=(Y_t^N)_{t\in[0,T]}\)</span> solve</p>
+<p><span class="math display">\[
+\langle f,Y_t^N\rangle
+=
+\langle f,\Xi_0^N\rangle
++
+\int_0^t
+\langle\mathcal L_sf,Y_s^N\rangle\,ds.
+\]</span></p>
+<p>Thus <span class="math inline">\(Y^N\)</span> is the first-order approximation obtained by propagating the finite-<span class="math inline">\(N\)</span> initialization fluctuation through the linearized mean-field dynamics.</p>
+<p>Define the second-order residual</p>
+<p><span class="math display">\[
+Z_t^N
+:=
+N
+\left(
+\mu_t^N
+-
+\bar\mu_t
+-
+\frac1{\sqrt N}Y_t^N
+\right).
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+Z_t^N
+=
+\sqrt N
+\left(
+\Xi_t^N-Y_t^N
+\right).
+\]</span></p>
+<p>A second-order fluctuation theorem would consist of proving relative compactness of</p>
+<p><span class="math display">\[
+\{Z^N\}_{N\geq1}
+\]</span></p>
+<p>and identifying its limiting evolution.</p>
+<p>Such a result would justify an expansion of the form</p>
+<p><span class="math display">\[
+\mu_t^N
+=
+\bar\mu_t
++
+\frac1{\sqrt N}Y_t^N
++
+\frac1N Z_t
++
+o_{\mathbb P}(N^{-1}).
+\]</span></p>
+<p>The Gaussian dropout martingale from <a href="#thm-martingale-limit" class="quarto-xref">Theorem&nbsp;2</a> and the deterministic bias from <a href="#thm-predictable-bias" class="quarto-xref">Theorem&nbsp;3</a> should then appear in the equation for <span class="math inline">\(Z\)</span>.</p>
+<p>The first-order CLT therefore tells us how a finite network differs from its mean-field limit, while a second-order theorem should tell us how <strong>dropout itself</strong> modifies the finite-width dynamics.</p>
+</section>
+</section>
+<section id="singular-limit-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="singular-limit-analysis">Singular limit analysis</h2>
+<p>The predictable bias also has a natural interpretation as an implicit regularizer.</p>
+<p>Define the noise-free objective on measures by</p>
+<p><span class="math display">\[
+\mathcal L(\mu)
+=
+\frac1{2n}
+\sum_{m=1}^n
+\left(
+y_m
+-
+\left\langle
+c\sigma(w\cdot x_m),
+\mu
+\right\rangle
+\right)^2.
+\]</span></p>
+<p>The set of zero-loss solutions is</p>
+<p><span class="math display">\[
+\Gamma
+:=
+\left\{
+\mu:
+\mathcal L(\mu)=0
+\right\}.
+\]</span></p>
+<p>For a loss depending on a noise variable <span class="math inline">\(\eta\)</span>, singular-limit analyses of noise injection associate to the noise the regularizer</p>
+<p><span class="math display">\[
+\operatorname{Reg}
+=
+\frac12
+\Delta_\eta
+\widehat{\mathcal L}(\cdot,0).
+\]</span></p>
+<p>For our dropout network,</p>
+<p><span class="math display">\[
+g_{\theta,\eta}^N(x)
+=
+\frac1N
+\sum_{i=1}^N
+(1+\eta^i)c^i\sigma(w^i\cdot x).
+\]</span></p>
+<p>The dropout loss is</p>
+<p><span class="math display">\[
+\mathcal L^N(\theta,\eta)
+=
+\frac1{2n}
+\sum_{m=1}^n
+\left(
+y_m
+-
+g_{\theta,\eta}^N(x_m)
+\right)^2.
+\]</span></p>
+<p>Differentiating twice with respect to the dropout variables gives</p>
+<p><span class="math display">\[
+\Delta_\eta
+\mathcal L^N(\theta,0)
+=
+\frac1{nN^2}
+\sum_{m=1}^n
+\sum_{i=1}^N
+(c^i)^2
+\sigma(w^i\cdot x_m)^2.
+\]</span></p>
+<p>This motivates the functional</p>
+<p><span class="math display">\[
+\mathcal R(\mu)
+:=
+\frac1{2n}
+\sum_{m=1}^n
+\left\langle
+c^2\sigma(w\cdot x_m)^2,
+\mu
+\right\rangle.
+\]</span></p>
+<p>We then have</p>
+<p><span class="math display">\[
+\frac12
+\Delta_\eta
+\mathcal L^N(\theta,0)
+=
+\frac1N
+\mathcal R(\nu^N).
+\]</span></p>
+<p>Thus the dropout regularizer is weaker than the original loss by a factor <span class="math inline">\(N^{-1}\)</span>.</p>
+<p>Since <span class="math inline">\(\mathcal R\)</span> is linear in <span class="math inline">\(\mu\)</span>, its first variation is</p>
+<p><span class="math display">\[
+\frac{\delta\mathcal R}{\delta\mu}(c,w)
+=
+\frac1{2n}
+\sum_{m=1}^n
+c^2
+\sigma(w\cdot x_m)^2.
+\]</span></p>
+<p>Its gradient with respect to the neuron parameter <span class="math inline">\(\theta=(c,w)\)</span> is</p>
+<p><span class="math display">\[
+\nabla_\theta
+\frac{\delta\mathcal R}{\delta\mu}(c,w)
+=
+\frac1n
+\sum_{m=1}^n
+\begin{pmatrix}
+c\sigma(w\cdot x_m)^2
+\\[4pt]
+c^2
+\sigma(w\cdot x_m)
+\sigma'(w\cdot x_m)x_m
+\end{pmatrix}.
+\]</span></p>
+<p>In Wasserstein notation, define</p>
+<p><span class="math display">\[
+\operatorname{grad}_{W_2}\mathcal R(\mu)
+:=
+-
+\nabla_\theta\cdot
+\left(
+\mu
+\nabla_\theta
+\frac{\delta\mathcal R}{\delta\mu}
+\right).
+\]</span></p>
+<p>Its weak action on a smooth test function is</p>
+<p><span class="math display">\[
+\left\langle
+f,
+\operatorname{grad}_{W_2}\mathcal R(\mu)
+\right\rangle
+=
+\left\langle
+\nabla_\theta f
+\cdot
+\nabla_\theta
+\frac{\delta\mathcal R}{\delta\mu},
+\mu
+\right\rangle.
+\]</span></p>
+<p>Substituting the first variation gives</p>
+<p><span class="math display">\[
+\left\langle
+f,
+\operatorname{grad}_{W_2}\mathcal R(\mu)
+\right\rangle
+=
+\frac1n
+\sum_{m=1}^n
+\langle c_m^f,\mu\rangle.
+\]</span></p>
+<p>The predictable dropout bias can therefore be written as</p>
+<p><span class="math display">\[
+B_f^N(t)
+\approx
+-
+\frac{\alpha V}{N}
+\int_0^t
+\left\langle
+f,
+\operatorname{grad}_{W_2}
+\mathcal R(\mu_s^N)
+\right\rangle
+ds.
+\]</span></p>
+<p>Similarly, the leading mean-field drift is generated by the Wasserstein gradient of the noise-free loss.</p>
+<p>Formally, the empirical-measure evolution therefore has the structure</p>
+<p><span class="math display">\[
+\partial_t\mu_t^N
+\approx
+-
+\alpha
+\operatorname{grad}_{W_2}
+\mathcal L(\mu_t^N)
+-
+\frac{\alpha V}{N}
+\operatorname{grad}_{W_2}
+\mathcal R(\mu_t^N)
++
+\text{noise}.
+\]</span></p>
+<p>This reveals two time scales.</p>
+<p>The first is a fast scale, governed by</p>
+<p><span class="math display">\[
+\text{grad}_{W_2}\mathcal L.
+\]</span></p>
+<p>The second is a slow regularization scale, governed by</p>
+<p><span class="math display">\[
+\text{grad}_{W_2}\mathcal R.
+\]</span></p>
+<p>On the ordinary mean-field time scale, the second term disappears as <span class="math inline">\(N\to\infty\)</span>, precisely as predicted by the law of large numbers.</p>
+<p>But suppose the fast dynamics have already driven the system close to</p>
+<p><span class="math display">\[
+\Gamma
+=
+\{\mu:\mathcal L(\mu)=0\}.
+\]</span></p>
+<p>There,</p>
+<p><span class="math display">\[
+\operatorname{grad}_{W_2}\mathcal L
+\approx0,
+\]</span></p>
+<p>and the smaller dropout-induced drift may become significant.</p>
+<p>To observe this slow dynamics, accelerate time by another factor <span class="math inline">\(N\)</span>:</p>
+<p><span class="math display">\[
+\widetilde\mu_t^N
+:=
+\mu_{Nt}^N
+=
+\nu_{\lfloor N^2t\rfloor}^N.
+\]</span></p>
+<p>Formally,</p>
+<p><span class="math display">\[
+\partial_t
+\widetilde\mu_t^N
+\approx
+-
+N\alpha
+\operatorname{grad}_{W_2}
+\mathcal L(\widetilde\mu_t^N)
+-
+\alpha V
+\operatorname{grad}_{W_2}
+\mathcal R(\widetilde\mu_t^N)
++
+\text{rescaled noise}.
+\]</span></p>
+<p>As <span class="math inline">\(N\to\infty\)</span>, the first term becomes infinitely fast. This suggests that the system should remain confined near the zero-loss manifold <span class="math inline">\(\Gamma\)</span>, while the remaining order-one dynamics select among the measures in <span class="math inline">\(\Gamma\)</span> according to <span class="math inline">\(\mathcal R\)</span>.</p>
+<p>Schematically,</p>
+<p><span class="math display">\[
+\boxed{
+\text{fast optimization}
+\quad\longrightarrow\quad
+\Gamma
+\quad\longrightarrow\quad
+\text{slow dropout-driven selection}.
+}
+\]</span></p>
+<p>In this interpretation, dropout may be invisible in the leading mean-field limit while still determining <strong>which zero-loss solution is selected over a longer time scale</strong>.</p>
+<p>Making this rigorous remains an open problem. One would need, among other things, compactness and confinement estimates near <span class="math inline">\(\Gamma\)</span>, control of the martingale and Taylor remainders over <span class="math inline">\(O(N^2)\)</span> training iterations, and identification and uniqueness of the resulting constrained flow.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>The central question was:</p>
+<blockquote class="blockquote">
+<p><strong>How does dropout affect the training dynamics of a wide one-hidden-layer neural network?</strong></p>
+</blockquote>
+<p>The answer depends on the scale at which the dynamics are observed.</p>
+<p>At leading order, dropout does not affect the mean-field evolution:</p>
+<p><span class="math display">\[
+\mu_t^N
+\longrightarrow
+\bar\mu_t.
+\]</span></p>
+<p>At the <span class="math inline">\(N^{-1/2}\)</span> central-limit scale, the dominant finite-width fluctuations are generated by the random initialization:</p>
+<p><span class="math display">\[
+\mu_t^N
+=
+\bar\mu_t
++
+\frac1{\sqrt N}\Xi_t
++
+o_{\mathbb P}(N^{-1/2}).
+\]</span></p>
+<p>The initialization fluctuations are Gaussian and are propagated by the linearization of the deterministic mean-field dynamics.</p>
+<p>Dropout first becomes visible at the finer <span class="math inline">\(N^{-1}\)</span> scale. There it produces both</p>
+<p><span class="math display">\[
+\text{random Gaussian forcing}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\text{deterministic predictable bias}.
+\]</span></p>
+<p>The resulting hierarchy is therefore</p>
+<p><span class="math display">\[
+\boxed{
+\begin{array}{rcl}
+1
+&amp;:&amp;
+\text{deterministic mean-field dynamics},
+\\[5pt]
+N^{-1/2}
+&amp;:&amp;
+\text{Gaussian initialization fluctuations},
+\\[5pt]
+N^{-1}
+&amp;:&amp;
+\text{dropout martingale and bias}.
+\end{array}
+}
+\]</span></p>
+<p>The predictable bias additionally admits the interpretation of a Wasserstein gradient generated by an implicit dropout regularizer. This suggests a further separation between fast optimization toward the zero-loss manifold and slow dropout-induced selection along that manifold.</p>
+<p>The main lesson is therefore not that dropout disappears in wide neural networks. Rather, <strong>its effect moves to a finer scale</strong>.</p>
+<p>Mean-field theory allows us to separate these scales: the deterministic training dynamics, the leading finite-width fluctuations, and finally the smaller stochastic and regularizing effects produced specifically by dropout.</p>
+
+
+</section>
+
+</div></main> <!-- /main -->
+</div>
+<script>
+  document.querySelectorAll('[data-root-href]').forEach(function (element) {
+    element.setAttribute('href', element.dataset.rootHref);
+  });
+  const siteRoutes = {
+    Home: '/',
+    Projects: '/projects',
+    Research: '/research',
+    Writing: '/blog/',
+    CV: '/cv.pdf'
+  };
+  document.querySelectorAll('.navbar .nav-link').forEach(function (element) {
+    const label = element.textContent.trim();
+    if (siteRoutes[label]) element.setAttribute('href', siteRoutes[label]);
+  });
+  const brand = document.querySelector('.navbar-brand');
+  if (brand) brand.setAttribute('href', '/');
+  document.querySelectorAll('.quarto-listing a[href$="/index.html"]').forEach(function (element) {
+    const match = element.getAttribute('href').match(/(?:\.\/)?([^/]+)\/index\.html$/);
+    if (match) element.setAttribute('href', `/blog/${match[1]}/`);
+  });
+  document.querySelectorAll('.quarto-title-meta-heading').forEach(function (element) {
+    if (element.textContent.trim() === 'Published') element.textContent = 'Published';
+  });
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/yazanmashal\.com\/blog");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+ <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -2,7 +2,7 @@
   {
     "id": "mean-field",
     "title": "Mean-Field Analysis of Dropout Neural Networks",
-    "date": "2026-09-20",
+    "date": "2026-09-23",
     "excerpt": "We study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.",
     "category": "Mathematics",
     "tags": [
@@ -10,7 +10,7 @@
       "Neural-Networks",
       "Dropout"
     ],
-    "isoDate": "2026-09-20",
+    "isoDate": "2026-09-23",
     "wordCount": 1780,
     "readingTime": 9,
     "url": "/blog/mean-field/"

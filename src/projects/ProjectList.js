@@ -55,15 +55,15 @@ function ProjectList() {
       status: "Ongoing practice",
       link: "https://github.com/yazanmashal03/project-euler",
     },
-    {
-      title: "Drainer",
-      description:
-        "A minimal reminder of how much of the year has passed and how much remains, built as a small reflective experiment.",
-      imageUrl: hourglass,
-      tags: ["JavaScript", "Interactive"],
-      status: "Personal tool",
-      link: "https://yazanmashal.com/drainer",
-    },
+    // {
+    //   title: "Drainer",
+    //   description:
+    //     "A minimal reminder of how much of the year has passed and how much remains, built as a small reflective experiment.",
+    //   imageUrl: hourglass,
+    //   tags: ["JavaScript", "Interactive"],
+    //   status: "Personal tool",
+    //   link: "https://yazanmashal.com/drainer",
+    // },
   ];
 
   return (

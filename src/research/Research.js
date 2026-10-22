@@ -17,6 +17,7 @@ const Research = () => {
         ],
         paperLink: "https://essay.utwente.nl/100665/",
         codeLink: "https://github.com/yazanmashal03/projects/tree/main/bachelor_thesis/src",
+        slidesLink: "",
       },
       {
         title: "Developing a Parity Game GUI",
@@ -24,6 +25,7 @@ const Research = () => {
         tags: ["Grade: 8/10", "Design project"],
         paperLink: "https://bachelorshowcase-eemcs.apps.utwente.nl/view/4XMBs3wv",
         codeLink: "https://github.com/MikiVanousek/parity-games",
+        slidesLink: "",
         supervisors: [{ name: "Prof. Tom van Dijk", link: "https://www.tvandijk.nl/" }],
       },
       {
@@ -32,6 +34,7 @@ const Research = () => {
         tags: ["Grade: 9/10", "Internship"],
         paperLink: "https://drive.google.com/file/d/1pxxkhMFYWGncaZM9RqVzO3sQVQDbM8vP/view",
         codeLink: "",
+        slidesLink: "",
         supervisors: [{ name: "Alex van Oostrum", link: "https://www.linkedin.com/in/alex-van-oostrum-01860722/?originalSubdomain=nl" }],
       },
       {
@@ -40,6 +43,7 @@ const Research = () => {
         tags: ["Grade: 9.5/10", "Best grade", "R"],
         paperLink: "https://drive.google.com/file/d/1hdskYpqbOcW-UjXvUKOZeBsUe7nqk_XS/view",
         codeLink: "",
+        slidesLink: "",
       },
       {
         title: "Modeling the Waters of Walsoorden",
@@ -47,14 +51,16 @@ const Research = () => {
         tags: ["Grade: 7.5/10", "Python"],
         paperLink: "https://drive.google.com/file/d/1TQw9C-T4BvVM6TWpMmMROBagTlJeUqRB/view",
         codeLink: "",
+        slidesLink: "",
       },
     ],
     master: [
       {
         title: "Mean-Field Analysis of Dropout Neural Networks",
         description: "We study the empirical measure of the neuron parameters. Under suitable regularity and moment assumptions, we prove a law of large numbers, convergence of the fluctuations, and a central-limit theorem.",
-        tags: ["Ongoing", "Mean-Field", "Dropout Neural Networks", "Master thesis"],
+        tags: ["Grade: 8/10", "Mean-Field", "Dropout Neural Networks", "Master thesis"],
         paperLink: "https://resolver.tudelft.nl/uuid:1a8dfbea-0496-40af-9ff9-8c68e4d0d35d",
+        slidesLink: "https://drive.google.com/file/d/1Ts-jGCHxGwL-m2Uoq1eOIBb1j0eeoJWx/view?usp=sharing",
         supervisors: [
           { name: "Prof. Frank Redig", link: "https://diamhomes.ewi.tudelft.nl/~jredig/" },
           { name: "Dr. Anna Shalova", link: "https://sites.google.com/view/annashalova" },
@@ -66,6 +72,7 @@ const Research = () => {
         tags: ["Grade: 9/10", "Machine learning"],
         paperLink: "https://drive.google.com/file/d/19KqXkUTSxfgApSLAwLrBlYemgyrPeU9m/view?usp=sharing",
         codeLink: "https://github.com/yazanmashal03/ntk_analysis",
+        slidesLink: "",
       },
       {
         title: "Characterising Toxicity in Generative Large Language Models",
@@ -73,6 +80,7 @@ const Research = () => {
         tags: ["Grade: 8/10", "NLP"],
         paperLink: "https://drive.google.com/file/d/1aD4txp7KNLjEfj0frm9kXpeo4sIBfiJt/view?usp=sharing",
         codeLink: "https://github.com/yazanmashal03/nlp-project",
+        slidesLink: "",
       },
       {
         title: "Style Transfer for Image Processing",
@@ -80,6 +88,7 @@ const Research = () => {
         tags: ["Grade: 9/10", "Computer vision", "Python"],
         paperLink: "https://drive.google.com/file/d/1c6DutNdOe7_ifEenEBA9bR5JigKbgQ_9/view?usp=sharing",
         codeLink: "https://drive.google.com/file/d/1GnIklHuFMKDmHaqtNKw9ipK36vkBU77t/view?usp=sharing",
+        slidesLink: "",
       },
     ],
     pub: [
@@ -89,6 +98,7 @@ const Research = () => {
         tags: ["Preprint", "StatML"],
         paperLink: "https://arxiv.org/abs/2512.10188",
         codeLink: "https://github.com/yazanmashal03/random-minibatches",
+        slidesLink: "",
       },
     ],
   };
@@ -167,6 +177,11 @@ const Research = () => {
               {researchItem.codeLink && (
                 <a href={researchItem.codeLink} target="_blank" rel="noopener noreferrer">
                   View code
+                </a>
+              )}
+              {researchItem.slidesLink && (
+                <a href={researchItem.slidesLink} target="_blank" rel="noopener noreferrer">
+                  View slides
                 </a>
               )}
             </div>

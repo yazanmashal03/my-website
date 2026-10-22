@@ -1,22 +1,5 @@
 [
   {
-    "id": "gd-using-ot",
-    "title": "Gradient Descent Using Optimal Transport",
-    "date": "2026-09-24",
-    "excerpt": "An introduction to interpreting gradient descent through optimal transport.",
-    "category": "Mathematics",
-    "tags": [
-      "Optimization",
-      "Optimal Transport",
-      "Gradient Descent"
-    ],
-    "draft": true,
-    "isoDate": "2026-09-24",
-    "wordCount": 4,
-    "readingTime": 1,
-    "url": "/blog/gd-using-ot/"
-  },
-  {
     "id": "mean-field",
     "title": "Mean-Field Analysis of Dropout Neural Networks",
     "date": "2026-09-23",

@@ -47,10 +47,6 @@ function AppShell() {
 
   return (
     <div className="app-shell">
-      <div className="background-orb orb-a" />
-      <div className="background-orb orb-b" />
-      <div className="background-grid" />
-
       <header className="site-header">
         <div className="site-header__inner">
           <Link to="/" className="site-brand" aria-label="Yazan Mash'Al home">
@@ -65,7 +61,7 @@ function AppShell() {
 
                 return (
                   <li key={link.to}>
-                    <Link className={isActive ? "is-active" : ""} to={link.to}>
+                    <Link className={isActive ? "is-active" : ""} aria-current={isActive ? "page" : undefined} to={link.to}>
                       {link.label}
                     </Link>
                   </li>
@@ -86,7 +82,8 @@ function AppShell() {
         </div>
       </header>
 
-      <main className="site-main">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <main id="main-content" className="site-main">
         <Routes>
           <Route path="/" element={<About />} />
           {/* <Route path="/now" element={<Now />} /> */}

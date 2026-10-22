@@ -8,6 +8,7 @@ listing:
     - manhattan/index.qmd
     - martingales/index.qmd
     - reinforcement/index.qmd
+    - mean-field/index.qmd
   type: default
   sort: "date desc"
   fields: [date, title, description, categories]

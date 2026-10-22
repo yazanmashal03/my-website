@@ -73,6 +73,7 @@ function ResearchList() {
           tags={item.tags}
           paperLink={item.paperLink}
           codeLink={item.codeLink}
+          slidesLink={item.slidesLink}
         />
       ))}
     </div>

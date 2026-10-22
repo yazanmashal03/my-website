@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1789712433.77553 "/Users/yazanmashal/Desktop/projects/my-website/cv.tex" "cv.pdf" "cv" 1789712434.32783 0
-  "/Users/yazanmashal/Desktop/projects/my-website/cv.tex" 1789712433.59375 4498 3397e446d8941bc09d5ccd175ff536e4 ""
+["pdflatex"] 1790750356.72484 "/Users/yazanmashal/Desktop/projects/my-website/cv.tex" "cv.pdf" "cv" 1790750357.40306 0
+  "/Users/yazanmashal/Desktop/projects/my-website/cv.tex" 1790750356.52287 4566 cf16d4faebc34d7cbda064aafb4cd548 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc" 1254269338 3031 6c4d3515bf7115d8518af1c9ab97ca44 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -91,9 +91,9 @@
   "/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1737964763.57754 5467645 128b85b7cde5f5edc5cb7f1dd7ff8736 ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1737964651 8221421 5d5b140525806b8bc0fc8ab6f4591b2b ""
   "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
-  "cv.aux" 1789712434.27679 162 55205a9e8a8eca30d36afb389b0617bf "pdflatex"
-  "cv.out" 1789712434.10466 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "cv.tex" 1789712433.59375 4498 3397e446d8941bc09d5ccd175ff536e4 ""
+  "cv.aux" 1790750357.32971 162 55205a9e8a8eca30d36afb389b0617bf "pdflatex"
+  "cv.out" 1790750357.07186 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "cv.tex" 1790750356.52287 4566 cf16d4faebc34d7cbda064aafb4cd548 ""
   "src/assets/profile-picture.jpg" 1772786865.83061 60408 6b30d7b7666b1e7d9e1c5b3291e7dd81 ""
   (generated)
   "cv.aux"

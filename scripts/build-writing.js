@@ -4,6 +4,7 @@ const { spawnSync } = require("child_process");
 
 const rootDir = path.join(__dirname, "..");
 const writingDir = path.join(rootDir, "writing");
+const buildDir = path.join(writingDir, "_build");
 const manifestFile = path.join(rootDir, "public", "blog-posts-manifest.json");
 const rssFile = path.join(rootDir, "public", "rss.xml");
 const siteUrl = "https://yazanmashal.com";
@@ -35,7 +36,7 @@ function readDocument(filePath) {
     metadata[line.slice(0, separator).trim()] = parseScalar(line.slice(separator + 1));
   });
 
-  const id = path.basename(path.dirname(filePath));
+  const id = path.basename(filePath, ".qmd");
   const plainText = match[2]
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/\$\$[\s\S]*?\$\$/g, " ")
@@ -66,9 +67,30 @@ function readDocument(filePath) {
 function findDocuments() {
   return fs
     .readdirSync(writingDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
-    .map((entry) => path.join(writingDir, entry.name, "index.qmd"))
-    .filter((filePath) => fs.existsSync(filePath));
+    .filter((entry) =>
+      entry.isFile() && entry.name.endsWith(".qmd") &&
+      entry.name !== "index.qmd" && !entry.name.startsWith("_") &&
+      !entry.name.startsWith(".")
+    )
+    .map((entry) => path.join(writingDir, entry.name))
+    .sort();
+}
+
+// Keep authored files flat while rendering directory URLs through a disposable
+// Quarto project. Never render the authored project directly.
+function prepareProject(documents) {
+  fs.rmSync(buildDir, { recursive: true, force: true });
+  fs.mkdirSync(buildDir, { recursive: true });
+  for (const entry of fs.readdirSync(writingDir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || ["_build", "_site"].includes(entry.name)) continue;
+    if (entry.name.endsWith(".qmd") && entry.name !== "index.qmd") continue;
+    fs.cpSync(path.join(writingDir, entry.name), path.join(buildDir, entry.name), { recursive: true });
+  }
+  for (const filePath of documents) {
+    const articleDir = path.join(buildDir, path.basename(filePath, ".qmd"));
+    fs.mkdirSync(articleDir, { recursive: true });
+    fs.copyFileSync(filePath, path.join(articleDir, "index.qmd"));
+  }
 }
 
 function escapeXml(value) {
@@ -110,7 +132,7 @@ ${items}
 function runQuarto() {
   const args = [
     "render",
-    writingDir,
+    buildDir,
     "--profile",
     watchMode ? "development" : "production",
   ];
@@ -122,14 +144,18 @@ function runQuarto() {
 }
 
 function buildWriting() {
-  fs.rmSync(path.join(writingDir, "_site"), { recursive: true, force: true });
-  runQuarto();
-  const allPosts = findDocuments().map(readDocument);
+  const documents = findDocuments();
+  const allPosts = documents.map(readDocument);
   const posts = allPosts
     .filter((post) => watchMode || !post.draft)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-  const renderedSite = path.join(writingDir, "_site");
+  // Exclude draft sources from the production project entirely, including
+  // Quarto's ancillary output such as sitemap and listing metadata.
+  prepareProject(documents.filter((filePath, index) => watchMode || !allPosts[index].draft));
+  runQuarto();
+
+  const renderedSite = path.join(buildDir, "_site");
   const publicSite = path.join(rootDir, "public", "blog");
   fs.rmSync(publicSite, { recursive: true, force: true });
   fs.cpSync(renderedSite, publicSite, { recursive: true });
@@ -140,21 +166,22 @@ function buildWriting() {
 }
 
 function sourceSignature() {
-  const files = [
-    ...findDocuments(),
-    path.join(writingDir, "_quarto.yml"),
-    path.join(writingDir, "_quarto-development.yml"),
-    path.join(writingDir, "_quarto-production.yml"),
-    path.join(writingDir, "index.qmd"),
-    path.join(writingDir, "index-development.qmd"),
-    path.join(writingDir, "article.css"),
-    path.join(writingDir, "_includes", "header.html"),
-    path.join(writingDir, "_includes", "footer.html"),
-  ];
+  const files = [];
+  function collect(directory) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (entry.name.startsWith(".") || ["_build", "_site"].includes(entry.name)) continue;
+      const filePath = path.join(directory, entry.name);
+      if (entry.isDirectory()) collect(filePath);
+      else if (entry.isFile()) files.push(filePath);
+    }
+  }
+  collect(writingDir);
   return files
+    .sort()
     .map((filePath) => {
-      const stats = fs.statSync(filePath);
-      return `${filePath}:${stats.mtimeMs}:${stats.size}`;
+      // Editors can remove or rename files between discovery and stat.
+      const stats = fs.statSync(filePath, { throwIfNoEntry: false });
+      return stats ? `${filePath}:${stats.mtimeMs}:${stats.size}` : "";
     })
     .join("|");
 }
@@ -165,11 +192,11 @@ if (watchMode) {
   let previousSignature = sourceSignature();
   let building = false;
   setInterval(() => {
-    const nextSignature = sourceSignature();
-    if (building || nextSignature === previousSignature) return;
-    previousSignature = nextSignature;
-    building = true;
     try {
+      const nextSignature = sourceSignature();
+      if (building || nextSignature === previousSignature) return;
+      previousSignature = nextSignature;
+      building = true;
       buildWriting();
     } catch (error) {
       console.error(error.message);

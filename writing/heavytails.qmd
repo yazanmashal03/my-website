@@ -1,0 +1,646 @@
+---
+title: "The Emergence of Heavy Tails in Stochastic Gradient Descent"
+date: 2026-10-26
+description: "How minibatch gradient noise, stochastic differential equations, and Lyapunov functions help explain heavy-tailed training dynamics."
+category: Mathematics
+categories: [Probability, Learning]
+draft: true
+---
+
+## Introduction
+This article is based on "Emergence of heavy tails in SGD" by Bao, et al.
+
+One of the central problems in machine learning is to minimize a high-dimensional objective function. Stochastic gradient descent (SGD) is the standard algorithm for doing so: rather than computing the gradient using every data point, it estimates the gradient from a small, randomly selected batch. Despite this rather simple idea, SGD has been remarkably successful at training neural networks.
+
+There is also a subtler question about its dynamics: why do heavy-tailed distributions sometimes emerge during training? Research on this question has examined the noise in stochastic gradients, the distribution of SGD iterates, the resulting network weights, and the eigenvalues of weight matrices. These are related but distinct objects, so we should be careful about which distribution we are studying.
+
+I will focus on the distribution of the iterates, using a stochastic differential equation as an approximation to SGD. The main tools will be the covariance of the gradient noise, the infinitesimal generator of the resulting diffusion, and Lyapunov functions that control the growth of moments.
+
+<!-- TODO: Add references for empirical heavy tails in gradient noise, network weights, and weight-matrix spectra, as well as theoretical work on SGD diffusion approximations. -->
+
+## From empirical risk minimization to SGD
+
+Suppose that we have $n$ observations and a parameter vector $x \in \mathbb{R}^d$. We want to solve
+
+$$
+\min_{x\in\mathbb R^d} f(x),
+\qquad
+f(x) = \frac{1}{n}\sum_{i=1}^n f_i(x),
+$$
+
+where
+
+$$
+f_i(x)=\ell_i(x)+\frac{\lambda}{2}\lVert x\rVert^2.
+$$
+
+Here, $\ell_i$ is the loss associated with observation $i$, and $\lambda\geq 0$ is the strength of the quadratic regularization. Equivalently,
+
+$$
+f(x)=\frac1n\sum_{i=1}^n\ell_i(x)
++\frac{\lambda}{2}\lVert x\rVert^2.
+$$
+
+In full-batch gradient descent, we evaluate $\nabla f(x)$ at every iteration. This can be expensive for a large dataset. SGD instead samples a minibatch $B_k\subseteq\{1,\ldots,n\}$ of size $b$ and uses
+
+$$
+\widehat f_{B_k}(x)=\frac1b\sum_{i\in B_k}f_i(x).
+$$
+
+The update is
+
+$$
+x_{k+1}=x_k-\eta\nabla\widehat f_{B_k}(x_k),
+$$
+
+where $\eta>0$ is the learning rate. Assume that the minibatches are sampled uniformly and independently of the current iterate, conditional on the past. Then the stochastic gradient is an unbiased estimator of the full gradient:
+
+$$
+\mathbb E\!\left[\nabla\widehat f_{B_k}(x)\right]=\nabla f(x).
+$$
+
+This randomness is what distinguishes SGD from deterministic gradient descent.
+
+## Gradient noise and its covariance
+
+It is useful to rewrite the SGD update as a deterministic gradient step plus random perturbation. Define the gradient noise by
+
+$$
+g_{B_k}(x)
+:=\nabla f(x)-\nabla\widehat f_{B_k}(x).
+$$
+
+Then
+
+$$
+x_{k+1}=x_k-\eta\nabla f(x_k)+\eta g_{B_k}(x_k).
+$$
+
+By construction, the gradient noise is conditionally centered:
+
+$$
+\mathbb E[g_{B_k}(x)]=0.
+$$
+
+Its covariance matrix is
+
+$$
+C(x)
+:=\mathbb E\!\left[g_{B_k}(x)g_{B_k}(x)^\top\right].
+$$
+
+The dependence on $x$ matters. The variability of the minibatch gradient need not be the same at every point in parameter space. In other words, SGD generally exhibits state-dependent (multiplicative) noise, rather than only additive noise of constant strength.
+
+Writing $\Delta x_k=x_{k+1}-x_k$, we obtain
+
+$$
+\begin{aligned}
+\mathbb E[\Delta x_k\mid x_k=x]
+    &=-\eta\nabla f(x),\\
+\operatorname{Cov}(\Delta x_k\mid x_k=x)
+    &=\eta^2 C(x).
+\end{aligned}
+$$
+
+These two quantities suggest a continuous-time model.
+
+## A stochastic differential equation approximation
+
+First consider the deterministic part of the update. If we associate iteration $k$ with continuous time $t_k=k\eta$, the difference quotient becomes
+
+$$
+\frac{x_{k+1}-x_k}{\eta}
+=-\nabla f(x_k)+g_{B_k}(x_k).
+$$
+
+Without gradient noise, this approaches the gradient flow equation
+
+$$
+\frac{\mathrm dx_t}{\mathrm dt}=-\nabla f(x_t)
+$$
+
+as the learning rate tends to zero, under suitable regularity assumptions.
+
+To retain the effect of random minibatches, consider the Itô stochastic differential equation
+
+$$
+\boxed{
+\mathrm dX_t
+=-\nabla f(X_t)\,\mathrm dt
++\sqrt{\eta}\,C(X_t)^{1/2}\,\mathrm dW_t,
+}
+$$
+
+where $W_t$ is a standard $d$-dimensional Brownian motion and $C(x)^{1/2}$ is a matrix square root of the positive semidefinite covariance matrix.
+
+Why does the noise coefficient contain $\sqrt{\eta}$? An Euler--Maruyama step over a time interval of length $\eta$ is
+
+$$
+X_{t+\eta}-X_t
+\approx -\eta\nabla f(X_t)
++\sqrt{\eta}\,C(X_t)^{1/2}(W_{t+\eta}-W_t).
+$$
+
+Since $W_{t+\eta}-W_t$ has covariance $\eta I$, the random part has covariance $\eta^2 C(X_t)$, matching the covariance of one SGD step. The drift similarly matches $-\eta\nabla f(X_t)$.
+
+This is a diffusion approximation, not an exact identity: the minibatch noise need not be Gaussian, and accurate approximation requires assumptions on smoothness, moments, and the learning-rate regime. Nonetheless, it gives us access to methods from stochastic analysis.
+
+## What does it mean for the iterates to be heavy-tailed?
+
+Informally, a heavy-tailed distribution assigns more probability to extreme outcomes than an exponentially decaying tail would. One standard criterion for a nonnegative random variable $Y$ to be heavy-tailed is the absence of positive exponential moments:
+
+$$
+\mathbb E[e^{sY}]=\infty
+\qquad\text{for every }s>0.
+$$
+
+For a random vector $X$, we can examine the norm $\lVert X\rVert$ or a one-dimensional projection $|\langle u,X\rangle|$ for a fixed nonzero direction $u\in\mathbb R^d$.
+
+A particularly interesting case is a power-law tail, for which
+
+$$
+\mathbb P(\lVert X\rVert>r)
+\sim c\,r^{-\alpha}
+\qquad (r\to\infty),
+$$
+
+with constants $c>0$ and $\alpha>0$. The exponent $\alpha$ is a tail index: smaller values indicate heavier tails. For such a distribution, moments of order $p<\alpha$ are finite, while moments of order $p>\alpha$ diverge. The boundary case $p=\alpha$ requires additional care for more general regularly varying tails.
+
+For the diffusion $X_t$, an informative quantity is the uniform-in-time moment index
+
+$$
+\alpha_{\mathrm{unif}}
+:=\sup\left\{
+ p>0:
+ \sup_{t\geq0}\mathbb E\lVert X_t\rVert^p<\infty
+\right\}.
+$$
+
+This is not automatically the power-law exponent of a probability distribution. If the process admits an invariant distribution $\pi$, we may also define
+
+$$
+\alpha_\pi
+:=\sup\left\{
+ p>0:
+ \int_{\mathbb R^d}\lVert x\rVert^p\,\pi(\mathrm dx)<\infty
+\right\}.
+$$
+
+Relating these indices requires information about convergence to equilibrium and moment convergence. Our immediate goal is to understand which moments remain bounded and which can grow without bound.
+
+## The infinitesimal generator and Lyapunov functions
+
+Let $\mathcal L$ denote the infinitesimal generator of the diffusion. For a sufficiently smooth test function $V:\mathbb R^d\to\mathbb R$, Itô's formula gives
+
+$$
+\boxed{
+\mathcal LV(x)
+=-\langle\nabla f(x),\nabla V(x)\rangle
++\frac\eta2\operatorname{Tr}\!\left(C(x)\nabla^2V(x)\right).
+}
+$$
+
+The first term describes the effect of gradient descent, while the second measures the contribution of gradient noise. A Lyapunov function is a nonnegative function $V$ chosen to make this competition mathematically tractable.
+
+The following two observations explain why the sign of $\mathcal LV$ is useful.
+
+Lyapunov moment criteria. Let $X_t$ be a non-explosive diffusion, let $V\geq0$ belong to the appropriate domain of its extended generator, and assume that the stopped version of Dynkin's formula is valid.
+
+1. If $\mathcal LV(x)\leq0$ for all $x$, then
+   $$
+   \mathbb E_x[V(X_t)]\leq V(x)
+   \qquad\text{for every }t\geq0.
+   $$
+   Consequently, the expected value of $V(X_t)$ stays uniformly bounded in time.
+
+2. If $\mathcal LV(x)\geq c>0$ for all $x$ and the stopped random variables are uniformly integrable as the stopping radius tends to infinity, then
+   $$
+   \mathbb E_x[V(X_t)]\geq V(x)+ct.
+   $$
+   In particular, $\mathbb E_x[V(X_t)]\to\infty$ as $t\to\infty$.
+
+The uniform-integrability qualification in the second statement is important; non-explosion alone does not justify the required exchange of a limit and an expectation.
+
+### Proof using stopped Dynkin's formula
+
+For $R>0$, define the exit time
+
+$$
+\tau_R:=\inf\{t\geq0:\lVert X_t\rVert\geq R\}.
+$$
+
+Stopped Dynkin's formula states that
+
+$$
+\mathbb E_x[V(X_{t\wedge\tau_R})]
+=V(x)+\mathbb E_x\left[
+\int_0^{t\wedge\tau_R}\mathcal LV(X_s)\,\mathrm ds
+\right].
+$$
+
+Suppose first that $\mathcal LV\leq0$. We have
+
+$$
+\mathbb E_x[V(X_{t\wedge\tau_R})]\leq V(x).
+$$
+
+Non-explosion implies $\tau_R\to\infty$ almost surely. By continuity of the paths,
+
+$$
+V(X_{t\wedge\tau_R})\longrightarrow V(X_t)
+\qquad\text{almost surely}.
+$$
+
+Since $V\geq0$, Fatou's lemma gives
+
+$$
+\mathbb E_x[V(X_t)]
+\leq\liminf_{R\to\infty}
+\mathbb E_x[V(X_{t\wedge\tau_R})]
+\leq V(x).
+$$
+
+Now suppose instead that $\mathcal LV\geq c>0$. Then
+
+$$
+\mathbb E_x[V(X_{t\wedge\tau_R})]
+\geq V(x)+c\,\mathbb E_x[t\wedge\tau_R].
+$$
+
+The right-hand side converges to $V(x)+ct$ by bounded convergence. However, Fatou's lemma has the wrong direction to pass this lower bound to $\mathbb E_x[V(X_t)]$. To obtain the desired inequality, we need convergence of the expectations on the left. One convenient sufficient condition is uniform integrability.
+
+### Establishing uniform integrability
+
+We control a slightly higher moment of the path supremum. Let
+
+$$
+V_p(x):=(1+\lVert x\rVert^2)^{p/2},
+\qquad p>0,
+$$
+
+which behaves like $\lVert x\rVert^p$ for large $\lVert x\rVert$ and is smooth at the origin. Fix a finite time horizon $T>0$ and assume that, for some $\varepsilon>0$,
+
+$$
+\mathbb E_x\left[
+\sup_{0\leq s\leq T}\lVert X_s\rVert^{p+\varepsilon}
+\right]<\infty.
+$$
+
+Set $Y_R:=V_p(X_{t\wedge\tau_R})$, with $t\leq T$, and let $M_T=\sup_{0\leq s\leq T}\lVert X_s\rVert$. Then
+
+$$
+Y_R\leq(1+M_T^2)^{p/2}.
+$$
+
+With $\delta:=\varepsilon/p>0$, it follows that
+
+$$
+\sup_R\mathbb E_x[Y_R^{1+\delta}]
+\leq
+\mathbb E_x\left[(1+M_T^2)^{(p+\varepsilon)/2}\right]
+=:K_T<\infty.
+$$
+
+For any threshold $K>0$, we therefore have
+
+$$
+\begin{aligned}
+\sup_R\mathbb E_x\left[Y_R\mathbf1_{\{Y_R>K\}}\right]
+&\leq K^{-\delta}
+\sup_R\mathbb E_x[Y_R^{1+\delta}]\\
+&\leq K_TK^{-\delta}
+\xrightarrow[K\to\infty]{}0.
+\end{aligned}
+$$
+
+Thus $(Y_R)_R$ is uniformly integrable. Together with almost-sure convergence, this gives
+
+$$
+\lim_{R\to\infty}\mathbb E_x[V_p(X_{t\wedge\tau_R})]
+=\mathbb E_x[V_p(X_t)],
+$$
+
+which is exactly the missing step in the lower-bound argument. Notice that the additional moment estimate is only required on each finite time horizon; it need not hold uniformly as $T\to\infty$.
+
+### Obtaining the higher-moment bound from linear growth
+
+We have shown how a higher-moment estimate gives uniform integrability. The next question is: how can we establish that estimate in the first place?
+
+Consider the more general stochastic differential equation
+
+$$
+\mathrm dX_t=b(X_t)\,\mathrm dt+\sigma(X_t)\,\mathrm dW_t,
+\qquad X_0=x,
+$$
+
+where $b:\mathbb R^d\to\mathbb R^d$ is the drift and $\sigma:\mathbb R^d\to\mathbb R^{d\times m}$ is the diffusion coefficient. Its infinitesimal generator is
+
+$$
+\mathcal LV(z)
+=\langle b(z),\nabla V(z)\rangle
++\frac12\operatorname{Tr}\!\left(a(z)\nabla^2V(z)\right),
+\qquad a(z)=\sigma(z)\sigma(z)^\top.
+$$
+
+Suppose that the coefficients are locally Lipschitz and satisfy the linear-growth condition
+
+$$
+\boxed{
+\lVert b(z)\rVert^2+\lVert\sigma(z)\rVert_F^2
+\leq K(1+\lVert z\rVert^2),
+}
+$$
+
+for some constant $K>0$. Here, $\lVert\cdot\rVert_F$ is the Frobenius norm. This condition prevents the drift and diffusion from growing faster than linearly in the magnitude of the state. Under these assumptions, the stochastic differential equation has a non-explosive solution.
+
+To see how the moment estimate arises, choose a smooth version of $\lVert z\rVert^q$:
+
+$$
+V_q(z):=(1+\lVert z\rVert^2)^{q/2},
+\qquad q\geq2.
+$$
+
+Its gradient and Hessian are
+
+$$
+\nabla V_q(z)
+=q(1+\lVert z\rVert^2)^{q/2-1}z,
+$$
+
+and
+
+$$
+\nabla^2 V_q(z)
+=q(1+\lVert z\rVert^2)^{q/2-1}I
++q(q-2)(1+\lVert z\rVert^2)^{q/2-2}zz^\top.
+$$
+
+Consequently, for constants depending on $q$,
+
+$$
+\lVert\nabla V_q(z)\rVert
+\leq C_q\frac{V_q(z)}{\sqrt{1+\lVert z\rVert^2}},
+\qquad
+\lVert\nabla^2V_q(z)\rVert_{\mathrm{op}}
+\leq C_q\frac{V_q(z)}{1+\lVert z\rVert^2}.
+$$
+
+Combining these inequalities with linear growth, we find
+
+$$
+\begin{aligned}
+\mathcal LV_q(z)
+&\leq \lVert b(z)\rVert\,\lVert\nabla V_q(z)\rVert
++\frac12\lVert\sigma(z)\rVert_F^2
+  \lVert\nabla^2V_q(z)\rVert_{\mathrm{op}}\\
+&\leq C_qV_q(z).
+\end{aligned}
+$$
+
+The point is that both the drift term and the diffusion term can be bounded by the same Lyapunov function.
+
+As before, introduce the exit time
+
+$$
+\tau_R:=\inf\{t\geq0:\lVert X_t\rVert\geq R\},
+$$
+
+and write $F_R(t)=\mathbb E_x[V_q(X_{t\wedge\tau_R})]$. Stopped Dynkin's formula gives
+
+$$
+\begin{aligned}
+F_R(t)
+&=V_q(x)+\mathbb E_x\!\left[
+\int_0^{t\wedge\tau_R}\mathcal LV_q(X_s)\,\mathrm ds
+\right]\\
+&\leq V_q(x)+C_q\int_0^t F_R(s)\,\mathrm ds.
+\end{aligned}
+$$
+
+Gronwall's inequality now yields
+
+$$
+\boxed{
+\sup_{R>0}\sup_{0\leq t\leq T}
+\mathbb E_x[V_q(X_{t\wedge\tau_R})]
+\leq V_q(x)e^{C_qT}<\infty
+}
+$$
+
+for every finite $T>0$. The constant is independent of the stopping radius, although it may grow with $T$. Under the same assumptions, the standard Burkholder--Davis--Gundy and Gronwall estimates also yield the stronger finite-horizon bound
+
+$$
+\sup_{R>0}\mathbb E_x\!\left[
+\sup_{0\leq s\leq T}\lVert X_{s\wedge\tau_R}\rVert^q
+\right]<\infty.
+$$
+
+We can now complete the uniform-integrability argument without assuming a higher moment in advance. Fix $p>0$ and choose $q>\max\{p,2\}$. Since $V_p^{q/p}=V_q$,
+
+$$
+\sup_{R>0}\mathbb E_x\!\left[
+V_p(X_{t\wedge\tau_R})^{q/p}
+\right]
+\leq V_q(x)e^{C_qT},
+\qquad 0\leq t\leq T.
+$$
+
+Because $q/p>1$, the stopped family $\{V_p(X_{t\wedge\tau_R})\}_{R>0}$ is uniformly integrable. This supplies the missing justification for passing to the limit in the lower Lyapunov inequality. Notice again that this is a finite-horizon estimate, not a uniform bound over all time.
+
+For the diffusion approximation to SGD, the coefficients in this discussion are
+
+$$
+b(x)=-\nabla f(x),
+\qquad
+\sigma(x)=\sqrt\eta\,C(x)^{1/2}.
+$$
+
+Thus, the relevant question is whether the gradient and the stochastic-gradient covariance obey
+
+$$
+\lVert\nabla f(x)\rVert^2+\eta\operatorname{Tr}C(x)
+\leq K(1+\lVert x\rVert^2).
+$$
+
+The answer depends on the loss function and on how the minibatches are sampled.
+
+## Examples: when does linear growth hold?
+
+The linear-growth condition looks abstract, so it is useful to ask what it means for different loss functions.
+
+### Quadratic and superquadratic losses
+
+Consider the family
+
+$$
+\ell_q(x)=(1+\lVert x\rVert^2)^{q/2},
+\qquad q\geq2.
+$$
+
+For $q=2$, this gives the quadratic loss $\ell_2(x)=1+\lVert x\rVert^2$. In particular,
+
+$$
+\nabla\ell_2(x)=2x,
+\qquad
+\nabla^2\ell_2(x)=2I.
+$$
+
+The drift $-\nabla\ell_2(x)$ therefore has linear growth. We still need to check the diffusion: the loss by itself does not determine the covariance of minibatch gradient noise.
+
+One covariance approximation has the form
+
+$$
+C(x)\propto \ell_q(x)\nabla^2\ell_q(x).
+$$
+
+This is a separate modeling assumption, not a general identity for SGD. For $q=2$, it gives
+
+$$
+C(x)\propto(1+\lVert x\rVert^2)I,
+$$
+
+and hence
+
+$$
+\lVert\sigma(x)\rVert_F
+\propto\sqrt\eta\,\sqrt{1+\lVert x\rVert^2}.
+$$
+
+For fixed dimension and learning rate, this is at most linear in $\lVert x\rVert$. In this example, both drift and diffusion satisfy the required growth condition.
+
+What changes for a superquadratic loss? Take $q=3$. Then
+
+$$
+\nabla\ell_3(x)
+=3(1+\lVert x\rVert^2)^{1/2}x,
+$$
+
+so that
+
+$$
+\lVert\nabla\ell_3(x)\rVert
+\sim3\lVert x\rVert^2
+\qquad (\lVert x\rVert\to\infty).
+$$
+
+The drift no longer has linear growth. Under the same illustrative covariance approximation, the diffusion also grows faster than linearly. More generally, $\lVert\nabla\ell_q(x)\rVert$ grows like $\lVert x\rVert^{q-1}$ for large $\lVert x\rVert$.
+
+Therefore, the linear-growth argument applies to the quadratic example but does not directly apply when $q>2$. This does not mean that the corresponding diffusion must explode or that its moments are necessarily infinite. It only means that the preceding estimate cannot be used without further analysis; a strongly confining drift may still control the process.
+
+### Logistic loss
+
+Lastly, consider logistic loss. For a feature vector $a_i\in\mathbb R^d$ and label $y_i\in\{-1,1\}$, let
+
+$$
+\ell_i(x)=\log(1+e^{-y_i a_i^\top x}).
+$$
+
+Its gradient is
+
+$$
+\nabla\ell_i(x)
+=-\frac{y_i a_i}{1+e^{y_i a_i^\top x}}.
+$$
+
+If $y_i a_i^\top x$ is very negative, the gradient approaches $-y_i a_i$. In fact, the stronger statement is that
+
+$$
+\lVert\nabla\ell_i(x)\rVert\leq\lVert a_i\rVert
+\qquad\text{for every }x.
+$$
+
+For a fixed finite dataset, the unregularized full gradient is therefore bounded. If we include the quadratic regularization from the beginning of the article, the full gradient has at most linear growth:
+
+$$
+\lVert\nabla f(x)\rVert
+\leq \max_i\lVert a_i\rVert+\lambda\lVert x\rVert.
+$$
+
+We can also control the noise directly. The regularization term is the same in every per-observation gradient, so it cancels when the minibatch gradient is subtracted from the full gradient. Writing $A=\max_i\lVert a_i\rVert$, we have $\lVert g_{B_k}(x)\rVert\leq2A$ and hence
+
+$$
+\operatorname{Tr}C(x)
+=\mathbb E\lVert g_{B_k}(x)\rVert^2
+\leq4A^2.
+$$
+
+Thus, both coefficients in the SGD diffusion approximation satisfy the linear-growth condition for logistic regression with a finite dataset. This gives the finite-horizon moment estimates needed above.
+
+These examples highlight an important distinction: the growth of the deterministic loss gradient controls the drift, while the growth of the minibatch gradient covariance controls the diffusion. Both must be checked before applying the Lyapunov argument.
+
+## An illustrative example: multiplicative noise produces power laws
+
+The generator explains how a heavy tail can arise even though the driving process is Brownian motion. Consider the one-dimensional model
+
+$$
+\mathrm dX_t
+=-aX_t\,\mathrm dt
++\sqrt\eta\,\sqrt{\sigma_0^2+\sigma_1^2X_t^2}\,\mathrm dW_t,
+\qquad a,\sigma_0,\sigma_1>0.
+$$
+
+The drift pulls the process toward the origin, while the noise becomes stronger as $|X_t|$ increases. Its generator is
+
+$$
+\mathcal LV(x)
+=-axV'(x)
++\frac\eta2(\sigma_0^2+\sigma_1^2x^2)V''(x).
+$$
+
+For large $|x|$, testing this expression against $V(x)\approx|x|^p$ gives
+
+$$
+\mathcal LV(x)
+\approx p\left[
+-a+\frac{\eta\sigma_1^2}{2}(p-1)
+\right]|x|^p.
+$$
+
+The coefficient changes sign when
+
+$$
+p=1+\frac{2a}{\eta\sigma_1^2}.
+$$
+
+This suggests a threshold separating moment orders controlled by the restoring drift from those dominated by multiplicative noise.
+
+In this particular example, we can go further. Solving the zero-current stationary Fokker--Planck equation yields an invariant density of the form
+
+$$
+\pi(x)=\frac1Z
+(\sigma_0^2+\sigma_1^2x^2)^{-\left(1+\frac{a}{\eta\sigma_1^2}\right)},
+$$
+
+where $Z$ is the normalizing constant. Consequently,
+
+$$
+\mathbb P_\pi(|X|>r)\asymp r^{-\alpha},
+\qquad
+\boxed{\alpha=1+\frac{2a}{\eta\sigma_1^2}.}
+$$
+
+The stationary distribution has polynomial, rather than exponential, tails. Moreover, its moment threshold agrees with the sign change suggested by the generator. Stronger restoring drift $a$ makes the tail lighter; larger learning rate $\eta$ or stronger multiplicative noise $\sigma_1$ makes it heavier.
+
+This example is not intended to say that every SGD process has a power-law stationary distribution. It shows a plausible mechanism: when the gradient-noise covariance grows with the state, the competition between drift and diffusion can produce heavy-tailed equilibria.
+
+## Conclusion
+
+The simplicity of SGD hides a complicated stochastic process. Its update can be decomposed into gradient descent and minibatch gradient noise, with a covariance that depends on the current parameters. After rescaling time, this suggests a diffusion whose generator expresses the competition between the drift toward low-loss regions and the spreading effect of the noise.
+
+Lyapunov functions allow us to turn that competition into statements about moments. Negative generator drift can control moments uniformly in time, while a sufficiently positive drift can force their growth, provided the limit in the stopped Dynkin formula is justified. In a simple multiplicative-noise model, this balance leads all the way to an explicit power-law stationary distribution.
+
+For finite time horizons, a linear-growth bound on the drift and diffusion also provides the higher moments needed to justify the stopping-time limit. The quadratic and logistic examples satisfy this condition in the models considered, whereas the superquadratic case calls for a different argument.
+
+The natural next step is to examine when the covariance structure of actual minibatch gradients satisfies conditions that produce such a tail, and how faithfully the diffusion approximation captures the tail behavior of discrete-time SGD.
+
+<!-- Revision notes (remove before publishing):
+- Add citations for empirical studies of heavy tails in stochastic gradients, iterates, network weights, and weight-matrix spectra.
+- The diffusion is written in learning-rate time t=k*eta; this corrects the inconsistent drift/noise scaling in the handwritten draft.
+- C(x) is state-dependent, rather than a constant matrix, unless a constant-covariance approximation is explicitly assumed.
+- The time-uniform moment index and stationary tail exponent are not interchangeable without additional hypotheses.
+- The lower Lyapunov criterion requires uniform integrability (or another justification for taking expectations after localization).
+- The one-dimensional multiplicative-noise example was added to connect the moment analysis to an actual heavy-tailed law.
+- The new linear-growth section proves uniform integrability via stopped q-th moments; the stronger path-supremum bound is also available under local Lipschitz and linear growth.
+- The proxy C(x) proportional to ell(x) Hessian ell(x) in the handwritten examples is model-dependent, not an identity for generic minibatch SGD; the logistic example uses the actual minibatch-noise covariance instead.
+- For q>2, failure of linear growth does not by itself imply explosion or moment divergence.
+-->

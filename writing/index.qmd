@@ -4,11 +4,7 @@ description: "Explorations in mathematics, machine learning, history, and whatev
 title-block-style: none
 page-layout: full
 listing:
-  contents:
-    - manhattan/index.qmd
-    - martingales/index.qmd
-    - reinforcement/index.qmd
-    - mean-field/index.qmd
+  contents: "*/index.qmd"
   type: default
   sort: "date desc"
   fields: [date, title, description, categories]

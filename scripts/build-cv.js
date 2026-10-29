@@ -16,7 +16,7 @@ try {
       "-halt-on-error",
       "-file-line-error",
       `-output-directory=${output}`,
-      "cv.tex",
+      "cv/cv.tex",
     ], { cwd: root, encoding: "utf8" });
 
     if (result.error || result.status !== 0) {
@@ -25,14 +25,14 @@ try {
       }
       process.stderr.write(result.stdout || "");
       process.stderr.write(result.stderr || "");
-      throw new Error(result.error?.message || "CV compilation failed. Fix cv.tex before deploying.");
+      throw new Error(result.error?.message || "CV compilation failed. Fix cv/cv.tex before deploying.");
     }
     if (/Overfull \\[hv]box/.test(result.stdout)) {
-      throw new Error("CV content overflows the page or a column. Adjust cv.tex before deploying.");
+      throw new Error("CV content overflows the page or a column. Adjust cv/cv.tex before deploying.");
     }
   }
   fs.copyFileSync(path.join(output, "cv.pdf"), path.join(root, "public", "cv.pdf"));
-  console.log("Compiled cv.tex → public/cv.pdf");
+  console.log("Compiled cv/cv.tex → public/cv.pdf");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

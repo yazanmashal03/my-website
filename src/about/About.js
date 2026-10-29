@@ -75,6 +75,10 @@ const recentNews = [
 
 const socialLinks = [
   {
+    label: "Google Scholar",
+    href: "https://scholar.google.com/citations?hl=en&authuser=1&user=c3yOqLYAAAAJ",
+  },
+  {
     label: "GitHub",
     href: "https://github.com/yazanmashal03",
   },

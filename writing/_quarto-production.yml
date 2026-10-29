@@ -1,8 +1,2 @@
-project:
-  render:
-    - index.qmd
-    - manhattan/index.qmd
-    - martingales/index.qmd
-    - reinforcement/index.qmd
-    - mean-field/index.qmd
-
+website:
+  draft-mode: gone

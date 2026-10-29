@@ -41,7 +41,7 @@ Documents with `draft: true` appear while `npm run dev` is running. They are
 labelled as drafts and excluded from production builds and the RSS feed. Change
 the value to `false` when the article is ready to publish.
 
-Create `writing/my-essay/index.qmd` with YAML metadata at the top:
+Create `writing/my-essay.qmd` with YAML metadata at the top:
 
 ```markdown
 ---
@@ -56,14 +56,20 @@ draft: true
 Your essay starts here.
 ```
 
-The directory name becomes its URL. This example is previewed at
+The filename becomes its URL, with no configuration changes needed. Articles are
+automatically discovered; do not add them to the Quarto profiles or writing index.
+The build generates an ignored `writing/_build/` project to preserve directory URLs.
+This example is previewed at
 `http://localhost:3000/blog/my-essay/`. Quarto supports labels such as
 `{#eq-example}` after display equations and references such as `@eq-example`.
 Run `npm run deploy` only when you are ready to publish.
+Omitting `draft` also treats an article as published, so start new articles with
+`draft: true`. Setting it to `false` includes it in the next deployment.
 
 ## Updating the CV
 
-Edit `cv.tex` in the project root. It contains the CV content and shared layout
+The `cv/` directory contains the CV source, local PDF, and LaTeX auxiliary files.
+Edit `cv/cv.tex`. It contains the CV content and shared layout
 commands, including the Awards section. Escape LaTeX special characters such as
 `\&`, `\%`, and `\$` in your text.
 
@@ -78,5 +84,5 @@ your PATH (provided by MacTeX or TeX Live; already installed on this machine).
 
 `npm run deploy` automatically compiles the CV before building and publishing
 the website. Compilation errors or overflowing content stop deployment and
-leave the last successful PDF intact. Keep both `cv.tex` and `public/cv.pdf` in
+leave the last successful PDF intact. Keep both `cv/cv.tex` and `public/cv.pdf` in
 version control. The site's CV link remains `/cv.pdf`.

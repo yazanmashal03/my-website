@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/heavytails/index.html",
       "/mean-field/index.html",
       "/manhattan/index.html",
       "/reinforcement/index.html",

@@ -1,27 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://yazanmashal.com/blog/heavytails/index.html</loc>
-    <lastmod>2026-10-29T07:20:13.992Z</lastmod>
-  </url>
-  <url>
-    <loc>https://yazanmashal.com/blog/index.html</loc>
-    <lastmod>2026-10-29T07:20:13.992Z</lastmod>
-  </url>
-  <url>
-    <loc>https://yazanmashal.com/blog/mean-field/index.html</loc>
-    <lastmod>2026-10-29T07:20:13.993Z</lastmod>
-  </url>
-  <url>
-    <loc>https://yazanmashal.com/blog/reinforcement/index.html</loc>
-    <lastmod>2026-10-29T07:20:13.993Z</lastmod>
+    <loc>https://yazanmashal.com/blog/manhattan/index.html</loc>
+    <lastmod>2026-10-29T07:25:06.228Z</lastmod>
   </url>
   <url>
     <loc>https://yazanmashal.com/blog/martingales/index.html</loc>
-    <lastmod>2026-10-29T07:20:13.993Z</lastmod>
+    <lastmod>2026-10-29T07:25:06.228Z</lastmod>
   </url>
   <url>
-    <loc>https://yazanmashal.com/blog/manhattan/index.html</loc>
-    <lastmod>2026-10-29T07:20:13.992Z</lastmod>
+    <loc>https://yazanmashal.com/blog/reinforcement/index.html</loc>
+    <lastmod>2026-10-29T07:25:06.229Z</lastmod>
+  </url>
+  <url>
+    <loc>https://yazanmashal.com/blog/mean-field/index.html</loc>
+    <lastmod>2026-10-29T07:25:06.228Z</lastmod>
+  </url>
+  <url>
+    <loc>https://yazanmashal.com/blog/index.html</loc>
+    <lastmod>2026-10-29T07:25:06.228Z</lastmod>
   </url>
 </urlset>

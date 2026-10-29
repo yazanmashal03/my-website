@@ -1,80 +1,115 @@
 [
   {
-    "objectID": "heavytails/index.html",
-    "href": "heavytails/index.html",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
+    "objectID": "manhattan/index.html",
+    "href": "manhattan/index.html",
+    "title": "The Manhattan Project and the Atomic Bomb",
     "section": "",
     "text": "← All writing"
   },
   {
-    "objectID": "heavytails/index.html#introduction",
-    "href": "heavytails/index.html#introduction",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "section": "Introduction",
-    "text": "Introduction\nThis article is based on “Emergence of heavy tails in SGD” by Bao, et al.\nOne of the central problems in machine learning is to minimize a high-dimensional objective function. Stochastic gradient descent (SGD) is the standard algorithm for doing so: rather than computing the gradient using every data point, it estimates the gradient from a small, randomly selected batch. Despite this rather simple idea, SGD has been remarkably successful at training neural networks.\nThere is also a subtler question about its dynamics: why do heavy-tailed distributions sometimes emerge during training? Research on this question has examined the noise in stochastic gradients, the distribution of SGD iterates, the resulting network weights, and the eigenvalues of weight matrices. These are related but distinct objects, so we should be careful about which distribution we are studying.\nI will focus on the distribution of the iterates, using a stochastic differential equation as an approximation to SGD. The main tools will be the covariance of the gradient noise, the infinitesimal generator of the resulting diffusion, and Lyapunov functions that control the growth of moments."
+    "objectID": "manhattan/index.html#background-and-those-involved",
+    "href": "manhattan/index.html#background-and-those-involved",
+    "title": "The Manhattan Project and the Atomic Bomb",
+    "section": "Background and those involved",
+    "text": "Background and those involved\nThe Manhattan Project was a research project that undertook the development of the atomic bomb during World War II. The project was led by the United States, specifically by the Army Corps of Engineers at Los Alamos.\nThe project was initiated in 1942, and the project was led by Robert Oppenheimer, who was the scientific director of the project. To add to that, we have General Leslie Groves. He was the military director who actually built the facilities, managed the budget, and kept the project moving. It was a partnership between the military and science."
   },
   {
-    "objectID": "heavytails/index.html#from-empirical-risk-minimization-to-sgd",
-    "href": "heavytails/index.html#from-empirical-risk-minimization-to-sgd",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "section": "From empirical risk minimization to SGD",
-    "text": "From empirical risk minimization to SGD\nSuppose that we have \\(n\\) observations and a parameter vector \\(x \\in \\mathbb{R}^d\\). We want to solve\n\\[\n\\min_{x\\in\\mathbb R^d} f(x),\n\\qquad\nf(x) = \\frac{1}{n}\\sum_{i=1}^n f_i(x),\n\\]\nwhere\n\\[\nf_i(x)=\\ell_i(x)+\\frac{\\lambda}{2}\\lVert x\\rVert^2.\n\\]\nHere, \\(\\ell_i\\) is the loss associated with observation \\(i\\), and \\(\\lambda\\geq 0\\) is the strength of the quadratic regularization. Equivalently,\n\\[\nf(x)=\\frac1n\\sum_{i=1}^n\\ell_i(x)\n+\\frac{\\lambda}{2}\\lVert x\\rVert^2.\n\\]\nIn full-batch gradient descent, we evaluate \\(\\nabla f(x)\\) at every iteration. This can be expensive for a large dataset. SGD instead samples a minibatch \\(B_k\\subseteq\\{1,\\ldots,n\\}\\) of size \\(b\\) and uses\n\\[\n\\widehat f_{B_k}(x)=\\frac1b\\sum_{i\\in B_k}f_i(x).\n\\]\nThe update is\n\\[\nx_{k+1}=x_k-\\eta\\nabla\\widehat f_{B_k}(x_k),\n\\]\nwhere \\(\\eta&gt;0\\) is the learning rate. Assume that the minibatches are sampled uniformly and independently of the current iterate, conditional on the past. Then the stochastic gradient is an unbiased estimator of the full gradient:\n\\[\n\\mathbb E\\!\\left[\\nabla\\widehat f_{B_k}(x)\\right]=\\nabla f(x).\n\\]\nThis randomness is what distinguishes SGD from deterministic gradient descent."
+    "objectID": "manhattan/index.html#gadget-little-boy-fat-man",
+    "href": "manhattan/index.html#gadget-little-boy-fat-man",
+    "title": "The Manhattan Project and the Atomic Bomb",
+    "section": "Gadget, Little Boy, Fat Man",
+    "text": "Gadget, Little Boy, Fat Man\nThe first atomic bomb was called Gadget. It was detonated on July 16, 1945, at the Trinity Site in New Mexico. The bomb was a 15-kiloton device, and it was the first atomic bomb to be detonated.\nThe second atomic bomb was called Little Boy. It was detonated on August 6, 1945, at the city of Hiroshima in Japan. The bomb was a 13-kiloton device, and it was the first atomic bomb to be used in a war.\nThe third atomic bomb was called Fat Man. It was detonated on August 9, 1945, at the city of Nagasaki in Japan. The bomb was a 21-kiloton device, and it was the first atomic bomb to be used in a war."
   },
   {
-    "objectID": "heavytails/index.html#gradient-noise-and-its-covariance",
-    "href": "heavytails/index.html#gradient-noise-and-its-covariance",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "section": "Gradient noise and its covariance",
-    "text": "Gradient noise and its covariance\nIt is useful to rewrite the SGD update as a deterministic gradient step plus random perturbation. Define the gradient noise by\n\\[\ng_{B_k}(x)\n:=\\nabla f(x)-\\nabla\\widehat f_{B_k}(x).\n\\]\nThen\n\\[\nx_{k+1}=x_k-\\eta\\nabla f(x_k)+\\eta g_{B_k}(x_k).\n\\]\nBy construction, the gradient noise is conditionally centered:\n\\[\n\\mathbb E[g_{B_k}(x)]=0.\n\\]\nIts covariance matrix is\n\\[\nC(x)\n:=\\mathbb E\\!\\left[g_{B_k}(x)g_{B_k}(x)^\\top\\right].\n\\]\nThe dependence on \\(x\\) matters. The variability of the minibatch gradient need not be the same at every point in parameter space. In other words, SGD generally exhibits state-dependent (multiplicative) noise, rather than only additive noise of constant strength.\nWriting \\(\\Delta x_k=x_{k+1}-x_k\\), we obtain\n\\[\n\\begin{aligned}\n\\mathbb E[\\Delta x_k\\mid x_k=x]\n    &=-\\eta\\nabla f(x),\\\\\n\\operatorname{Cov}(\\Delta x_k\\mid x_k=x)\n    &=\\eta^2 C(x).\n\\end{aligned}\n\\]\nThese two quantities suggest a continuous-time model."
+    "objectID": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
+    "href": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
+    "title": "The Manhattan Project and the Atomic Bomb",
+    "section": "The ethical considerations: points for and against the use of the atomic bomb",
+    "text": "The ethical considerations: points for and against the use of the atomic bomb"
   },
   {
-    "objectID": "heavytails/index.html#a-stochastic-differential-equation-approximation",
-    "href": "heavytails/index.html#a-stochastic-differential-equation-approximation",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "section": "A stochastic differential equation approximation",
-    "text": "A stochastic differential equation approximation\nFirst consider the deterministic part of the update. If we associate iteration \\(k\\) with continuous time \\(t_k=k\\eta\\), the difference quotient becomes\n\\[\n\\frac{x_{k+1}-x_k}{\\eta}\n=-\\nabla f(x_k)+g_{B_k}(x_k).\n\\]\nWithout gradient noise, this approaches the gradient flow equation\n\\[\n\\frac{\\mathrm dx_t}{\\mathrm dt}=-\\nabla f(x_t)\n\\]\nas the learning rate tends to zero, under suitable regularity assumptions.\nTo retain the effect of random minibatches, consider the Itô stochastic differential equation\n\\[\n\\boxed{\n\\mathrm dX_t\n=-\\nabla f(X_t)\\,\\mathrm dt\n+\\sqrt{\\eta}\\,C(X_t)^{1/2}\\,\\mathrm dW_t,\n}\n\\]\nwhere \\(W_t\\) is a standard \\(d\\)-dimensional Brownian motion and \\(C(x)^{1/2}\\) is a matrix square root of the positive semidefinite covariance matrix.\nWhy does the noise coefficient contain \\(\\sqrt{\\eta}\\)? An Euler–Maruyama step over a time interval of length \\(\\eta\\) is\n\\[\nX_{t+\\eta}-X_t\n\\approx -\\eta\\nabla f(X_t)\n+\\sqrt{\\eta}\\,C(X_t)^{1/2}(W_{t+\\eta}-W_t).\n\\]\nSince \\(W_{t+\\eta}-W_t\\) has covariance \\(\\eta I\\), the random part has covariance \\(\\eta^2 C(X_t)\\), matching the covariance of one SGD step. The drift similarly matches \\(-\\eta\\nabla f(X_t)\\).\nThis is a diffusion approximation, not an exact identity: the minibatch noise need not be Gaussian, and accurate approximation requires assumptions on smoothness, moments, and the learning-rate regime. Nonetheless, it gives us access to methods from stochastic analysis."
-  },
-  {
-    "objectID": "heavytails/index.html#what-does-it-mean-for-the-iterates-to-be-heavy-tailed",
-    "href": "heavytails/index.html#what-does-it-mean-for-the-iterates-to-be-heavy-tailed",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "section": "What does it mean for the iterates to be heavy-tailed?",
-    "text": "What does it mean for the iterates to be heavy-tailed?\nInformally, a heavy-tailed distribution assigns more probability to extreme outcomes than an exponentially decaying tail would. One standard criterion for a nonnegative random variable \\(Y\\) to be heavy-tailed is the absence of positive exponential moments:\n\\[\n\\mathbb E[e^{sY}]=\\infty\n\\qquad\\text{for every }s&gt;0.\n\\]\nFor a random vector \\(X\\), we can examine the norm \\(\\lVert X\\rVert\\) or a one-dimensional projection \\(|\\langle u,X\\rangle|\\) for a fixed nonzero direction \\(u\\in\\mathbb R^d\\).\nA particularly interesting case is a power-law tail, for which\n\\[\n\\mathbb P(\\lVert X\\rVert&gt;r)\n\\sim c\\,r^{-\\alpha}\n\\qquad (r\\to\\infty),\n\\]\nwith constants \\(c&gt;0\\) and \\(\\alpha&gt;0\\). The exponent \\(\\alpha\\) is a tail index: smaller values indicate heavier tails. For such a distribution, moments of order \\(p&lt;\\alpha\\) are finite, while moments of order \\(p&gt;\\alpha\\) diverge. The boundary case \\(p=\\alpha\\) requires additional care for more general regularly varying tails.\nFor the diffusion \\(X_t\\), an informative quantity is the uniform-in-time moment index\n\\[\n\\alpha_{\\mathrm{unif}}\n:=\\sup\\left\\{\np&gt;0:\n\\sup_{t\\geq0}\\mathbb E\\lVert X_t\\rVert^p&lt;\\infty\n\\right\\}.\n\\]\nThis is not automatically the power-law exponent of a probability distribution. If the process admits an invariant distribution \\(\\pi\\), we may also define\n\\[\n\\alpha_\\pi\n:=\\sup\\left\\{\np&gt;0:\n\\int_{\\mathbb R^d}\\lVert x\\rVert^p\\,\\pi(\\mathrm dx)&lt;\\infty\n\\right\\}.\n\\]\nRelating these indices requires information about convergence to equilibrium and moment convergence. Our immediate goal is to understand which moments remain bounded and which can grow without bound."
-  },
-  {
-    "objectID": "heavytails/index.html#the-infinitesimal-generator-and-lyapunov-functions",
-    "href": "heavytails/index.html#the-infinitesimal-generator-and-lyapunov-functions",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "section": "The infinitesimal generator and Lyapunov functions",
-    "text": "The infinitesimal generator and Lyapunov functions\nLet \\(\\mathcal L\\) denote the infinitesimal generator of the diffusion. For a sufficiently smooth test function \\(V:\\mathbb R^d\\to\\mathbb R\\), Itô’s formula gives\n\\[\n\\boxed{\n\\mathcal LV(x)\n=-\\langle\\nabla f(x),\\nabla V(x)\\rangle\n+\\frac\\eta2\\operatorname{Tr}\\!\\left(C(x)\\nabla^2V(x)\\right).\n}\n\\]\nThe first term describes the effect of gradient descent, while the second measures the contribution of gradient noise. A Lyapunov function is a nonnegative function \\(V\\) chosen to make this competition mathematically tractable.\nThe following two observations explain why the sign of \\(\\mathcal LV\\) is useful.\nLyapunov moment criteria. Let \\(X_t\\) be a non-explosive diffusion, let \\(V\\geq0\\) belong to the appropriate domain of its extended generator, and assume that the stopped version of Dynkin’s formula is valid.\n\nIf \\(\\mathcal LV(x)\\leq0\\) for all \\(x\\), then \\[\n\\mathbb E_x[V(X_t)]\\leq V(x)\n\\qquad\\text{for every }t\\geq0.\n\\] Consequently, the expected value of \\(V(X_t)\\) stays uniformly bounded in time.\nIf \\(\\mathcal LV(x)\\geq c&gt;0\\) for all \\(x\\) and the stopped random variables are uniformly integrable as the stopping radius tends to infinity, then \\[\n\\mathbb E_x[V(X_t)]\\geq V(x)+ct.\n\\] In particular, \\(\\mathbb E_x[V(X_t)]\\to\\infty\\) as \\(t\\to\\infty\\).\n\nThe uniform-integrability qualification in the second statement is important; non-explosion alone does not justify the required exchange of a limit and an expectation.\n\nProof using stopped Dynkin’s formula\nFor \\(R&gt;0\\), define the exit time\n\\[\n\\tau_R:=\\inf\\{t\\geq0:\\lVert X_t\\rVert\\geq R\\}.\n\\]\nStopped Dynkin’s formula states that\n\\[\n\\mathbb E_x[V(X_{t\\wedge\\tau_R})]\n=V(x)+\\mathbb E_x\\left[\n\\int_0^{t\\wedge\\tau_R}\\mathcal LV(X_s)\\,\\mathrm ds\n\\right].\n\\]\nSuppose first that \\(\\mathcal LV\\leq0\\). We have\n\\[\n\\mathbb E_x[V(X_{t\\wedge\\tau_R})]\\leq V(x).\n\\]\nNon-explosion implies \\(\\tau_R\\to\\infty\\) almost surely. By continuity of the paths,\n\\[\nV(X_{t\\wedge\\tau_R})\\longrightarrow V(X_t)\n\\qquad\\text{almost surely}.\n\\]\nSince \\(V\\geq0\\), Fatou’s lemma gives\n\\[\n\\mathbb E_x[V(X_t)]\n\\leq\\liminf_{R\\to\\infty}\n\\mathbb E_x[V(X_{t\\wedge\\tau_R})]\n\\leq V(x).\n\\]\nNow suppose instead that \\(\\mathcal LV\\geq c&gt;0\\). Then\n\\[\n\\mathbb E_x[V(X_{t\\wedge\\tau_R})]\n\\geq V(x)+c\\,\\mathbb E_x[t\\wedge\\tau_R].\n\\]\nThe right-hand side converges to \\(V(x)+ct\\) by bounded convergence. However, Fatou’s lemma has the wrong direction to pass this lower bound to \\(\\mathbb E_x[V(X_t)]\\). To obtain the desired inequality, we need convergence of the expectations on the left. One convenient sufficient condition is uniform integrability.\n\n\nEstablishing uniform integrability\nWe control a slightly higher moment of the path supremum. Let\n\\[\nV_p(x):=(1+\\lVert x\\rVert^2)^{p/2},\n\\qquad p&gt;0,\n\\]\nwhich behaves like \\(\\lVert x\\rVert^p\\) for large \\(\\lVert x\\rVert\\) and is smooth at the origin. Fix a finite time horizon \\(T&gt;0\\) and assume that, for some \\(\\varepsilon&gt;0\\),\n\\[\n\\mathbb E_x\\left[\n\\sup_{0\\leq s\\leq T}\\lVert X_s\\rVert^{p+\\varepsilon}\n\\right]&lt;\\infty.\n\\]\nSet \\(Y_R:=V_p(X_{t\\wedge\\tau_R})\\), with \\(t\\leq T\\), and let \\(M_T=\\sup_{0\\leq s\\leq T}\\lVert X_s\\rVert\\). Then\n\\[\nY_R\\leq(1+M_T^2)^{p/2}.\n\\]\nWith \\(\\delta:=\\varepsilon/p&gt;0\\), it follows that\n\\[\n\\sup_R\\mathbb E_x[Y_R^{1+\\delta}]\n\\leq\n\\mathbb E_x\\left[(1+M_T^2)^{(p+\\varepsilon)/2}\\right]\n=:K_T&lt;\\infty.\n\\]\nFor any threshold \\(K&gt;0\\), we therefore have\n\\[\n\\begin{aligned}\n\\sup_R\\mathbb E_x\\left[Y_R\\mathbf1_{\\{Y_R&gt;K\\}}\\right]\n&\\leq K^{-\\delta}\n\\sup_R\\mathbb E_x[Y_R^{1+\\delta}]\\\\\n&\\leq K_TK^{-\\delta}\n\\xrightarrow[K\\to\\infty]{}0.\n\\end{aligned}\n\\]\nThus \\((Y_R)_R\\) is uniformly integrable. Together with almost-sure convergence, this gives\n\\[\n\\lim_{R\\to\\infty}\\mathbb E_x[V_p(X_{t\\wedge\\tau_R})]\n=\\mathbb E_x[V_p(X_t)],\n\\]\nwhich is exactly the missing step in the lower-bound argument. Notice that the additional moment estimate is only required on each finite time horizon; it need not hold uniformly as \\(T\\to\\infty\\).\n\n\nObtaining the higher-moment bound from linear growth\nWe have shown how a higher-moment estimate gives uniform integrability. The next question is: how can we establish that estimate in the first place?\nConsider the more general stochastic differential equation\n\\[\n\\mathrm dX_t=b(X_t)\\,\\mathrm dt+\\sigma(X_t)\\,\\mathrm dW_t,\n\\qquad X_0=x,\n\\]\nwhere \\(b:\\mathbb R^d\\to\\mathbb R^d\\) is the drift and \\(\\sigma:\\mathbb R^d\\to\\mathbb R^{d\\times m}\\) is the diffusion coefficient. Its infinitesimal generator is\n\\[\n\\mathcal LV(z)\n=\\langle b(z),\\nabla V(z)\\rangle\n+\\frac12\\operatorname{Tr}\\!\\left(a(z)\\nabla^2V(z)\\right),\n\\qquad a(z)=\\sigma(z)\\sigma(z)^\\top.\n\\]\nSuppose that the coefficients are locally Lipschitz and satisfy the linear-growth condition\n\\[\n\\boxed{\n\\lVert b(z)\\rVert^2+\\lVert\\sigma(z)\\rVert_F^2\n\\leq K(1+\\lVert z\\rVert^2),\n}\n\\]\nfor some constant \\(K&gt;0\\). Here, \\(\\lVert\\cdot\\rVert_F\\) is the Frobenius norm. This condition prevents the drift and diffusion from growing faster than linearly in the magnitude of the state. Under these assumptions, the stochastic differential equation has a non-explosive solution.\nTo see how the moment estimate arises, choose a smooth version of \\(\\lVert z\\rVert^q\\):\n\\[\nV_q(z):=(1+\\lVert z\\rVert^2)^{q/2},\n\\qquad q\\geq2.\n\\]\nIts gradient and Hessian are\n\\[\n\\nabla V_q(z)\n=q(1+\\lVert z\\rVert^2)^{q/2-1}z,\n\\]\nand\n\\[\n\\nabla^2 V_q(z)\n=q(1+\\lVert z\\rVert^2)^{q/2-1}I\n+q(q-2)(1+\\lVert z\\rVert^2)^{q/2-2}zz^\\top.\n\\]\nConsequently, for constants depending on \\(q\\),\n\\[\n\\lVert\\nabla V_q(z)\\rVert\n\\leq C_q\\frac{V_q(z)}{\\sqrt{1+\\lVert z\\rVert^2}},\n\\qquad\n\\lVert\\nabla^2V_q(z)\\rVert_{\\mathrm{op}}\n\\leq C_q\\frac{V_q(z)}{1+\\lVert z\\rVert^2}.\n\\]\nCombining these inequalities with linear growth, we find\n\\[\n\\begin{aligned}\n\\mathcal LV_q(z)\n&\\leq \\lVert b(z)\\rVert\\,\\lVert\\nabla V_q(z)\\rVert\n+\\frac12\\lVert\\sigma(z)\\rVert_F^2\n  \\lVert\\nabla^2V_q(z)\\rVert_{\\mathrm{op}}\\\\\n&\\leq C_qV_q(z).\n\\end{aligned}\n\\]\nThe point is that both the drift term and the diffusion term can be bounded by the same Lyapunov function.\nAs before, introduce the exit time\n\\[\n\\tau_R:=\\inf\\{t\\geq0:\\lVert X_t\\rVert\\geq R\\},\n\\]\nand write \\(F_R(t)=\\mathbb E_x[V_q(X_{t\\wedge\\tau_R})]\\). Stopped Dynkin’s formula gives\n\\[\n\\begin{aligned}\nF_R(t)\n&=V_q(x)+\\mathbb E_x\\!\\left[\n\\int_0^{t\\wedge\\tau_R}\\mathcal LV_q(X_s)\\,\\mathrm ds\n\\right]\\\\\n&\\leq V_q(x)+C_q\\int_0^t F_R(s)\\,\\mathrm ds.\n\\end{aligned}\n\\]\nGronwall’s inequality now yields\n\\[\n\\boxed{\n\\sup_{R&gt;0}\\sup_{0\\leq t\\leq T}\n\\mathbb E_x[V_q(X_{t\\wedge\\tau_R})]\n\\leq V_q(x)e^{C_qT}&lt;\\infty\n}\n\\]\nfor every finite \\(T&gt;0\\). The constant is independent of the stopping radius, although it may grow with \\(T\\). Under the same assumptions, the standard Burkholder–Davis–Gundy and Gronwall estimates also yield the stronger finite-horizon bound\n\\[\n\\sup_{R&gt;0}\\mathbb E_x\\!\\left[\n\\sup_{0\\leq s\\leq T}\\lVert X_{s\\wedge\\tau_R}\\rVert^q\n\\right]&lt;\\infty.\n\\]\nWe can now complete the uniform-integrability argument without assuming a higher moment in advance. Fix \\(p&gt;0\\) and choose \\(q&gt;\\max\\{p,2\\}\\). Since \\(V_p^{q/p}=V_q\\),\n\\[\n\\sup_{R&gt;0}\\mathbb E_x\\!\\left[\nV_p(X_{t\\wedge\\tau_R})^{q/p}\n\\right]\n\\leq V_q(x)e^{C_qT},\n\\qquad 0\\leq t\\leq T.\n\\]\nBecause \\(q/p&gt;1\\), the stopped family \\(\\{V_p(X_{t\\wedge\\tau_R})\\}_{R&gt;0}\\) is uniformly integrable. This supplies the missing justification for passing to the limit in the lower Lyapunov inequality. Notice again that this is a finite-horizon estimate, not a uniform bound over all time.\nFor the diffusion approximation to SGD, the coefficients in this discussion are\n\\[\nb(x)=-\\nabla f(x),\n\\qquad\n\\sigma(x)=\\sqrt\\eta\\,C(x)^{1/2}.\n\\]\nThus, the relevant question is whether the gradient and the stochastic-gradient covariance obey\n\\[\n\\lVert\\nabla f(x)\\rVert^2+\\eta\\operatorname{Tr}C(x)\n\\leq K(1+\\lVert x\\rVert^2).\n\\]\nThe answer depends on the loss function and on how the minibatches are sampled."
-  },
-  {
-    "objectID": "heavytails/index.html#examples-when-does-linear-growth-hold",
-    "href": "heavytails/index.html#examples-when-does-linear-growth-hold",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "section": "Examples: when does linear growth hold?",
-    "text": "Examples: when does linear growth hold?\nThe linear-growth condition looks abstract, so it is useful to ask what it means for different loss functions.\n\nQuadratic and superquadratic losses\nConsider the family\n\\[\n\\ell_q(x)=(1+\\lVert x\\rVert^2)^{q/2},\n\\qquad q\\geq2.\n\\]\nFor \\(q=2\\), this gives the quadratic loss \\(\\ell_2(x)=1+\\lVert x\\rVert^2\\). In particular,\n\\[\n\\nabla\\ell_2(x)=2x,\n\\qquad\n\\nabla^2\\ell_2(x)=2I.\n\\]\nThe drift \\(-\\nabla\\ell_2(x)\\) therefore has linear growth. We still need to check the diffusion: the loss by itself does not determine the covariance of minibatch gradient noise.\nOne covariance approximation has the form\n\\[\nC(x)\\propto \\ell_q(x)\\nabla^2\\ell_q(x).\n\\]\nThis is a separate modeling assumption, not a general identity for SGD. For \\(q=2\\), it gives\n\\[\nC(x)\\propto(1+\\lVert x\\rVert^2)I,\n\\]\nand hence\n\\[\n\\lVert\\sigma(x)\\rVert_F\n\\propto\\sqrt\\eta\\,\\sqrt{1+\\lVert x\\rVert^2}.\n\\]\nFor fixed dimension and learning rate, this is at most linear in \\(\\lVert x\\rVert\\). In this example, both drift and diffusion satisfy the required growth condition.\nWhat changes for a superquadratic loss? Take \\(q=3\\). Then\n\\[\n\\nabla\\ell_3(x)\n=3(1+\\lVert x\\rVert^2)^{1/2}x,\n\\]\nso that\n\\[\n\\lVert\\nabla\\ell_3(x)\\rVert\n\\sim3\\lVert x\\rVert^2\n\\qquad (\\lVert x\\rVert\\to\\infty).\n\\]\nThe drift no longer has linear growth. Under the same illustrative covariance approximation, the diffusion also grows faster than linearly. More generally, \\(\\lVert\\nabla\\ell_q(x)\\rVert\\) grows like \\(\\lVert x\\rVert^{q-1}\\) for large \\(\\lVert x\\rVert\\).\nTherefore, the linear-growth argument applies to the quadratic example but does not directly apply when \\(q&gt;2\\). This does not mean that the corresponding diffusion must explode or that its moments are necessarily infinite. It only means that the preceding estimate cannot be used without further analysis; a strongly confining drift may still control the process.\n\n\nLogistic loss\nLastly, consider logistic loss. For a feature vector \\(a_i\\in\\mathbb R^d\\) and label \\(y_i\\in\\{-1,1\\}\\), let\n\\[\n\\ell_i(x)=\\log(1+e^{-y_i a_i^\\top x}).\n\\]\nIts gradient is\n\\[\n\\nabla\\ell_i(x)\n=-\\frac{y_i a_i}{1+e^{y_i a_i^\\top x}}.\n\\]\nIf \\(y_i a_i^\\top x\\) is very negative, the gradient approaches \\(-y_i a_i\\). In fact, the stronger statement is that\n\\[\n\\lVert\\nabla\\ell_i(x)\\rVert\\leq\\lVert a_i\\rVert\n\\qquad\\text{for every }x.\n\\]\nFor a fixed finite dataset, the unregularized full gradient is therefore bounded. If we include the quadratic regularization from the beginning of the article, the full gradient has at most linear growth:\n\\[\n\\lVert\\nabla f(x)\\rVert\n\\leq \\max_i\\lVert a_i\\rVert+\\lambda\\lVert x\\rVert.\n\\]\nWe can also control the noise directly. The regularization term is the same in every per-observation gradient, so it cancels when the minibatch gradient is subtracted from the full gradient. Writing \\(A=\\max_i\\lVert a_i\\rVert\\), we have \\(\\lVert g_{B_k}(x)\\rVert\\leq2A\\) and hence\n\\[\n\\operatorname{Tr}C(x)\n=\\mathbb E\\lVert g_{B_k}(x)\\rVert^2\n\\leq4A^2.\n\\]\nThus, both coefficients in the SGD diffusion approximation satisfy the linear-growth condition for logistic regression with a finite dataset. This gives the finite-horizon moment estimates needed above.\nThese examples highlight an important distinction: the growth of the deterministic loss gradient controls the drift, while the growth of the minibatch gradient covariance controls the diffusion. Both must be checked before applying the Lyapunov argument."
-  },
-  {
-    "objectID": "heavytails/index.html#an-illustrative-example-multiplicative-noise-produces-power-laws",
-    "href": "heavytails/index.html#an-illustrative-example-multiplicative-noise-produces-power-laws",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "section": "An illustrative example: multiplicative noise produces power laws",
-    "text": "An illustrative example: multiplicative noise produces power laws\nThe generator explains how a heavy tail can arise even though the driving process is Brownian motion. Consider the one-dimensional model\n\\[\n\\mathrm dX_t\n=-aX_t\\,\\mathrm dt\n+\\sqrt\\eta\\,\\sqrt{\\sigma_0^2+\\sigma_1^2X_t^2}\\,\\mathrm dW_t,\n\\qquad a,\\sigma_0,\\sigma_1&gt;0.\n\\]\nThe drift pulls the process toward the origin, while the noise becomes stronger as \\(|X_t|\\) increases. Its generator is\n\\[\n\\mathcal LV(x)\n=-axV'(x)\n+\\frac\\eta2(\\sigma_0^2+\\sigma_1^2x^2)V''(x).\n\\]\nFor large \\(|x|\\), testing this expression against \\(V(x)\\approx|x|^p\\) gives\n\\[\n\\mathcal LV(x)\n\\approx p\\left[\n-a+\\frac{\\eta\\sigma_1^2}{2}(p-1)\n\\right]|x|^p.\n\\]\nThe coefficient changes sign when\n\\[\np=1+\\frac{2a}{\\eta\\sigma_1^2}.\n\\]\nThis suggests a threshold separating moment orders controlled by the restoring drift from those dominated by multiplicative noise.\nIn this particular example, we can go further. Solving the zero-current stationary Fokker–Planck equation yields an invariant density of the form\n\\[\n\\pi(x)=\\frac1Z\n(\\sigma_0^2+\\sigma_1^2x^2)^{-\\left(1+\\frac{a}{\\eta\\sigma_1^2}\\right)},\n\\]\nwhere \\(Z\\) is the normalizing constant. Consequently,\n\\[\n\\mathbb P_\\pi(|X|&gt;r)\\asymp r^{-\\alpha},\n\\qquad\n\\boxed{\\alpha=1+\\frac{2a}{\\eta\\sigma_1^2}.}\n\\]\nThe stationary distribution has polynomial, rather than exponential, tails. Moreover, its moment threshold agrees with the sign change suggested by the generator. Stronger restoring drift \\(a\\) makes the tail lighter; larger learning rate \\(\\eta\\) or stronger multiplicative noise \\(\\sigma_1\\) makes it heavier.\nThis example is not intended to say that every SGD process has a power-law stationary distribution. It shows a plausible mechanism: when the gradient-noise covariance grows with the state, the competition between drift and diffusion can produce heavy-tailed equilibria."
-  },
-  {
-    "objectID": "heavytails/index.html#conclusion",
-    "href": "heavytails/index.html#conclusion",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "section": "Conclusion",
-    "text": "Conclusion\nThe simplicity of SGD hides a complicated stochastic process. Its update can be decomposed into gradient descent and minibatch gradient noise, with a covariance that depends on the current parameters. After rescaling time, this suggests a diffusion whose generator expresses the competition between the drift toward low-loss regions and the spreading effect of the noise.\nLyapunov functions allow us to turn that competition into statements about moments. Negative generator drift can control moments uniformly in time, while a sufficiently positive drift can force their growth, provided the limit in the stopped Dynkin formula is justified. In a simple multiplicative-noise model, this balance leads all the way to an explicit power-law stationary distribution.\nFor finite time horizons, a linear-growth bound on the drift and diffusion also provides the higher moments needed to justify the stopping-time limit. The quadratic and logistic examples satisfy this condition in the models considered, whereas the superquadratic case calls for a different argument.\nThe natural next step is to examine when the covariance structure of actual minibatch gradients satisfies conditions that produce such a tail, and how faithfully the diffusion approximation captures the tail behavior of discrete-time SGD."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Writing",
+    "objectID": "martingales/index.html",
+    "href": "martingales/index.html",
+    "title": "On martingales",
     "section": "",
-    "text": "← All writing\n\n\n\n\nYazan Mash’Al\n\n\n\n\n\n\nNotes & essays\n\nWriting\n\n\n\nExplorations in mathematics, machine learning, history, and whatever sits between them. Some are polished essays; others are working notes.\n\n\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\nThe Emergence of Heavy Tails in Stochastic Gradient Descent\n\n\n\nProbability\n\nLearning\n\n\n\nHow minibatch gradient noise, stochastic differential equations, and Lyapunov functions help explain heavy-tailed training dynamics.\n\n\n\n\n\n26 October 2026\n\n\n\n\n\n\n\nMean-Field Analysis of Dropout Neural Networks\n\n\n\nMean-Field\n\nNeural-Networks\n\nDropout\n\n\n\nWe study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.\n\n\n\n\n\n23 September 2026\n\n\n\n\n\n\n\nThe Manhattan Project and the Atomic Bomb\n\n\n\nEthics\n\nPhysics\n\nHistory\n\n\n\nThe Manhattan Project and the Atomic Bomb were two of the most important events in the 20th century. But what were the ethical implications of these events?\n\n\n\n\n\n7 December 2025\n\n\n\n\n\n\n\nReinforcement learning: What is it, why is it working, and where is it going\n\n\n\nReinforcement learning\n\nArtificial intelligence\n\nExposition\n\n\n\nReinforcement learning has been the buzzword recently. But beyond the hype lies a mechanism that mirrors the way biological life actually learns.\n\n\n\n\n\n2 December 2025\n\n\n\n\n\n\n\nOn martingales\n\n\n\nProbability\n\nMartingales\n\nExposition\n\n\n\nMartingales are fundamental objects in probability theory that capture the idea of a fair game and have profound applications in analysis, finance, and beyond.\n\n\n\n\n\n18 November 2025\n\n\n\n\n\nNo matching items"
+    "text": "← All writing\nA martingale is one of the most elegant and useful concepts in probability theory. At its core, a martingale captures the mathematical essence of a “fair game”: one where, on average, you neither gain nor lose money regardless of your strategy."
+  },
+  {
+    "objectID": "martingales/index.html#intuition",
+    "href": "martingales/index.html#intuition",
+    "title": "On martingales",
+    "section": "Intuition",
+    "text": "Intuition\nThink of a gambler playing a fair game. At each step, they may win or lose, but the game is fair in the sense that their expected winnings are zero. If \\(X_n\\) represents their total wealth after \\(n\\) rounds, then \\(E[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n\\). No matter what has happened so far, the expected future wealth equals the current wealth.\nThis is different from a submartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\geq X_n\\) (favorable to the player), and a supermartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\leq X_n\\) (unfavorable to the player)."
+  },
+  {
+    "objectID": "martingales/index.html#examples",
+    "href": "martingales/index.html#examples",
+    "title": "On martingales",
+    "section": "Examples",
+    "text": "Examples\n\nSymmetric Random Walk\nThe simplest example is a symmetric random walk on the integers. Let \\(X_0 = 0\\) and \\(X_n = \\sum_{i=1}^n Y_i\\) where each \\(Y_i\\) is independent and takes values \\(\\pm 1\\) with probability \\(1/2\\). Then:\n\\[\nE[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n + E[Y_{n+1}] = X_n + 0 = X_n\n\\tag{1}\\]\nEquation Equation 1 shows that the process is a martingale.\n\n\nPartial Sums of Zero-Mean Random Variables\nMore generally, if \\(\\{Y_n\\}\\) is a sequence of independent random variables with \\(E[Y_n] = 0\\) for all \\(n\\), then \\(X_n = \\sum_{i=1}^n Y_i\\) (with \\(X_0 = 0\\)) is a martingale.\n\n\nDoob Martingale\nGiven a random variable \\(X\\) and a filtration \\(\\{\\mathcal{F}_n\\}\\), the sequence \\(M_n = E[X \\mid \\mathcal{F}_n]\\) is a martingale. This captures how our best estimate of \\(X\\) evolves as we gain more information."
+  },
+  {
+    "objectID": "martingales/index.html#key-properties",
+    "href": "martingales/index.html#key-properties",
+    "title": "On martingales",
+    "section": "Key Properties",
+    "text": "Key Properties\nMartingales have remarkable properties that make them powerful tools:\n\nOptional Stopping Theorem: Under certain conditions, if \\(T\\) is a stopping time, then \\(E[X_T] = E[X_0]\\). This formalizes the idea that you cannot beat a fair game, even with a clever stopping strategy.\nMartingale Convergence Theorem: Under boundedness conditions, martingales converge almost surely. This is a cornerstone of modern probability theory.\nDoob’s Inequalities: These provide powerful bounds on the maximum of a martingale, generalizing Kolmogorov’s inequality."
+  },
+  {
+    "objectID": "martingales/index.html#applications",
+    "href": "martingales/index.html#applications",
+    "title": "On martingales",
+    "section": "Applications",
+    "text": "Applications\nMartingales appear throughout mathematics and its applications:\n\nFinance: In mathematical finance, the fundamental theorem of asset pricing states that a market is arbitrage-free if and only if there exists an equivalent martingale measure. This connects martingales to option pricing and risk management.\nAnalysis: Martingales provide a unified framework for understanding convergence in various function spaces, leading to powerful results in harmonic analysis and potential theory.\nStatistics: Martingale methods are central to sequential analysis, survival analysis, and the theory of estimating equations.\nCombinatorics: The method of bounded differences uses martingale concentration inequalities to prove sharp bounds on the deviation of random combinatorial quantities."
+  },
+  {
+    "objectID": "martingales/index.html#continuous-time-martingales",
+    "href": "martingales/index.html#continuous-time-martingales",
+    "title": "On martingales",
+    "section": "Continuous-Time Martingales",
+    "text": "Continuous-Time Martingales\nIn continuous time, a martingale \\(\\{X_t\\}_{t \\geq 0}\\) satisfies \\(E[X_t \\mid \\mathcal{F}_s] = X_s\\) for all \\(s \\leq t\\). Brownian motion is the typical example of a continuous-time martingale. The theory becomes even richer, connecting to stochastic calculus, Itô’s lemma, and stochastic differential equations."
+  },
+  {
+    "objectID": "martingales/index.html#conclusion",
+    "href": "martingales/index.html#conclusion",
+    "title": "On martingales",
+    "section": "Conclusion",
+    "text": "Conclusion\nMartingales elegantly capture the notion of fairness and provide a powerful framework for understanding random processes. From the simple symmetric random walk to sophisticated applications in finance and analysis, martingales reveal deep structure in seemingly chaotic systems. They remind us that even in randomness, there is order—and that order can be harnessed to solve problems across mathematics and science."
+  },
+  {
+    "objectID": "reinforcement/index.html",
+    "href": "reinforcement/index.html",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "",
+    "text": "← All writing\nI recently finished “The Maniac” by Benjamín Labatut. The book details the life of the genius polymath Johnny von Neumann, who contributed to quantum physics, functional analysis, game theory, and much more. Towards the end of his life, von Neumann became obsessed with the problem of intelligence: what codifies an intelligent being, and how to build one. So much so that in his final days, as his cancer progressed, he hurled himself at the problem, leaving behind his book “The Computer and the Brain”, published posthumously.\nHowever, it was many years later that we saw what might be considered the first true spark of alien intelligence.\nMove 37. This is the famed move that the artificial intelligence system AlphaGo played in the second game against the reigning world champion, Lee Sedol, in South Korea. The move was initially considered a blunder by experts: a mistake no human master would ever make. But as the game unfolded, it was revealed to be a stroke of genius that defied 3,000 years of Go strategy. Later on, when experts analyzed the move, they realized the machine hadn’t just calculated a probability; it had shown intuition."
+  },
+  {
+    "objectID": "reinforcement/index.html#what-is-reinforcement-learning",
+    "href": "reinforcement/index.html#what-is-reinforcement-learning",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "What is reinforcement learning?",
+    "text": "What is reinforcement learning?\nThis intuition is the product of Reinforcement Learning (RL). Unlike Supervised Learning, where a machine is fed labeled examples (like a student memorizing a textbook), RL is equivalent to a child learning to walk. There is no textbook. There is only an Agent, an Environment, and a Reward.\n\nThe Definition\nFormally, the process is defined as a Markov Decision Process (MDP). At every time step \\(t\\), the agent observes a state \\(S_t\\), takes an action \\(A_t\\), and receives a scalar reward \\(R_{t+1}\\) and a new state \\(S_{t+1}\\). The goal is not to maximize the immediate reward, but the expected cumulative future return, denoted as \\(G_t\\):\n\\[\nG_t = R_{t+1} + \\gamma R_{t+2} + \\gamma^2 R_{t+3} + \\dots = \\sum_{k=0}^{\\infty} \\gamma^k R_{t+k+1}\n\\tag{1}\\]\nHere, \\(\\gamma \\in [0, 1]\\) is the discount factor, which determines how much the agent cares about the future versus the present. AlphaGo learned that Move 37, while looking weak in the immediate state (\\(t\\)), maximized the return in Equation 1 a hundred moves later.\n\n\nCode Example: Q-Learning\nThe simplest form of learning this behavior is Q-Learning, where the agent maintains a table of values estimating the quality of an action in a given state.\n# A simplified view of the Q-learning update rule\ndef update_q_table(state, action, reward, next_state):\n    # Predict current value\n    current_q = q_table[state][action]\n\n    # Estimate maximum future value\n    max_future_q = max(q_table[next_state])\n\n    # Bellman Equation Update\n    new_q = (1 - alpha) * current_q + alpha * (reward + gamma * max_future_q)\n\n    q_table[state][action] = new_q"
+  },
+  {
+    "objectID": "reinforcement/index.html#why-has-it-been-so-successful",
+    "href": "reinforcement/index.html#why-has-it-been-so-successful",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "Why has it been so successful?",
+    "text": "Why has it been so successful?\nReinforcement Learning is not new; the mathematical foundations were laid in the 1980s. Why, then, are we only now seeing it conquer Go, Dota 2, and protein folding? The success comes down to the collision of three factors.\n\nThe Bitter Lesson\nComputer scientist Rich Sutton famously coined “The Bitter Lesson”: we have learned that trying to build human knowledge into AI (hand-coding how a Knight should move) ultimately fails. The only thing that scales is search and learning. We stopped trying to teach the machine how to play and simply gave it the goal and the compute to figure it out itself.\n\n\nDeep Learning and Simulation\nClassic RL was limited to simple spreadsheets (tables) of states. But the real world is too complex for a spreadsheet. By combining RL with Deep Neural Networks, we created Deep Reinforcement Learning. We can now simulate physics at lightning speeds, allowing an agent to live through 10,000 lifetimes of trial and error in a single day of training."
+  },
+  {
+    "objectID": "reinforcement/index.html#where-are-we-going-from-here",
+    "href": "reinforcement/index.html#where-are-we-going-from-here",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "Where are we going from here?",
+    "text": "Where are we going from here?\nWe are currently witnessing RL break out of the “toy world” of games and into the fabric of general intelligence.\n\nReasoning (System 2)\nThe most exciting frontier is the application of RL to “thinking” itself. Large Language Models (LLMs) initially just predicted the next word. But models like OpenAI’s o1 are now trained using RL to “think” before they answer. Just as AlphaGo simulated future moves on a board, these new models simulate “chains of thought,” exploring different reasoning paths to converge on the correct answer.\n\n\nRLHF: Aligning the Alien\nFurthermore, RL is the safety rail that keeps modern AI usable. Reinforcement Learning from Human Feedback (RLHF) uses humans as the reward function, giving a “thumbs up” or “thumbs down” to model responses."
+  },
+  {
+    "objectID": "reinforcement/index.html#conclusion",
+    "href": "reinforcement/index.html#conclusion",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "Conclusion",
+    "text": "Conclusion\nVon Neumann wondered if a machine could ever mimic the complexity of the brain. He didn’t live to see Move 37, but he would have recognized the mathematics behind it. We are moving toward a future where intelligence is not programmed, but grown—cultivated through the simple, evolutionary pressure of maximizing a reward in an increasingly complex environment."
   },
   {
     "objectID": "mean-field/index.html",
@@ -133,115 +168,10 @@
     "text": "Conclusion\nThe central question was:\n\nHow does dropout affect the training dynamics of a wide one-hidden-layer neural network?\n\nThe answer depends on the scale at which the dynamics are observed.\nAt leading order, dropout does not affect the mean-field evolution:\n\\[\n\\mu_t^N\n\\longrightarrow\n\\bar\\mu_t.\n\\]\nAt the \\(N^{-1/2}\\) central-limit scale, the dominant finite-width fluctuations are generated by the random initialization:\n\\[\n\\mu_t^N\n=\n\\bar\\mu_t\n+\n\\frac1{\\sqrt N}\\Xi_t\n+\no_{\\mathbb P}(N^{-1/2}).\n\\]\nThe initialization fluctuations are Gaussian and are propagated by the linearization of the deterministic mean-field dynamics.\nDropout first becomes visible at the finer \\(N^{-1}\\) scale. There it produces both\n\\[\n\\text{random Gaussian forcing}\n\\]\nand\n\\[\n\\text{deterministic predictable bias}.\n\\]\nThe resulting hierarchy is therefore\n\\[\n\\boxed{\n\\begin{array}{rcl}\n1\n&:&\n\\text{deterministic mean-field dynamics},\n\\\\[5pt]\nN^{-1/2}\n&:&\n\\text{Gaussian initialization fluctuations},\n\\\\[5pt]\nN^{-1}\n&:&\n\\text{dropout martingale and bias}.\n\\end{array}\n}\n\\]\nThe predictable bias additionally admits the interpretation of a Wasserstein gradient generated by an implicit dropout regularizer. This suggests a further separation between fast optimization toward the zero-loss manifold and slow dropout-induced selection along that manifold.\nThe main lesson is therefore not that dropout disappears in wide neural networks. Rather, its effect moves to a finer scale.\nMean-field theory allows us to separate these scales: the deterministic training dynamics, the leading finite-width fluctuations, and finally the smaller stochastic and regularizing effects produced specifically by dropout."
   },
   {
-    "objectID": "reinforcement/index.html",
-    "href": "reinforcement/index.html",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Writing",
     "section": "",
-    "text": "← All writing\nI recently finished “The Maniac” by Benjamín Labatut. The book details the life of the genius polymath Johnny von Neumann, who contributed to quantum physics, functional analysis, game theory, and much more. Towards the end of his life, von Neumann became obsessed with the problem of intelligence: what codifies an intelligent being, and how to build one. So much so that in his final days, as his cancer progressed, he hurled himself at the problem, leaving behind his book “The Computer and the Brain”, published posthumously.\nHowever, it was many years later that we saw what might be considered the first true spark of alien intelligence.\nMove 37. This is the famed move that the artificial intelligence system AlphaGo played in the second game against the reigning world champion, Lee Sedol, in South Korea. The move was initially considered a blunder by experts: a mistake no human master would ever make. But as the game unfolded, it was revealed to be a stroke of genius that defied 3,000 years of Go strategy. Later on, when experts analyzed the move, they realized the machine hadn’t just calculated a probability; it had shown intuition."
-  },
-  {
-    "objectID": "reinforcement/index.html#what-is-reinforcement-learning",
-    "href": "reinforcement/index.html#what-is-reinforcement-learning",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
-    "section": "What is reinforcement learning?",
-    "text": "What is reinforcement learning?\nThis intuition is the product of Reinforcement Learning (RL). Unlike Supervised Learning, where a machine is fed labeled examples (like a student memorizing a textbook), RL is equivalent to a child learning to walk. There is no textbook. There is only an Agent, an Environment, and a Reward.\n\nThe Definition\nFormally, the process is defined as a Markov Decision Process (MDP). At every time step \\(t\\), the agent observes a state \\(S_t\\), takes an action \\(A_t\\), and receives a scalar reward \\(R_{t+1}\\) and a new state \\(S_{t+1}\\). The goal is not to maximize the immediate reward, but the expected cumulative future return, denoted as \\(G_t\\):\n\\[\nG_t = R_{t+1} + \\gamma R_{t+2} + \\gamma^2 R_{t+3} + \\dots = \\sum_{k=0}^{\\infty} \\gamma^k R_{t+k+1}\n\\tag{1}\\]\nHere, \\(\\gamma \\in [0, 1]\\) is the discount factor, which determines how much the agent cares about the future versus the present. AlphaGo learned that Move 37, while looking weak in the immediate state (\\(t\\)), maximized the return in Equation 1 a hundred moves later.\n\n\nCode Example: Q-Learning\nThe simplest form of learning this behavior is Q-Learning, where the agent maintains a table of values estimating the quality of an action in a given state.\n# A simplified view of the Q-learning update rule\ndef update_q_table(state, action, reward, next_state):\n    # Predict current value\n    current_q = q_table[state][action]\n\n    # Estimate maximum future value\n    max_future_q = max(q_table[next_state])\n\n    # Bellman Equation Update\n    new_q = (1 - alpha) * current_q + alpha * (reward + gamma * max_future_q)\n\n    q_table[state][action] = new_q"
-  },
-  {
-    "objectID": "reinforcement/index.html#why-has-it-been-so-successful",
-    "href": "reinforcement/index.html#why-has-it-been-so-successful",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
-    "section": "Why has it been so successful?",
-    "text": "Why has it been so successful?\nReinforcement Learning is not new; the mathematical foundations were laid in the 1980s. Why, then, are we only now seeing it conquer Go, Dota 2, and protein folding? The success comes down to the collision of three factors.\n\nThe Bitter Lesson\nComputer scientist Rich Sutton famously coined “The Bitter Lesson”: we have learned that trying to build human knowledge into AI (hand-coding how a Knight should move) ultimately fails. The only thing that scales is search and learning. We stopped trying to teach the machine how to play and simply gave it the goal and the compute to figure it out itself.\n\n\nDeep Learning and Simulation\nClassic RL was limited to simple spreadsheets (tables) of states. But the real world is too complex for a spreadsheet. By combining RL with Deep Neural Networks, we created Deep Reinforcement Learning. We can now simulate physics at lightning speeds, allowing an agent to live through 10,000 lifetimes of trial and error in a single day of training."
-  },
-  {
-    "objectID": "reinforcement/index.html#where-are-we-going-from-here",
-    "href": "reinforcement/index.html#where-are-we-going-from-here",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
-    "section": "Where are we going from here?",
-    "text": "Where are we going from here?\nWe are currently witnessing RL break out of the “toy world” of games and into the fabric of general intelligence.\n\nReasoning (System 2)\nThe most exciting frontier is the application of RL to “thinking” itself. Large Language Models (LLMs) initially just predicted the next word. But models like OpenAI’s o1 are now trained using RL to “think” before they answer. Just as AlphaGo simulated future moves on a board, these new models simulate “chains of thought,” exploring different reasoning paths to converge on the correct answer.\n\n\nRLHF: Aligning the Alien\nFurthermore, RL is the safety rail that keeps modern AI usable. Reinforcement Learning from Human Feedback (RLHF) uses humans as the reward function, giving a “thumbs up” or “thumbs down” to model responses."
-  },
-  {
-    "objectID": "reinforcement/index.html#conclusion",
-    "href": "reinforcement/index.html#conclusion",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
-    "section": "Conclusion",
-    "text": "Conclusion\nVon Neumann wondered if a machine could ever mimic the complexity of the brain. He didn’t live to see Move 37, but he would have recognized the mathematics behind it. We are moving toward a future where intelligence is not programmed, but grown—cultivated through the simple, evolutionary pressure of maximizing a reward in an increasingly complex environment."
-  },
-  {
-    "objectID": "martingales/index.html",
-    "href": "martingales/index.html",
-    "title": "On martingales",
-    "section": "",
-    "text": "← All writing\nA martingale is one of the most elegant and useful concepts in probability theory. At its core, a martingale captures the mathematical essence of a “fair game”: one where, on average, you neither gain nor lose money regardless of your strategy."
-  },
-  {
-    "objectID": "martingales/index.html#intuition",
-    "href": "martingales/index.html#intuition",
-    "title": "On martingales",
-    "section": "Intuition",
-    "text": "Intuition\nThink of a gambler playing a fair game. At each step, they may win or lose, but the game is fair in the sense that their expected winnings are zero. If \\(X_n\\) represents their total wealth after \\(n\\) rounds, then \\(E[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n\\). No matter what has happened so far, the expected future wealth equals the current wealth.\nThis is different from a submartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\geq X_n\\) (favorable to the player), and a supermartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\leq X_n\\) (unfavorable to the player)."
-  },
-  {
-    "objectID": "martingales/index.html#examples",
-    "href": "martingales/index.html#examples",
-    "title": "On martingales",
-    "section": "Examples",
-    "text": "Examples\n\nSymmetric Random Walk\nThe simplest example is a symmetric random walk on the integers. Let \\(X_0 = 0\\) and \\(X_n = \\sum_{i=1}^n Y_i\\) where each \\(Y_i\\) is independent and takes values \\(\\pm 1\\) with probability \\(1/2\\). Then:\n\\[\nE[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n + E[Y_{n+1}] = X_n + 0 = X_n\n\\tag{1}\\]\nEquation Equation 1 shows that the process is a martingale.\n\n\nPartial Sums of Zero-Mean Random Variables\nMore generally, if \\(\\{Y_n\\}\\) is a sequence of independent random variables with \\(E[Y_n] = 0\\) for all \\(n\\), then \\(X_n = \\sum_{i=1}^n Y_i\\) (with \\(X_0 = 0\\)) is a martingale.\n\n\nDoob Martingale\nGiven a random variable \\(X\\) and a filtration \\(\\{\\mathcal{F}_n\\}\\), the sequence \\(M_n = E[X \\mid \\mathcal{F}_n]\\) is a martingale. This captures how our best estimate of \\(X\\) evolves as we gain more information."
-  },
-  {
-    "objectID": "martingales/index.html#key-properties",
-    "href": "martingales/index.html#key-properties",
-    "title": "On martingales",
-    "section": "Key Properties",
-    "text": "Key Properties\nMartingales have remarkable properties that make them powerful tools:\n\nOptional Stopping Theorem: Under certain conditions, if \\(T\\) is a stopping time, then \\(E[X_T] = E[X_0]\\). This formalizes the idea that you cannot beat a fair game, even with a clever stopping strategy.\nMartingale Convergence Theorem: Under boundedness conditions, martingales converge almost surely. This is a cornerstone of modern probability theory.\nDoob’s Inequalities: These provide powerful bounds on the maximum of a martingale, generalizing Kolmogorov’s inequality."
-  },
-  {
-    "objectID": "martingales/index.html#applications",
-    "href": "martingales/index.html#applications",
-    "title": "On martingales",
-    "section": "Applications",
-    "text": "Applications\nMartingales appear throughout mathematics and its applications:\n\nFinance: In mathematical finance, the fundamental theorem of asset pricing states that a market is arbitrage-free if and only if there exists an equivalent martingale measure. This connects martingales to option pricing and risk management.\nAnalysis: Martingales provide a unified framework for understanding convergence in various function spaces, leading to powerful results in harmonic analysis and potential theory.\nStatistics: Martingale methods are central to sequential analysis, survival analysis, and the theory of estimating equations.\nCombinatorics: The method of bounded differences uses martingale concentration inequalities to prove sharp bounds on the deviation of random combinatorial quantities."
-  },
-  {
-    "objectID": "martingales/index.html#continuous-time-martingales",
-    "href": "martingales/index.html#continuous-time-martingales",
-    "title": "On martingales",
-    "section": "Continuous-Time Martingales",
-    "text": "Continuous-Time Martingales\nIn continuous time, a martingale \\(\\{X_t\\}_{t \\geq 0}\\) satisfies \\(E[X_t \\mid \\mathcal{F}_s] = X_s\\) for all \\(s \\leq t\\). Brownian motion is the typical example of a continuous-time martingale. The theory becomes even richer, connecting to stochastic calculus, Itô’s lemma, and stochastic differential equations."
-  },
-  {
-    "objectID": "martingales/index.html#conclusion",
-    "href": "martingales/index.html#conclusion",
-    "title": "On martingales",
-    "section": "Conclusion",
-    "text": "Conclusion\nMartingales elegantly capture the notion of fairness and provide a powerful framework for understanding random processes. From the simple symmetric random walk to sophisticated applications in finance and analysis, martingales reveal deep structure in seemingly chaotic systems. They remind us that even in randomness, there is order—and that order can be harnessed to solve problems across mathematics and science."
-  },
-  {
-    "objectID": "manhattan/index.html",
-    "href": "manhattan/index.html",
-    "title": "The Manhattan Project and the Atomic Bomb",
-    "section": "",
-    "text": "← All writing"
-  },
-  {
-    "objectID": "manhattan/index.html#background-and-those-involved",
-    "href": "manhattan/index.html#background-and-those-involved",
-    "title": "The Manhattan Project and the Atomic Bomb",
-    "section": "Background and those involved",
-    "text": "Background and those involved\nThe Manhattan Project was a research project that undertook the development of the atomic bomb during World War II. The project was led by the United States, specifically by the Army Corps of Engineers at Los Alamos.\nThe project was initiated in 1942, and the project was led by Robert Oppenheimer, who was the scientific director of the project. To add to that, we have General Leslie Groves. He was the military director who actually built the facilities, managed the budget, and kept the project moving. It was a partnership between the military and science."
-  },
-  {
-    "objectID": "manhattan/index.html#gadget-little-boy-fat-man",
-    "href": "manhattan/index.html#gadget-little-boy-fat-man",
-    "title": "The Manhattan Project and the Atomic Bomb",
-    "section": "Gadget, Little Boy, Fat Man",
-    "text": "Gadget, Little Boy, Fat Man\nThe first atomic bomb was called Gadget. It was detonated on July 16, 1945, at the Trinity Site in New Mexico. The bomb was a 15-kiloton device, and it was the first atomic bomb to be detonated.\nThe second atomic bomb was called Little Boy. It was detonated on August 6, 1945, at the city of Hiroshima in Japan. The bomb was a 13-kiloton device, and it was the first atomic bomb to be used in a war.\nThe third atomic bomb was called Fat Man. It was detonated on August 9, 1945, at the city of Nagasaki in Japan. The bomb was a 21-kiloton device, and it was the first atomic bomb to be used in a war."
-  },
-  {
-    "objectID": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
-    "href": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
-    "title": "The Manhattan Project and the Atomic Bomb",
-    "section": "The ethical considerations: points for and against the use of the atomic bomb",
-    "text": "The ethical considerations: points for and against the use of the atomic bomb"
+    "text": "← All writing\n\n\n\n\nYazan Mash’Al\n\n\n\n\n\n\nNotes & essays\n\nWriting\n\n\n\nExplorations in mathematics, machine learning, history, and whatever sits between them. Some are polished essays; others are working notes.\n\n\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\nMean-Field Analysis of Dropout Neural Networks\n\n\n\nMean-Field\n\nNeural-Networks\n\nDropout\n\n\n\nWe study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.\n\n\n\n\n\n23 September 2026\n\n\n\n\n\n\n\nThe Manhattan Project and the Atomic Bomb\n\n\n\nEthics\n\nPhysics\n\nHistory\n\n\n\nThe Manhattan Project and the Atomic Bomb were two of the most important events in the 20th century. But what were the ethical implications of these events?\n\n\n\n\n\n7 December 2025\n\n\n\n\n\n\n\nReinforcement learning: What is it, why is it working, and where is it going\n\n\n\nReinforcement learning\n\nArtificial intelligence\n\nExposition\n\n\n\nReinforcement learning has been the buzzword recently. But beyond the hype lies a mechanism that mirrors the way biological life actually learns.\n\n\n\n\n\n2 December 2025\n\n\n\n\n\n\n\nOn martingales\n\n\n\nProbability\n\nMartingales\n\nExposition\n\n\n\nMartingales are fundamental objects in probability theory that capture the idea of a fair game and have profound applications in analysis, finance, and beyond.\n\n\n\n\n\n18 November 2025\n\n\n\n\n\nNo matching items"
   }
 ]

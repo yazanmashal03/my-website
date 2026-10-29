@@ -6,14 +6,6 @@
     <description>Notes on mathematics, machine learning, research, and the ideas connecting them.</description>
     <language>en</language>
     <item>
-      <title>The Emergence of Heavy Tails in Stochastic Gradient Descent</title>
-      <link>https://yazanmashal.com/blog/heavytails/</link>
-      <guid>https://yazanmashal.com/blog/heavytails/</guid>
-      <pubDate>Mon, 26 Oct 2026 12:00:00 GMT</pubDate>
-      <description>How minibatch gradient noise, stochastic differential equations, and Lyapunov functions help explain heavy-tailed training dynamics.</description>
-      <category>Mathematics</category>
-    </item>
-    <item>
       <title>Mean-Field Analysis of Dropout Neural Networks</title>
       <link>https://yazanmashal.com/blog/mean-field/</link>
       <guid>https://yazanmashal.com/blog/mean-field/</guid>

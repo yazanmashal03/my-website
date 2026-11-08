@@ -39,12 +39,6 @@ const focusAreas = [
   },
 ];
 
-const highlights = [
-  "MSc student in Applied Mathematics at TU Delft",
-  "Interested in stochastics, mean-field analysis, and machine learning theory",
-  "Also drawn to neuroscience, philosophy, and endurance training",
-];
-
 const timeline = [
   {
     period: "Nov 2024 - Sep 2026",
@@ -66,12 +60,15 @@ const awards = [
 ];
 
 const recentNews = [
-  "01/11/2026 - Starting my internship at Inria on heavy tails with Umut Simsekli.",
-  "28/09/2026 - Defended my thesis on the \"Mean-field Analysis of Dropout Neural Networks\".",
-  "01/02/2026 - Started my thesis on the meanfield analysis of dropout neural networks.",
-  "01/06/2025 - Started my internship at VORtech with a project at the Rijkswaterstaat"
+  "nov 2026 - Starting my internship at Inria on heavy tails with Umut Simsekli.",
+  "sep 2026 - Defended my thesis on the \"Mean-field Analysis of Dropout Neural Networks\".",
+  "feb 2026 - Started my thesis on the meanfield analysis of dropout neural networks.",
+  "dec 2025 - New preprint: The Interplay of Statistics and Noisy Optimization: Learning Linear Predictors with Random Data Weights",
+  "jun 2025 - Started my internship at VORtech with a project at the Rijkswaterstaat"
 
 ];
+
+const preprintPrefix = "New preprint: ";
 
 const socialLinks = [
   {
@@ -113,9 +110,10 @@ function About() {
         <h1 id="home-title"><strong>Yazan</strong> Mash&apos;Al</h1>
         <div className="home-intro__body">
           <div>
-            <p className="lead">I am Yazan Mash&apos;Al, a research Intern at Inria (Paris).</p>
             <ul className="intro-facts">
-              {highlights.slice(1).map((item) => <li key={item}>{item}</li>)}
+              <li><strong>Research intern @ <a href="https://www.di.ens.fr/sierra/" target="_blank" rel="noopener noreferrer">Sierra</a>/ENS</strong> w/ Umut Simsekli on heavy tails</li>
+              <li><strong>prev applied maths @ TU Delft</strong></li>
+              <li><strong>duathlete</strong>: endurance running, biking</li>
             </ul>
             <p className="intro-links"><Link to="/research">Research</Link><Link to="/projects">Projects</Link><a href="/blog/">Writing</a></p>
             <div className="social-links">
@@ -131,7 +129,11 @@ function About() {
         <ul className="news-list">
           {recentNews.map((item) => {
             const [date, ...description] = item.split(" - ");
-            return <li key={item}><time dateTime={date.split("/").reverse().join("-")}>{date}</time><span>{description.join(" - ")}</span></li>;
+            const news = description.join(" - ");
+            return <li key={item}>
+              <time>{date}</time>
+              <span>{date === "dec 2025" ? <>{preprintPrefix}<a href="https://arxiv.org/abs/2512.10188" target="_blank" rel="noopener noreferrer">{news.slice(preprintPrefix.length)}</a></> : news}</span>
+            </li>;
           })}
         </ul>
       </section>

@@ -1,7 +1,7 @@
 .home-intro h1 { margin: 0 0 28px; font-size: clamp(30px, 5vw, 40px); font-weight: 400; letter-spacing: -1.5px; }
 .home-intro__body { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: start; gap: 40px; }
 .profile-image { width: 190px; height: 215px; object-fit: cover; object-position: center 35%; filter: grayscale(100%); }
-.intro-facts { margin: 18px 0; }
+.intro-facts { margin: 0 0 18px; }
 .intro-facts li { position: relative; padding-left: 24px; margin-bottom: 12px; }
 .intro-facts li::before { content: ">>"; position: absolute; left: 0; color: var(--text-muted); }
 .intro-links, .social-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }

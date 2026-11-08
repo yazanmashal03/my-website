@@ -1,8 +1,8 @@
-PWD /Users/yazanmashal/Desktop/projects/my-website
+PWD /Users/yazanmashal/Desktop/projects/my-website/cv
 INPUT /usr/local/texlive/2024/texmf.cnf
 INPUT /usr/local/texlive/2024/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT /Users/yazanmashal/Desktop/projects/my-website/cv.tex
+INPUT /Users/yazanmashal/Desktop/projects/my-website/cv/cv.tex
 OUTPUT cv.log
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/base/article.cls
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/base/article.cls
@@ -140,11 +140,10 @@ OUTPUT cv.pdf
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmss17.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmssbx10.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmss12.tfm
-INPUT ./src/assets/profile-picture.jpg
-INPUT ./src/assets/profile-picture.jpg
-INPUT ./src/assets/profile-picture.jpg
-INPUT ./src/assets/profile-picture.jpg
-INPUT ./src/assets/profile-picture.jpg
+INPUT ../src/assets/profile-picture.jpg
+INPUT ../src/assets/profile-picture.jpg
+INPUT ../src/assets/profile-picture.jpg
+INPUT ../src/assets/profile-picture.jpg
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmssbx10.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/ec-lmssbx10.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/lm/ts1lmss.fd

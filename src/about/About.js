@@ -55,15 +55,15 @@ const timeline = [
 const awards = [
   {
     title: "Illiad Intensive ML Program",
-    description: "Selected for the Illiad intensive machine learning program in San Francisco, with a $5,000 stipend.",
+    description: "Selected for the Illiad machine learning program in San Francisco, with a $5,000 stipend.",
   },
 ];
 
 const recentNews = [
-  "nov 2026 - Starting my internship at Inria on heavy tails with Umut Simsekli.",
-  "sep 2026 - Defended my thesis on the \"Mean-field Analysis of Dropout Neural Networks\".",
-  "feb 2026 - Started my thesis on the meanfield analysis of dropout neural networks.",
-  "dec 2025 - New preprint: The Interplay of Statistics and Noisy Optimization: Learning Linear Predictors with Random Data Weights",
+  "oct 2026 - Started my internship at Sierra/ENS on heavy tails with Umut Şimșekli.",
+  "sep 2026 - Defended my thesis on the \"Mean field Analysis of Dropout Neural Networks\".",
+  "feb 2026 - Started my thesis on the mean field analysis of dropout neural networks.",
+  "dec 2025 - new preprint: The Interplay of Statistics and Noisy Optimization: Learning Linear Predictors with Random Data Weights",
   "jun 2025 - Started my internship at VORtech with a project at the Rijkswaterstaat"
 
 ];
@@ -72,23 +72,23 @@ const preprintPrefix = "New preprint: ";
 
 const socialLinks = [
   {
-    label: "Google Scholar",
+    label: "g.scholar",
     href: "https://scholar.google.com/citations?hl=en&authuser=1&user=c3yOqLYAAAAJ",
   },
   {
-    label: "GitHub",
+    label: "github",
     href: "https://github.com/yazanmashal03",
   },
   {
-    label: "LinkedIn",
+    label: "linked.in",
     href: "https://www.linkedin.com/in/yazan-mash-al-236a88220/",
   },
   {
-    label: "X",
+    label: "twitter",
     href: "https://twitter.com/yazanmashal03",
   },
   {
-    label: "Email",
+    label: "email",
     href: "mailto:yazanmashal03@gmail.com",
   },
 ];
@@ -113,7 +113,7 @@ function About() {
             <ul className="intro-facts">
               <li><strong>Research intern @ <a href="https://www.di.ens.fr/sierra/" target="_blank" rel="noopener noreferrer">Sierra</a>/ENS</strong> w/ Umut Simsekli on heavy tails</li>
               <li><strong>prev applied maths @ TU Delft</strong></li>
-              <li><strong>duathlete</strong>: endurance running, biking</li>
+              <li><strong>hobbies</strong>: endurance running, biking</li>
             </ul>
             <p className="intro-links"><Link to="/research">Research</Link><Link to="/projects">Projects</Link><a href="/blog/">Writing</a></p>
             <div className="social-links">

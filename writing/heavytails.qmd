@@ -4,8 +4,14 @@ date: 2026-10-26
 description: "How minibatch gradient noise, stochastic differential equations, and Lyapunov functions help explain heavy-tailed training dynamics."
 category: Mathematics
 categories: [Probability, Learning]
+image: ../figures/heavy-tail-comparison.svg
+image-alt: "The Student’s t density extends farther into the tails than the logistic and normal densities"
 draft: true
 ---
+
+::: {.article-figure}
+![The extreme tails of three distributions with the same mean and variance. The Student’s t density (red) decays more slowly than the logistic (blue) and normal (green) densities. [Plot by Benwing](https://commons.wikimedia.org/wiki/File:Logistic-t-normal-extreme-tails.svg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)](../figures/heavy-tail-comparison.svg){fig-alt="A close-up of the extreme tails, with the red Student’s t curves extending beyond the blue logistic and green normal curves"}
+:::
 
 ## Introduction
 This article is based on "Emergence of heavy tails in SGD" by Bao, et al.
@@ -15,8 +21,6 @@ One of the central problems in machine learning is to minimize a high-dimensiona
 There is also a subtler question about its dynamics: why do heavy-tailed distributions sometimes emerge during training? Research on this question has examined the noise in stochastic gradients, the distribution of SGD iterates, the resulting network weights, and the eigenvalues of weight matrices. These are related but distinct objects, so we should be careful about which distribution we are studying.
 
 I will focus on the distribution of the iterates, using a stochastic differential equation as an approximation to SGD. The main tools will be the covariance of the gradient noise, the infinitesimal generator of the resulting diffusion, and Lyapunov functions that control the growth of moments.
-
-<!-- TODO: Add references for empirical heavy tails in gradient noise, network weights, and weight-matrix spectra, as well as theoretical work on SGD diffusion approximations. -->
 
 ## From empirical risk minimization to SGD
 

@@ -11,7 +11,7 @@
       "Dropout"
     ],
     "isoDate": "2026-09-23",
-    "wordCount": 1780,
+    "wordCount": 1819,
     "readingTime": 9,
     "url": "/blog/mean-field/"
   },
@@ -27,7 +27,7 @@
       "History"
     ],
     "isoDate": "2025-12-07",
-    "wordCount": 236,
+    "wordCount": 287,
     "readingTime": 2,
     "url": "/blog/manhattan/"
   },
@@ -43,7 +43,7 @@
       "Exposition"
     ],
     "isoDate": "2025-12-02",
-    "wordCount": 731,
+    "wordCount": 778,
     "readingTime": 4,
     "url": "/blog/reinforcement/"
   },
@@ -59,7 +59,7 @@
       "Exposition"
     ],
     "isoDate": "2025-11-18",
-    "wordCount": 572,
+    "wordCount": 606,
     "readingTime": 3,
     "url": "/blog/martingales/"
   }

@@ -43,6 +43,9 @@ main.content { min-width: 0; padding-bottom: 64px; }
 #quarto-document-content li { margin-bottom: 8px; }
 #quarto-document-content pre { padding: 16px; border: 1px solid var(--article-rule); border-radius: 0; background: #f6f6f6; font-size: 12px; overflow-x: auto; }
 #quarto-document-content figcaption { color: var(--text-muted); font-size: 12px; }
+#quarto-document-content .article-figure { max-width: 560px; margin: 0 auto 28px; text-align: center; }
+#quarto-document-content .article-figure img { max-width: 100%; max-height: 380px; width: auto; height: auto; }
+#quarto-document-content .article-figure figcaption { margin-top: 8px; text-align: left; }
 .math.display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 8px 0; }
 .theorem, .lemma, .corollary, .proposition, .definition { margin: 24px 0; padding: 6px 0 6px 20px; border-left: 2px solid var(--article-rule); }
 nav#TOC { top: 32px; padding-top: 12px; font-size: 12px; }
@@ -64,9 +67,13 @@ body:has(.quarto-listing-container-default) #quarto-document-content { padding-t
 .quarto-listing-filter { width: min(100%, 360px); margin: 0 0 20px; }
 .quarto-listing-filter .input-group-text { border: 0; background: transparent; padding-left: 0; }
 .quarto-listing-filter .form-control { border: 0; border-bottom: 1px solid var(--article-rule); border-radius: 0; background: transparent; font: inherit; font-size: 13px; box-shadow: none; }
-.quarto-listing-default .quarto-post { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 26px 0; border-top: 1px solid var(--article-rule); border-bottom: 0; }
+.quarto-listing-default .quarto-post { --listing-date-width: 120px; display: grid; grid-template-columns: var(--listing-date-width) minmax(0, 1fr); gap: 24px; padding: 26px 0; border-top: 1px solid var(--article-rule); border-bottom: 0; }
 .quarto-listing-default .quarto-post .metadata { grid-column: 1; grid-row: 1; width: auto; padding: 0; }
 .quarto-listing-default .quarto-post .body { grid-column: 2; grid-row: 1; width: auto; padding: 0; }
+#listing-listing .quarto-post:has(.thumbnail) { grid-template-rows: min-content 1fr; row-gap: 8px; }
+#listing-listing .quarto-post .thumbnail { grid-column: 1; grid-row: 2; min-width: 0; }
+#listing-listing .quarto-post .thumbnail-image { display: block; width: min(100%, var(--listing-date-width)); height: auto; margin: 0; }
+#listing-listing .quarto-post:has(.thumbnail) .body { grid-row: 1 / span 2; }
 .quarto-listing-default .listing-title { margin: 0 0 10px; font-size: 17px; font-weight: 700; line-height: 1.5; }
 .quarto-listing-default .listing-title a { color: var(--text-primary); }
 .quarto-listing-default .listing-title a:hover { color: var(--accent); }
@@ -85,6 +92,8 @@ body:has(.quarto-listing-container-default) #quarto-document-content { padding-t
   body:has(.quarto-listing-container-default) #quarto-document-content { padding-top: 32px; }
   .quarto-listing-default .quarto-post { grid-template-columns: 1fr; gap: 6px; }
   .quarto-listing-default .quarto-post .metadata, .quarto-listing-default .quarto-post .body { grid-column: 1; grid-row: auto; }
+  #listing-listing .quarto-post:has(.thumbnail) { grid-template-rows: auto; }
+  #listing-listing .quarto-post:has(.thumbnail) .body { grid-row: 3; }
 }
 
 .quarto-listing-default .listing-categories { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0; }

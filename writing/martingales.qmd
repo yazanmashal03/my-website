@@ -4,12 +4,16 @@ date: 2025-11-18
 description: "Martingales are fundamental objects in probability theory that capture the idea of a fair game and have profound applications in analysis, finance, and beyond."
 category: Mathematics
 categories: [Probability, Martingales, Exposition]
+image: ../figures/symmetric-random-walk.jpg
+image-alt: "Plot of a simulated symmetric random walk"
 draft: false
 ---
 
 A martingale is one of the most elegant and useful concepts in probability theory. At its core, a martingale captures the mathematical essence of a "fair game": one where, on average, you neither gain nor lose money regardless of your strategy.
 
-![A visualization of a martingale process showing the fair game property.](/blog-posts/figures/martingale.png){#fig-martingale}
+::: {.article-figure}
+![One simulated path of a symmetric random walk. The upward and downward steps are equally likely, so each step has zero expected increment. Plot by [Ipipipourax](https://commons.wikimedia.org/wiki/File:SRW_(n=100).jpg), CC0.](../figures/symmetric-random-walk.jpg){#fig-martingale fig-alt="A jagged line tracing the position of a symmetric random walk over time"}
+:::
 
 ### Definition
 

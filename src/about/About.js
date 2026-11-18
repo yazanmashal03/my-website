@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import profilePicture from "../assets/profile-picture.jpg";
 import "./About.css";
@@ -95,6 +95,26 @@ const socialLinks = [
 
 function About() {
   const [expandedHobby, setExpandedHobby] = useState(null);
+  const [recentPosts, setRecentPosts] = useState([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadRecentPosts() {
+      try {
+        const response = await fetch("/blog-posts-manifest.json", { signal: controller.signal });
+        if (!response.ok) return;
+
+        const posts = await response.json();
+        setRecentPosts(posts.filter((post) => !post.draft).slice(0, 5));
+      } catch {
+        // The sidebar is optional when the writing manifest is unavailable.
+      }
+    }
+
+    loadRecentPosts();
+    return () => controller.abort();
+  }, []);
 
   const toggleHobby = (label) => {
     setExpandedHobby((current) => (current === label ? null : label));
@@ -123,6 +143,18 @@ function About() {
           <img src={profilePicture} alt="Yazan Mash'Al" className="profile-image" />
         </div>
       </section>
+
+      {recentPosts.length > 0 && (
+        <aside className="home-recent-posts" aria-labelledby="recent-posts-heading">
+          <h2 id="recent-posts-heading">Recent posts</h2>
+          <ul>
+            {recentPosts.map((post) => (
+              <li key={post.id}><a href={post.url}>{post.title}</a></li>
+            ))}
+          </ul>
+          <a className="home-recent-posts__archive" href="/blog/">All writing →</a>
+        </aside>
+      )}
 
       <section className="home-section" aria-labelledby="news-heading">
         <h2 id="news-heading">News</h2>

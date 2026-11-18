@@ -4,8 +4,14 @@ date: 2025-12-07
 description: "The Manhattan Project and the Atomic Bomb were two of the most important events in the 20th century. But what were the ethical implications of these events?"
 category: "History of science"
 categories: [Ethics, Physics, History]
+image: ../figures/trinity-test.jpg
+image-alt: "Black-and-white photograph of the Trinity test cloud"
 draft: false
 ---
+
+::: {.article-figure}
+![The cloud from the Trinity test 12 seconds after the detonation in New Mexico on July 16, 1945. Photo from the [National Nuclear Security Administration archive](https://commons.wikimedia.org/wiki/File:Trinity_Test_Mushroom_Cloud_12s.jpg), public domain.](../figures/trinity-test.jpg){fig-alt="A dark cloud rising above the New Mexico desert during the Trinity test"}
+:::
 
 ## Background and those involved
 

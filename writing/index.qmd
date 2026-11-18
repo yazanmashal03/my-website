@@ -7,7 +7,7 @@ listing:
   contents: "*/index.qmd"
   type: default
   sort: "date desc"
-  fields: [date, title, description, categories]
+  fields: [date, image, title, description, categories]
   date-format: "D MMMM YYYY"
   filter-ui: true
   sort-ui: false

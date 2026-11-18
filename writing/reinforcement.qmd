@@ -4,8 +4,14 @@ date: 2025-12-02
 description: "Reinforcement learning has been the buzzword recently. But beyond the hype lies a mechanism that mirrors the way biological life actually learns."
 category: "Machine learning"
 categories: [Reinforcement learning, Artificial intelligence, Exposition]
+image: ../figures/agent-environment.svg
+image-alt: "Diagram of the reinforcement learning loop between an agent and its environment"
 draft: false
 ---
+
+::: {.article-figure}
+![The reinforcement learning loop. The agent acts on the environment and receives a new state and a reward. Diagram by [Megajuice](https://commons.wikimedia.org/wiki/File:Reinforcement_learning_diagram.svg), CC0.](../figures/agent-environment.svg){fig-alt="Arrows carry the action from agent to environment and the reward and state back to the agent"}
+:::
 
 I recently finished "The Maniac" by Benjamín Labatut. The book details the life of the genius polymath Johnny von Neumann, who contributed to quantum physics, functional analysis, game theory, and much more. Towards the end of his life, von Neumann became obsessed with the problem of intelligence: what codifies an intelligent being, and how to build one. So much so that in his final days, as his cancer progressed, he hurled himself at the problem, leaving behind his book "The Computer and the Brain", published posthumously.
 

@@ -1,4 +1,15 @@
 .home-intro h1 { margin: 0 0 28px; font-size: clamp(30px, 5vw, 40px); font-weight: 400; letter-spacing: -1.5px; }
+.home-recent-posts { align-self: start; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-soft); }
+.home-recent-posts h2 { margin: 0 0 14px; font-size: 16px; font-weight: 700; }
+.home-recent-posts ul { display: grid; gap: 10px; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.home-recent-posts__archive { display: inline-block; margin-top: 16px; font-size: 12px; }
+@media (min-width: 761px) {
+  .about-page:has(.home-recent-posts) { display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 28px; }
+  .about-page:has(.home-recent-posts) .home-intro__body { grid-template-columns: minmax(0, 1fr) 150px; gap: 24px; }
+  .about-page:has(.home-recent-posts) .profile-image { width: 150px; height: 175px; }
+  .home-recent-posts { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0 0 0 20px; border-top: 0; border-left: 1px solid var(--border-soft); }
+  .about-page:has(.home-recent-posts) .home-section { grid-column: 1; }
+}
 .home-intro__body { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: start; gap: 40px; }
 .profile-image { width: 190px; height: 215px; object-fit: cover; object-position: center 35%; filter: grayscale(100%); }
 .intro-facts { margin: 0 0 18px; }

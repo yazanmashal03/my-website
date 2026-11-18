@@ -4,8 +4,14 @@ date: 2026-09-23
 description: "We study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias."
 category: Mathematics
 categories: [Mean-Field, Neural-Networks, Dropout]
+image: ../figures/neural-network.svg
+image-alt: "Diagram of a neural network with one hidden layer"
 draft: false
 ---
+
+::: {.article-figure}
+![A feedforward neural network with input neurons, one hidden layer, and an output neuron. Diagram by [Wiso](https://commons.wikimedia.org/wiki/File:Neural_network_example.svg), public domain.](../figures/neural-network.svg){fig-alt="Connections between the input, hidden, and output layers of a neural network"}
+:::
 
 Mean-field theory provides a way to understand large interacting particle systems. In a mean-field system, every particle interacts with the entire population, but each individual interaction is weakly scaled so that the collective effect remains of order one as the number of particles grows.
 

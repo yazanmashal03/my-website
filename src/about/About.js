@@ -60,11 +60,11 @@ const awards = [
 ];
 
 const recentNews = [
-  "oct 2026 - Started my internship at Sierra/ENS on heavy tails with Umut Şimșekli.",
+  "oct 2026 - Started a research internship at Sierra/ENS on heavy tails with Umut Şimșekli.",
   "sep 2026 - Defended my thesis on the \"Mean field Analysis of Dropout Neural Networks\".",
   "feb 2026 - Started my thesis on the mean field analysis of dropout neural networks.",
   "dec 2025 - new preprint: The Interplay of Statistics and Noisy Optimization: Learning Linear Predictors with Random Data Weights",
-  "jun 2025 - Started my internship at VORtech with a project at the Rijkswaterstaat"
+  "jun 2025 - Started an internship at VORtech with a project at the Rijkswaterstaat"
 
 ];
 

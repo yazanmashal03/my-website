@@ -1,5 +1,20 @@
 [
   {
+    "id": "on-writing",
+    "title": "Why writing is the new moat",
+    "date": "2026-11-21",
+    "excerpt": "As AI changes how we do mathematics, I argue that developing a mathematical voice matters more than ever.",
+    "category": "Opinion",
+    "tags": [
+      "Mathematics",
+      "Opinion"
+    ],
+    "isoDate": "2026-11-21",
+    "wordCount": 1042,
+    "readingTime": 5,
+    "url": "/blog/on-writing/"
+  },
+  {
     "id": "mean-field",
     "title": "Mean-Field Analysis of Dropout Neural Networks",
     "date": "2026-09-23",

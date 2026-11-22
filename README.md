@@ -34,8 +34,9 @@ npm run dev
 This requires [Quarto](https://quarto.org/docs/get-started/) to be installed
 (`brew install --cask quarto` on macOS).
 Then open `http://localhost:3000/blog` and edit a `.qmd` file under `writing/`.
-Saving it rerenders the articles and refreshes the writing index; it does not
-publish anything.
+After the initial build, saving an article rerenders that article and refreshes
+the local writing index. Changing shared files, deleting an article, or renaming
+an article triggers a full local rebuild.
 
 Documents with `draft: true` appear while `npm run dev` is running. They are
 labelled as drafts and excluded from production builds and the RSS feed. Change

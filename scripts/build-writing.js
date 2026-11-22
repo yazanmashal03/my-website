@@ -5,6 +5,8 @@ const { spawnSync } = require("child_process");
 const rootDir = path.join(__dirname, "..");
 const writingDir = path.join(rootDir, "writing");
 const buildDir = path.join(writingDir, "_build");
+const renderedSite = path.join(buildDir, "_site");
+const publicSite = path.join(rootDir, "public", "blog");
 const manifestFile = path.join(rootDir, "public", "blog-posts-manifest.json");
 const rssFile = path.join(rootDir, "public", "rss.xml");
 const siteUrl = "https://yazanmashal.com";
@@ -64,14 +66,15 @@ function readDocument(filePath) {
   };
 }
 
+function isArticle(filePath) {
+  return path.dirname(filePath) === "." && filePath.endsWith(".qmd") &&
+    filePath !== "index.qmd" && !filePath.startsWith("_") && !filePath.startsWith(".");
+}
+
 function findDocuments() {
   return fs
     .readdirSync(writingDir, { withFileTypes: true })
-    .filter((entry) =>
-      entry.isFile() && entry.name.endsWith(".qmd") &&
-      entry.name !== "index.qmd" && !entry.name.startsWith("_") &&
-      !entry.name.startsWith(".")
-    )
+    .filter((entry) => entry.isFile() && isArticle(entry.name))
     .map((entry) => path.join(writingDir, entry.name))
     .sort();
 }
@@ -86,11 +89,15 @@ function prepareProject(documents) {
     if (entry.name.endsWith(".qmd") && entry.name !== "index.qmd") continue;
     fs.cpSync(path.join(writingDir, entry.name), path.join(buildDir, entry.name), { recursive: true });
   }
-  for (const filePath of documents) {
-    const articleDir = path.join(buildDir, path.basename(filePath, ".qmd"));
-    fs.mkdirSync(articleDir, { recursive: true });
-    fs.copyFileSync(filePath, path.join(articleDir, "index.qmd"));
-  }
+  for (const filePath of documents) stageArticle(filePath);
+}
+
+function stageArticle(filePath) {
+  const articleDir = path.join(buildDir, path.basename(filePath, ".qmd"));
+  const stagedFile = path.join(articleDir, "index.qmd");
+  fs.mkdirSync(articleDir, { recursive: true });
+  fs.copyFileSync(filePath, stagedFile);
+  return stagedFile;
 }
 
 function escapeXml(value) {
@@ -129,10 +136,10 @@ ${items}
 `;
 }
 
-function runQuarto() {
+function runQuarto(input = buildDir) {
   const args = [
     "render",
-    buildDir,
+    input,
     "--profile",
     watchMode ? "development" : "production",
   ];
@@ -143,66 +150,115 @@ function runQuarto() {
   if (result.status !== 0) throw new Error(`Quarto exited with status ${result.status}`);
 }
 
-function buildWriting() {
+function publishRenderedSite(previousFiles) {
+  if (!previousFiles) {
+    fs.rmSync(publicSite, { recursive: true, force: true });
+    fs.cpSync(renderedSite, publicSite, { recursive: true });
+    return;
+  }
+
+  const currentFiles = fileSignatures(renderedSite);
+  for (const filePath of previousFiles.keys()) {
+    if (!currentFiles.has(filePath)) {
+      fs.rmSync(path.join(publicSite, filePath), { force: true });
+    }
+  }
+  for (const [filePath, signature] of currentFiles) {
+    if (signature === previousFiles.get(filePath)) continue;
+    const destination = path.join(publicSite, filePath);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.copyFileSync(path.join(renderedSite, filePath), destination);
+  }
+}
+
+function writeIfChanged(filePath, content) {
+  if (!fs.existsSync(filePath) || fs.readFileSync(filePath, "utf8") !== content) {
+    fs.writeFileSync(filePath, content);
+  }
+}
+
+function buildWriting(changedArticles = [], previousOutput) {
   const documents = findDocuments();
   const allPosts = documents.map(readDocument);
   const posts = allPosts
     .filter((post) => watchMode || !post.draft)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-  // Exclude draft sources from the production project entirely, including
-  // Quarto's ancillary output such as sitemap and listing metadata.
-  prepareProject(documents.filter((filePath, index) => watchMode || !allPosts[index].draft));
-  runQuarto();
+  if (changedArticles.length) {
+    // Quarto also refreshes the listing page that includes these articles.
+    const inputs = changedArticles.map((filePath) => stageArticle(path.join(writingDir, filePath)));
+    for (const input of inputs) runQuarto(input);
+    publishRenderedSite(previousOutput);
+  } else {
+    // Exclude draft sources from the production project entirely, including
+    // Quarto's ancillary output such as sitemap and listing metadata.
+    prepareProject(documents.filter((filePath, index) => watchMode || !allPosts[index].draft));
+    runQuarto();
+    publishRenderedSite();
+  }
 
-  const renderedSite = path.join(buildDir, "_site");
-  const publicSite = path.join(rootDir, "public", "blog");
-  fs.rmSync(publicSite, { recursive: true, force: true });
-  fs.cpSync(renderedSite, publicSite, { recursive: true });
-
-  fs.writeFileSync(manifestFile, `${JSON.stringify(posts, null, 2)}\n`);
-  fs.writeFileSync(rssFile, createRss(posts.filter((post) => !post.draft)));
+  writeIfChanged(manifestFile, `${JSON.stringify(posts, null, 2)}\n`);
+  writeIfChanged(rssFile, createRss(posts.filter((post) => !post.draft)));
+  if (changedArticles.length) {
+    console.log(`Updated ${changedArticles.join(", ")}.`);
+    return;
+  }
   console.log(`Built ${posts.length} Quarto article${posts.length === 1 ? "" : "s"}${watchMode ? " (including drafts)" : ""}.`);
 }
 
-function sourceSignature() {
-  const files = [];
-  function collect(directory) {
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      if (entry.name.startsWith(".") || ["_build", "_site"].includes(entry.name)) continue;
-      const filePath = path.join(directory, entry.name);
-      if (entry.isDirectory()) collect(filePath);
-      else if (entry.isFile()) files.push(filePath);
+function fileSignatures(directory, skipEntry = () => false) {
+  const signatures = new Map();
+  function collect(relativeDir) {
+    const entries = fs.readdirSync(path.join(directory, relativeDir), { withFileTypes: true });
+    for (const entry of entries) {
+      if (skipEntry(entry.name)) continue;
+      const relativePath = path.join(relativeDir, entry.name);
+      if (entry.isDirectory()) collect(relativePath);
+      if (entry.isFile()) {
+        // Editors can remove or replace files between discovery and stat.
+        const stats = fs.statSync(path.join(directory, relativePath), { throwIfNoEntry: false });
+        if (stats) signatures.set(relativePath, `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}`);
+      }
     }
   }
-  collect(writingDir);
-  return files
-    .sort()
-    .map((filePath) => {
-      // Editors can remove or rename files between discovery and stat.
-      const stats = fs.statSync(filePath, { throwIfNoEntry: false });
-      return stats ? `${filePath}:${stats.mtimeMs}:${stats.size}` : "";
-    })
-    .join("|");
+  collect("");
+  return signatures;
 }
 
-buildWriting();
+function sourceSignatures() {
+  return fileSignatures(writingDir, (name) => name.startsWith(".") || ["_build", "_site"].includes(name));
+}
+
+function changedFiles(previous, current) {
+  return [...new Set([...previous.keys(), ...current.keys()])]
+    .filter((filePath) => previous.get(filePath) !== current.get(filePath));
+}
 
 if (watchMode) {
-  let previousSignature = sourceSignature();
-  let building = false;
+  let builtSources = sourceSignatures();
+  buildWriting();
+  let publishedFiles = fileSignatures(renderedSite);
+  let observedSources = builtSources;
+  let rebuildProject = false;
   setInterval(() => {
     try {
-      const nextSignature = sourceSignature();
-      if (building || nextSignature === previousSignature) return;
-      previousSignature = nextSignature;
-      building = true;
-      buildWriting();
+      const sources = sourceSignatures();
+      if (!changedFiles(observedSources, sources).length) return;
+      observedSources = sources;
+
+      const changes = changedFiles(builtSources, sources);
+      if (!changes.length && !rebuildProject) return;
+      const articleEdits = changes.every((filePath) => isArticle(filePath) && sources.has(filePath));
+      rebuildProject ||= !articleEdits;
+      buildWriting(rebuildProject ? [] : changes, publishedFiles);
+      publishedFiles = fileSignatures(renderedSite);
+      builtSources = sources;
+      rebuildProject = false;
     } catch (error) {
       console.error(error.message);
-    } finally {
-      building = false;
     }
   }, 750);
   console.log("Watching Quarto articles for changes...");
+} else {
+  buildWriting();
 }

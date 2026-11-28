@@ -92,6 +92,9 @@ function AppShell() {
           <Route path="/drainer" element={<Drainer />} />
         </Routes>
       </main>
+      <footer className="site-footer">
+        * website design inspired by @tylerfarghly
+      </footer>
     </div>
   );
 }

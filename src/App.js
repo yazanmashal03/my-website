@@ -10,29 +10,14 @@ import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faBook,
   faGraduationCap,
-  faRunning,
-  faClock,
-  faMapMarkerAlt,
-  faTachometerAlt,
-  faHeart,
-  faCalendarAlt,
-  faSignInAlt,
 } from "@fortawesome/free-solid-svg-icons";
-import { faGithub, faLinkedin, faStrava } from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 
 library.add(
   faBook,
   faGraduationCap,
-  faRunning,
-  faClock,
-  faMapMarkerAlt,
-  faTachometerAlt,
-  faHeart,
-  faCalendarAlt,
-  faSignInAlt,
   faGithub,
-  faLinkedin,
-  faStrava
+  faLinkedin
 );
 
 const navigationLinks = [

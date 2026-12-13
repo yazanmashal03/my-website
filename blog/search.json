@@ -1,80 +1,115 @@
 [
   {
-    "objectID": "manhattan/index.html",
-    "href": "manhattan/index.html",
-    "title": "The Manhattan Project and the Atomic Bomb",
+    "objectID": "a-stranger-to-my-own-proof/index.html",
+    "href": "a-stranger-to-my-own-proof/index.html",
+    "title": "A Stranger to My Own Proof",
     "section": "",
-    "text": "← All writing"
+    "text": "← All writing\nAI Disclosure: OpenAI’s 6.3 Astra was used for sourcing, checking grammar, and ideation. The writing and the ideas are the author’s own.\nWhile a lot of the discussion today has centered on the utility of a mathematician since AI systems have become capable of producing proofs [1], I want to approach this from a different perspective, focusing on the interesting relationship that a mathematician now has with their field: mathematics."
   },
   {
-    "objectID": "manhattan/index.html#background-and-those-involved",
-    "href": "manhattan/index.html#background-and-those-involved",
-    "title": "The Manhattan Project and the Atomic Bomb",
-    "section": "Background and those involved",
-    "text": "Background and those involved\nThe Manhattan Project was a research project that undertook the development of the atomic bomb during World War II. The project was led by the United States, specifically by the Army Corps of Engineers at Los Alamos.\nThe project was initiated in 1942, and the project was led by Robert Oppenheimer, who was the scientific director of the project. To add to that, we have General Leslie Groves. He was the military director who actually built the facilities, managed the budget, and kept the project moving. It was a partnership between the military and science."
+    "objectID": "a-stranger-to-my-own-proof/index.html#an-inversion-of-marxs-argument",
+    "href": "a-stranger-to-my-own-proof/index.html#an-inversion-of-marxs-argument",
+    "title": "A Stranger to My Own Proof",
+    "section": "An Inversion of Marx’s Argument",
+    "text": "An Inversion of Marx’s Argument\nIn 1844, Karl Marx described the alienation of the worker from their work. The worker, after having poured blood, sweat, and tears into their work, finds themselves confronted with something that does not belong to them [2].\nSome two centuries later, developments in artificial intelligence introduce the possibility of an inversion of this phenomenon. The mathematician may find themselves in possession of a theorem bearing their name, published under their authorship, contributing to their reputation and advancing their career, yet struggle to recognize themselves in its discovery.\nWhat the worker once said — I created this, yet it is not mine — has turned into This is mine, yet I did not create it.\nHow do we contend with that, and what does it mean to be a mathematician in this day and age?"
   },
   {
-    "objectID": "manhattan/index.html#gadget-little-boy-fat-man",
-    "href": "manhattan/index.html#gadget-little-boy-fat-man",
-    "title": "The Manhattan Project and the Atomic Bomb",
-    "section": "Gadget, Little Boy, Fat Man",
-    "text": "Gadget, Little Boy, Fat Man\nThe first atomic bomb was called Gadget. It was detonated on July 16, 1945, at the Trinity Site in New Mexico. The bomb was a 15-kiloton device, and it was the first atomic bomb to be detonated.\nThe second atomic bomb was called Little Boy. It was detonated on August 6, 1945, at the city of Hiroshima in Japan. The bomb was a 13-kiloton device, and it was the first atomic bomb to be used in a war.\nThe third atomic bomb was called Fat Man. It was detonated on August 9, 1945, at the city of Nagasaki in Japan. The bomb was a 21-kiloton device, and it was the first atomic bomb to be used in a war."
+    "objectID": "a-stranger-to-my-own-proof/index.html#what-does-it-mean-to-say-i-proved-a-theorem",
+    "href": "a-stranger-to-my-own-proof/index.html#what-does-it-mean-to-say-i-proved-a-theorem",
+    "title": "A Stranger to My Own Proof",
+    "section": "What does it mean to say “I proved a theorem”?",
+    "text": "What does it mean to say “I proved a theorem”?\nWe start off by tackling what it means to say “I proved a theorem.” There are four concepts that used to coincide in the proving of a theorem: discovery (I found an argument), understanding (I understand the argument), verification (I established that the argument is correct), and authorship (I take responsibility for the result and receive credit for it).\nThese coincided once upon a time, but now, with AI, they can become increasingly separated. Take the following example: imagine you have been working on a conjecture for a couple of months. The new Astra 6.3 is out, so you put it in, and out pops a proof. You spend the following afternoon understanding every step.\nDo I know how to prove this theorem? Yes.\nDo I understand the proof of this theorem? Yes.\nDid I discover the proof of this theorem? No.\nDid I prove this theorem?\nThis is where it becomes interesting, since understanding a proof and discovering it are distinctly separate endeavors. After all, I can understand the proof of the central limit theorem, but that does not mean I discovered it."
   },
   {
-    "objectID": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
-    "href": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
-    "title": "The Manhattan Project and the Atomic Bomb",
-    "section": "The ethical considerations: points for and against the use of the atomic bomb",
-    "text": "The ethical considerations: points for and against the use of the atomic bomb"
+    "objectID": "a-stranger-to-my-own-proof/index.html#alienation-from-the-process",
+    "href": "a-stranger-to-my-own-proof/index.html#alienation-from-the-process",
+    "title": "A Stranger to My Own Proof",
+    "section": "Alienation from the process",
+    "text": "Alienation from the process\nThis is where things start getting interesting. When one spends three weeks proving a lemma, two things pop out: a proof of the respective phenomenon and a mathematician who has developed in the process of finding that proof.\nThe failed attempts, the counterexamples, the incorrect intuitions, the unexpected connections between two distinct areas of mathematics — all of these contribute to the development of the mathematician. The proof is the external product of the process. The development of the mathematician is the internal product [3].\nBut now, outsourcing this process to the machine might allow us to obtain the former while bypassing much of the latter [4, 5]. This is where Marx’s idea of species-being comes into play. For Marx, freely and consciously exercising our creativity is a necessary part of how we realize ourselves as human beings [2].\nWhat happens when we automate this?\nTherefore, this brings me to three different types of alienation.\n\n\n\n\n\n\n\nForm\nDescription\n\n\n\n\nAlienation from authorship\nI cannot sincerely recognize myself as the creator of my results.\n\n\nAlienation from understanding\nI possess mathematical results whose underlying reasoning I cannot fully comprehend.\n\n\nAlienation from intellectual development\nI increasingly bypass the struggles through which my mathematical abilities develop.\n\n\n\nThese have all become independent of each other with the advent of capable AI systems, yet I argue that authorship, understanding, and intellectual development are all necessary for the realization of a mathematician. Therefore, given that we have agreed as a community on the need to recreate the current systems, I suggest that we somehow try to implement all three in “Math 2.0.”"
   },
   {
-    "objectID": "martingales/index.html",
-    "href": "martingales/index.html",
-    "title": "On martingales",
+    "objectID": "a-stranger-to-my-own-proof/index.html#a-counterargument",
+    "href": "a-stranger-to-my-own-proof/index.html#a-counterargument",
+    "title": "A Stranger to My Own Proof",
+    "section": "A counterargument",
+    "text": "A counterargument\nAs a mathematician, it would be disingenuous of me to say that I have not delegated intellectual labor during my mathematical training. I have used calculators, computer algebra systems, numerical simulations, existing theorems, collaborators, and, increasingly, proof assistants.\nTherefore, when AI systems are used in the right way, one can view them as a step in the chain of increasing abstraction that humans have been veering towards. Similarly, software developers went from writing code in binary to using programming languages to now prompting agents.\nHowever, nobody feels alienated because Mathematica solved their integral. So where is the boundary?\nI argue that the relevant distinction lies in which parts of the intellectual activity the mathematician considers integral to doing mathematics. If AI handles tedious algebra while you develop the central probabilistic argument, it might increase your intellectual freedom.\nIf AI develops the central probabilistic argument while you spend your time checking tedious algebra, the situation is almost reversed. The technology can therefore be both emancipatory and alienating, depending on how it reorganizes mathematical activity [4, 6].\nTherefore, I hope that we can use this double-edged sword to emancipate us and not alienate us."
+  },
+  {
+    "objectID": "a-stranger-to-my-own-proof/index.html#sources",
+    "href": "a-stranger-to-my-own-proof/index.html#sources",
+    "title": "A Stranger to My Own Proof",
+    "section": "Sources",
+    "text": "Sources\n[1] Google DeepMind. Gemini Deep Think: Redefining the Future of Scientific Research. 2026.\n[2] Karl Marx. “Estranged Labour”. Economic and Philosophical Manuscripts of 1844.\n[3] William P. Thurston. “On Proof and Progress in Mathematics”. Bulletin of the American Mathematical Society 30 (1994), 161–177.\n[4] Lisanne Bainbridge. “Ironies of Automation”. Automatica 19, no. 6 (1983), 775–779.\n[5] Hao-Ping Lee et al. “The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers”. Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, article 1121 (2025).\n[6] Karl Marx. Grundrisse, Notebook VII, written 1857–1858. See also the excerpt on machinery, p. 692 of the 1993 edition."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Writing",
     "section": "",
-    "text": "← All writing\nA martingale is one of the most elegant and useful concepts in probability theory. At its core, a martingale captures the mathematical essence of a “fair game”: one where, on average, you neither gain nor lose money regardless of your strategy."
+    "text": "← All writing\n\n\n\n\nYazan Mash’Al\n\n\n\n\n\n\nNotes & essays\n\nWriting\n\n\n\nExplorations in mathematics, machine learning, history, and whatever sits between them. Some are polished essays; others are working notes.\n\n\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nA Stranger to My Own Proof\n\n\n\nOpinion\n\n\n\n\n\n\n\n\n\n13 December 2026\n\n\n\n\n\n\n\n\n\n\n\n\nWhy writing is the new moat\n\n\n\nMathematics\n\nOpinion\n\n\n\nAs AI changes how we do mathematics, I argue that developing a mathematical voice matters more than ever.\n\n\n\n\n\n21 November 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMean-Field Analysis of Dropout Neural Networks\n\n\n\nMean-Field\n\nNeural-Networks\n\nDropout\n\n\n\nWe study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.\n\n\n\n\n\n23 September 2026\n\n\n\n\n\n\n\n\n\n\n\n\nThe Manhattan Project and the Atomic Bomb\n\n\n\nEthics\n\nPhysics\n\nHistory\n\n\n\nThe Manhattan Project and the Atomic Bomb were two of the most important events in the 20th century. But what were the ethical implications of these events?\n\n\n\n\n\n7 December 2025\n\n\n\n\n\n\n\n\n\n\n\n\nReinforcement learning: What is it, why is it working, and where is it going\n\n\n\nReinforcement learning\n\nArtificial intelligence\n\nExposition\n\n\n\nReinforcement learning has been the buzzword recently. But beyond the hype lies a mechanism that mirrors the way biological life actually learns.\n\n\n\n\n\n2 December 2025\n\n\n\n\n\n\n\n\n\n\n\n\nOn martingales\n\n\n\nProbability\n\nMartingales\n\nExposition\n\n\n\nMartingales are fundamental objects in probability theory that capture the idea of a fair game and have profound applications in analysis, finance, and beyond.\n\n\n\n\n\n18 November 2025\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "martingales/index.html#intuition",
-    "href": "martingales/index.html#intuition",
-    "title": "On martingales",
-    "section": "Intuition",
-    "text": "Intuition\nThink of a gambler playing a fair game. At each step, they may win or lose, but the game is fair in the sense that their expected winnings are zero. If \\(X_n\\) represents their total wealth after \\(n\\) rounds, then \\(E[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n\\). No matter what has happened so far, the expected future wealth equals the current wealth.\nThis is different from a submartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\geq X_n\\) (favorable to the player), and a supermartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\leq X_n\\) (unfavorable to the player)."
+    "objectID": "on-writing/index.html",
+    "href": "on-writing/index.html",
+    "title": "Why writing is the new moat",
+    "section": "",
+    "text": "← All writing\nDisclosure. This draft was developed from my outline with Claude Opus 5.5 assistance for sourcing, and Quarto formatting.\nOn November 20, Levent Alpöge announced a proof of the Riemann Hypothesis (RH) developed with Claude. The formal proof in Lean has since passed independent checks. For me, this has been the crown jewel in mathematics since Riemann posed the hypothesis in 1859. To put this problem in perspective, a friend of mine recalled this story that gets recounted in Germany, where the devil offers a man a proof of the RH in exchange for this soul. The devil comes back a few days later and return his soul since he couldn’t solve it. David Hilbert has said that if he woke up after centuries of sleep, his first question would be whether it had been solved. I wonder what his second question would have been. Mine would be: How does the proof work? 1, 2, 3, 4\nThe day after the announcement, Michael Rubinstein posted a working draft explaining the proof for the Riemann zeta function in conventional mathematical language. The two documents are difference in essence. A proof checker can establish that the formal argument proves the stated theorem. An exposition can help a reader see how someone might have thought of the argument, which ideas do the work, and where else those ideas might apply. As Terence Tao has argued, AI-assisted proofs can arrive faster than mathematicians can absorb them. So, what we will do with all those proofs once we have them. 2, 5, 6"
   },
   {
-    "objectID": "martingales/index.html#examples",
-    "href": "martingales/index.html#examples",
-    "title": "On martingales",
-    "section": "Examples",
-    "text": "Examples\n\nSymmetric Random Walk\nThe simplest example is a symmetric random walk on the integers. Let \\(X_0 = 0\\) and \\(X_n = \\sum_{i=1}^n Y_i\\) where each \\(Y_i\\) is independent and takes values \\(\\pm 1\\) with probability \\(1/2\\). Then:\n\\[\nE[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n + E[Y_{n+1}] = X_n + 0 = X_n\n\\tag{1}\\]\nEquation Equation 1 shows that the process is a martingale.\n\n\nPartial Sums of Zero-Mean Random Variables\nMore generally, if \\(\\{Y_n\\}\\) is a sequence of independent random variables with \\(E[Y_n] = 0\\) for all \\(n\\), then \\(X_n = \\sum_{i=1}^n Y_i\\) (with \\(X_0 = 0\\)) is a martingale.\n\n\nDoob Martingale\nGiven a random variable \\(X\\) and a filtration \\(\\{\\mathcal{F}_n\\}\\), the sequence \\(M_n = E[X \\mid \\mathcal{F}_n]\\) is a martingale. This captures how our best estimate of \\(X\\) evolves as we gain more information."
+    "objectID": "on-writing/index.html#writing-to-find-out-what-i-think",
+    "href": "on-writing/index.html#writing-to-find-out-what-i-think",
+    "title": "Why writing is the new moat",
+    "section": "Writing to find out what I think",
+    "text": "Writing to find out what I think\nI argue that writing is the new moat because of what happens when I sit down to explain an argument. I have to decide which step deserves a paragraph, which assumption I should call attention to, and where an example would help. Those decisions tell me what I actually understand. If I can reproduce a calculation but still struggle to explain why it works, I know where to go back and look.\nTake an example from dropout. Suppose I tell you that the randomness vanishes as a layer gets wider. Give each neuron its own independent fair coin and the fraction of neurons kept settles near one half. Use a single fair coin for the whole layer and that fraction is either zero or one, however wide the layer gets. Both schemes keep half the neurons on average. Putting them side by side forces me to say what I mean by “vanishes” and to show where independence enters the argument. That is a small choice about how to write an explanation, and it changes what the reader learns from it.\nWilliam Thurston asked how mathematicians advance human understanding of mathematics. Rachel Webb, writing on Tao’s blog, thinks of research as searching for something interesting to say. She compares the mathematician’s choice of definitions, lemmas, and theorems to a novelist’s choice of characters and story. I think of a mathematical voice as something that develops through those choices. Over time, a reader can learn what I find puzzling, what I think is worth explaining, and what kinds of examples I reach for when an argument gets difficult. 7, 8\nOn a more random note, I also think that writing allows me to impart some of my idiosyncrasies. From my perspective, I see mathematicians as flavorful people. Bernoulli allegedly said “I recognize the lion by his claw”, referring to Newton as the sender of the anonymous solution to the brachistochrone problem. Mathematicians have developed style of writing in the past, and I think it facilitated digestion and reading, which is why one should keep it."
   },
   {
-    "objectID": "martingales/index.html#key-properties",
-    "href": "martingales/index.html#key-properties",
-    "title": "On martingales",
-    "section": "Key Properties",
-    "text": "Key Properties\nMartingales have remarkable properties that make them powerful tools:\n\nOptional Stopping Theorem: Under certain conditions, if \\(T\\) is a stopping time, then \\(E[X_T] = E[X_0]\\). This formalizes the idea that you cannot beat a fair game, even with a clever stopping strategy.\nMartingale Convergence Theorem: Under boundedness conditions, martingales converge almost surely. This is a cornerstone of modern probability theory.\nDoob’s Inequalities: These provide powerful bounds on the maximum of a martingale, generalizing Kolmogorov’s inequality."
+    "objectID": "on-writing/index.html#what-is-worth-writing-about",
+    "href": "on-writing/index.html#what-is-worth-writing-about",
+    "title": "Why writing is the new moat",
+    "section": "What is worth writing about?",
+    "text": "What is worth writing about?\nIn his article, Pierre Marion asks whether we can use language models to accelerate research while still developing the skills that make us good researchers. For me, that question is important right now since I am at the beginning of my research career, where I am still figuring out what I find interesting and why. I can use AI to get unstuck and still want to spend time putting an argument into my own words. Doing so gives me a chance to notice where I have borrowed an explanation I cannot yet give myself. 9\nOf course, if writing is the new moat, what to write about matters immensely. Poincaré put it plainly: “Invention is discernment, choice.” He was thinking about the rare combinations that reveal a connection between things we had thought unrelated. That leaves me with a second question. How do we learn to recognize a question worth asking in the first place? That is for another time ;) 10"
   },
   {
-    "objectID": "martingales/index.html#applications",
-    "href": "martingales/index.html#applications",
-    "title": "On martingales",
-    "section": "Applications",
-    "text": "Applications\nMartingales appear throughout mathematics and its applications:\n\nFinance: In mathematical finance, the fundamental theorem of asset pricing states that a market is arbitrage-free if and only if there exists an equivalent martingale measure. This connects martingales to option pricing and risk management.\nAnalysis: Martingales provide a unified framework for understanding convergence in various function spaces, leading to powerful results in harmonic analysis and potential theory.\nStatistics: Martingale methods are central to sequential analysis, survival analysis, and the theory of estimating equations.\nCombinatorics: The method of bounded differences uses martingale concentration inequalities to prove sharp bounds on the deviation of random combinatorial quantities."
+    "objectID": "on-writing/index.html#references",
+    "href": "on-writing/index.html#references",
+    "title": "Why writing is the new moat",
+    "section": "References",
+    "text": "References\n\nLevent Alpöge. A remark by Levent Alpöge. November 20, 2026. Announcement (PDF)\nAndrew V. Sutherland. Verification files for the Lean proof of the Riemann Hypothesis. November 2026. Verification notes\nClay Mathematics Institute. Riemann Hypothesis. Problem statement and background\nJ. Brian Conrey. The Riemann Hypothesis. Notices of the American Mathematical Society, 50(3), 341–353, 2003. Article (PDF)\nMichael Rubinstein. The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function. Working draft, November 21, 2026. Exposition and project notes\nTerence Tao. Can maths survive AI? Fields medallist Terence Tao calls for a ‘Maths 2.0’ world. Nature, October 22, 2026. Article\nWilliam P. Thurston. On proof and progress in mathematics. Bulletin of the American Mathematical Society, 30(2), 161–177, 1994. Open-access version\nRachel Webb. How AI does, and does not, change the way I do math. What’s New, September 29, 2026. Guest essay\nPierre Marion. The Future of Research in the Age of AI. October 1, 2026. Essay\nHenri Poincaré. Mathematical Creation, p. 325 of the English translation. Essay (PDF)"
   },
   {
-    "objectID": "martingales/index.html#continuous-time-martingales",
-    "href": "martingales/index.html#continuous-time-martingales",
-    "title": "On martingales",
-    "section": "Continuous-Time Martingales",
-    "text": "Continuous-Time Martingales\nIn continuous time, a martingale \\(\\{X_t\\}_{t \\geq 0}\\) satisfies \\(E[X_t \\mid \\mathcal{F}_s] = X_s\\) for all \\(s \\leq t\\). Brownian motion is the typical example of a continuous-time martingale. The theory becomes even richer, connecting to stochastic calculus, Itô’s lemma, and stochastic differential equations."
+    "objectID": "reinforcement/index.html",
+    "href": "reinforcement/index.html",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "",
+    "text": "← All writing\nI recently finished “The Maniac” by Benjamín Labatut. The book details the life of the genius polymath Johnny von Neumann, who contributed to quantum physics, functional analysis, game theory, and much more. Towards the end of his life, von Neumann became obsessed with the problem of intelligence: what codifies an intelligent being, and how to build one. So much so that in his final days, as his cancer progressed, he hurled himself at the problem, leaving behind his book “The Computer and the Brain”, published posthumously.\nHowever, it was many years later that we saw what might be considered the first true spark of alien intelligence.\nMove 37. This is the famed move that the artificial intelligence system AlphaGo played in the second game against the reigning world champion, Lee Sedol, in South Korea. The move was initially considered a blunder by experts: a mistake no human master would ever make. But as the game unfolded, it was revealed to be a stroke of genius that defied 3,000 years of Go strategy. Later on, when experts analyzed the move, they realized the machine hadn’t just calculated a probability; it had shown intuition."
   },
   {
-    "objectID": "martingales/index.html#conclusion",
-    "href": "martingales/index.html#conclusion",
-    "title": "On martingales",
+    "objectID": "reinforcement/index.html#what-is-reinforcement-learning",
+    "href": "reinforcement/index.html#what-is-reinforcement-learning",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "What is reinforcement learning?",
+    "text": "What is reinforcement learning?\nThis intuition is the product of Reinforcement Learning (RL). Unlike Supervised Learning, where a machine is fed labeled examples (like a student memorizing a textbook), RL is equivalent to a child learning to walk. There is no textbook. There is only an Agent, an Environment, and a Reward.\n\nThe Definition\nFormally, the process is defined as a Markov Decision Process (MDP). At every time step \\(t\\), the agent observes a state \\(S_t\\), takes an action \\(A_t\\), and receives a scalar reward \\(R_{t+1}\\) and a new state \\(S_{t+1}\\). The goal is not to maximize the immediate reward, but the expected cumulative future return, denoted as \\(G_t\\):\n\\[\nG_t = R_{t+1} + \\gamma R_{t+2} + \\gamma^2 R_{t+3} + \\dots = \\sum_{k=0}^{\\infty} \\gamma^k R_{t+k+1}\n\\tag{1}\\]\nHere, \\(\\gamma \\in [0, 1]\\) is the discount factor, which determines how much the agent cares about the future versus the present. AlphaGo learned that Move 37, while looking weak in the immediate state (\\(t\\)), maximized the return in Equation 1 a hundred moves later.\n\n\nCode Example: Q-Learning\nThe simplest form of learning this behavior is Q-Learning, where the agent maintains a table of values estimating the quality of an action in a given state.\n# A simplified view of the Q-learning update rule\ndef update_q_table(state, action, reward, next_state):\n    # Predict current value\n    current_q = q_table[state][action]\n\n    # Estimate maximum future value\n    max_future_q = max(q_table[next_state])\n\n    # Bellman Equation Update\n    new_q = (1 - alpha) * current_q + alpha * (reward + gamma * max_future_q)\n\n    q_table[state][action] = new_q"
+  },
+  {
+    "objectID": "reinforcement/index.html#why-has-it-been-so-successful",
+    "href": "reinforcement/index.html#why-has-it-been-so-successful",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "Why has it been so successful?",
+    "text": "Why has it been so successful?\nReinforcement Learning is not new; the mathematical foundations were laid in the 1980s. Why, then, are we only now seeing it conquer Go, Dota 2, and protein folding? The success comes down to the collision of three factors.\n\nThe Bitter Lesson\nComputer scientist Rich Sutton famously coined “The Bitter Lesson”: we have learned that trying to build human knowledge into AI (hand-coding how a Knight should move) ultimately fails. The only thing that scales is search and learning. We stopped trying to teach the machine how to play and simply gave it the goal and the compute to figure it out itself.\n\n\nDeep Learning and Simulation\nClassic RL was limited to simple spreadsheets (tables) of states. But the real world is too complex for a spreadsheet. By combining RL with Deep Neural Networks, we created Deep Reinforcement Learning. We can now simulate physics at lightning speeds, allowing an agent to live through 10,000 lifetimes of trial and error in a single day of training."
+  },
+  {
+    "objectID": "reinforcement/index.html#where-are-we-going-from-here",
+    "href": "reinforcement/index.html#where-are-we-going-from-here",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "section": "Where are we going from here?",
+    "text": "Where are we going from here?\nWe are currently witnessing RL break out of the “toy world” of games and into the fabric of general intelligence.\n\nReasoning (System 2)\nThe most exciting frontier is the application of RL to “thinking” itself. Large Language Models (LLMs) initially just predicted the next word. But models like OpenAI’s o1 are now trained using RL to “think” before they answer. Just as AlphaGo simulated future moves on a board, these new models simulate “chains of thought,” exploring different reasoning paths to converge on the correct answer.\n\n\nRLHF: Aligning the Alien\nFurthermore, RL is the safety rail that keeps modern AI usable. Reinforcement Learning from Human Feedback (RLHF) uses humans as the reward function, giving a “thumbs up” or “thumbs down” to model responses."
+  },
+  {
+    "objectID": "reinforcement/index.html#conclusion",
+    "href": "reinforcement/index.html#conclusion",
+    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
     "section": "Conclusion",
-    "text": "Conclusion\nMartingales elegantly capture the notion of fairness and provide a powerful framework for understanding random processes. From the simple symmetric random walk to sophisticated applications in finance and analysis, martingales reveal deep structure in seemingly chaotic systems. They remind us that even in randomness, there is order—and that order can be harnessed to solve problems across mathematics and science."
+    "text": "Conclusion\nVon Neumann wondered if a machine could ever mimic the complexity of the brain. He didn’t live to see Move 37, but he would have recognized the mathematics behind it. We are moving toward a future where intelligence is not programmed, but grown—cultivated through the simple, evolutionary pressure of maximizing a reward in an increasingly complex environment."
   },
   {
     "objectID": "mean-field/index.html",
@@ -133,73 +168,80 @@
     "text": "Conclusion\nThe central question was:\n\nHow does dropout affect the training dynamics of a wide one-hidden-layer neural network?\n\nThe answer depends on the scale at which the dynamics are observed.\nAt leading order, dropout does not affect the mean-field evolution:\n\\[\n\\mu_t^N\n\\longrightarrow\n\\bar\\mu_t.\n\\]\nAt the \\(N^{-1/2}\\) central-limit scale, the dominant finite-width fluctuations are generated by the random initialization:\n\\[\n\\mu_t^N\n=\n\\bar\\mu_t\n+\n\\frac1{\\sqrt N}\\Xi_t\n+\no_{\\mathbb P}(N^{-1/2}).\n\\]\nThe initialization fluctuations are Gaussian and are propagated by the linearization of the deterministic mean-field dynamics.\nDropout first becomes visible at the finer \\(N^{-1}\\) scale. There it produces both\n\\[\n\\text{random Gaussian forcing}\n\\]\nand\n\\[\n\\text{deterministic predictable bias}.\n\\]\nThe resulting hierarchy is therefore\n\\[\n\\boxed{\n\\begin{array}{rcl}\n1\n&:&\n\\text{deterministic mean-field dynamics},\n\\\\[5pt]\nN^{-1/2}\n&:&\n\\text{Gaussian initialization fluctuations},\n\\\\[5pt]\nN^{-1}\n&:&\n\\text{dropout martingale and bias}.\n\\end{array}\n}\n\\]\nThe predictable bias additionally admits the interpretation of a Wasserstein gradient generated by an implicit dropout regularizer. This suggests a further separation between fast optimization toward the zero-loss manifold and slow dropout-induced selection along that manifold.\nThe main lesson is therefore not that dropout disappears in wide neural networks. Rather, its effect moves to a finer scale.\nMean-field theory allows us to separate these scales: the deterministic training dynamics, the leading finite-width fluctuations, and finally the smaller stochastic and regularizing effects produced specifically by dropout."
   },
   {
-    "objectID": "reinforcement/index.html",
-    "href": "reinforcement/index.html",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "objectID": "martingales/index.html",
+    "href": "martingales/index.html",
+    "title": "On martingales",
     "section": "",
-    "text": "← All writing\nI recently finished “The Maniac” by Benjamín Labatut. The book details the life of the genius polymath Johnny von Neumann, who contributed to quantum physics, functional analysis, game theory, and much more. Towards the end of his life, von Neumann became obsessed with the problem of intelligence: what codifies an intelligent being, and how to build one. So much so that in his final days, as his cancer progressed, he hurled himself at the problem, leaving behind his book “The Computer and the Brain”, published posthumously.\nHowever, it was many years later that we saw what might be considered the first true spark of alien intelligence.\nMove 37. This is the famed move that the artificial intelligence system AlphaGo played in the second game against the reigning world champion, Lee Sedol, in South Korea. The move was initially considered a blunder by experts: a mistake no human master would ever make. But as the game unfolded, it was revealed to be a stroke of genius that defied 3,000 years of Go strategy. Later on, when experts analyzed the move, they realized the machine hadn’t just calculated a probability; it had shown intuition."
+    "text": "← All writing\nA martingale is one of the most elegant and useful concepts in probability theory. At its core, a martingale captures the mathematical essence of a “fair game”: one where, on average, you neither gain nor lose money regardless of your strategy."
   },
   {
-    "objectID": "reinforcement/index.html#what-is-reinforcement-learning",
-    "href": "reinforcement/index.html#what-is-reinforcement-learning",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
-    "section": "What is reinforcement learning?",
-    "text": "What is reinforcement learning?\nThis intuition is the product of Reinforcement Learning (RL). Unlike Supervised Learning, where a machine is fed labeled examples (like a student memorizing a textbook), RL is equivalent to a child learning to walk. There is no textbook. There is only an Agent, an Environment, and a Reward.\n\nThe Definition\nFormally, the process is defined as a Markov Decision Process (MDP). At every time step \\(t\\), the agent observes a state \\(S_t\\), takes an action \\(A_t\\), and receives a scalar reward \\(R_{t+1}\\) and a new state \\(S_{t+1}\\). The goal is not to maximize the immediate reward, but the expected cumulative future return, denoted as \\(G_t\\):\n\\[\nG_t = R_{t+1} + \\gamma R_{t+2} + \\gamma^2 R_{t+3} + \\dots = \\sum_{k=0}^{\\infty} \\gamma^k R_{t+k+1}\n\\tag{1}\\]\nHere, \\(\\gamma \\in [0, 1]\\) is the discount factor, which determines how much the agent cares about the future versus the present. AlphaGo learned that Move 37, while looking weak in the immediate state (\\(t\\)), maximized the return in Equation 1 a hundred moves later.\n\n\nCode Example: Q-Learning\nThe simplest form of learning this behavior is Q-Learning, where the agent maintains a table of values estimating the quality of an action in a given state.\n# A simplified view of the Q-learning update rule\ndef update_q_table(state, action, reward, next_state):\n    # Predict current value\n    current_q = q_table[state][action]\n\n    # Estimate maximum future value\n    max_future_q = max(q_table[next_state])\n\n    # Bellman Equation Update\n    new_q = (1 - alpha) * current_q + alpha * (reward + gamma * max_future_q)\n\n    q_table[state][action] = new_q"
+    "objectID": "martingales/index.html#intuition",
+    "href": "martingales/index.html#intuition",
+    "title": "On martingales",
+    "section": "Intuition",
+    "text": "Intuition\nThink of a gambler playing a fair game. At each step, they may win or lose, but the game is fair in the sense that their expected winnings are zero. If \\(X_n\\) represents their total wealth after \\(n\\) rounds, then \\(E[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n\\). No matter what has happened so far, the expected future wealth equals the current wealth.\nThis is different from a submartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\geq X_n\\) (favorable to the player), and a supermartingale, where \\(E[X_{n+1} \\mid \\mathcal{F}_n] \\leq X_n\\) (unfavorable to the player)."
   },
   {
-    "objectID": "reinforcement/index.html#why-has-it-been-so-successful",
-    "href": "reinforcement/index.html#why-has-it-been-so-successful",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
-    "section": "Why has it been so successful?",
-    "text": "Why has it been so successful?\nReinforcement Learning is not new; the mathematical foundations were laid in the 1980s. Why, then, are we only now seeing it conquer Go, Dota 2, and protein folding? The success comes down to the collision of three factors.\n\nThe Bitter Lesson\nComputer scientist Rich Sutton famously coined “The Bitter Lesson”: we have learned that trying to build human knowledge into AI (hand-coding how a Knight should move) ultimately fails. The only thing that scales is search and learning. We stopped trying to teach the machine how to play and simply gave it the goal and the compute to figure it out itself.\n\n\nDeep Learning and Simulation\nClassic RL was limited to simple spreadsheets (tables) of states. But the real world is too complex for a spreadsheet. By combining RL with Deep Neural Networks, we created Deep Reinforcement Learning. We can now simulate physics at lightning speeds, allowing an agent to live through 10,000 lifetimes of trial and error in a single day of training."
+    "objectID": "martingales/index.html#examples",
+    "href": "martingales/index.html#examples",
+    "title": "On martingales",
+    "section": "Examples",
+    "text": "Examples\n\nSymmetric Random Walk\nThe simplest example is a symmetric random walk on the integers. Let \\(X_0 = 0\\) and \\(X_n = \\sum_{i=1}^n Y_i\\) where each \\(Y_i\\) is independent and takes values \\(\\pm 1\\) with probability \\(1/2\\). Then:\n\\[\nE[X_{n+1} \\mid X_0, \\ldots, X_n] = X_n + E[Y_{n+1}] = X_n + 0 = X_n\n\\tag{1}\\]\nEquation Equation 1 shows that the process is a martingale.\n\n\nPartial Sums of Zero-Mean Random Variables\nMore generally, if \\(\\{Y_n\\}\\) is a sequence of independent random variables with \\(E[Y_n] = 0\\) for all \\(n\\), then \\(X_n = \\sum_{i=1}^n Y_i\\) (with \\(X_0 = 0\\)) is a martingale.\n\n\nDoob Martingale\nGiven a random variable \\(X\\) and a filtration \\(\\{\\mathcal{F}_n\\}\\), the sequence \\(M_n = E[X \\mid \\mathcal{F}_n]\\) is a martingale. This captures how our best estimate of \\(X\\) evolves as we gain more information."
   },
   {
-    "objectID": "reinforcement/index.html#where-are-we-going-from-here",
-    "href": "reinforcement/index.html#where-are-we-going-from-here",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
-    "section": "Where are we going from here?",
-    "text": "Where are we going from here?\nWe are currently witnessing RL break out of the “toy world” of games and into the fabric of general intelligence.\n\nReasoning (System 2)\nThe most exciting frontier is the application of RL to “thinking” itself. Large Language Models (LLMs) initially just predicted the next word. But models like OpenAI’s o1 are now trained using RL to “think” before they answer. Just as AlphaGo simulated future moves on a board, these new models simulate “chains of thought,” exploring different reasoning paths to converge on the correct answer.\n\n\nRLHF: Aligning the Alien\nFurthermore, RL is the safety rail that keeps modern AI usable. Reinforcement Learning from Human Feedback (RLHF) uses humans as the reward function, giving a “thumbs up” or “thumbs down” to model responses."
+    "objectID": "martingales/index.html#key-properties",
+    "href": "martingales/index.html#key-properties",
+    "title": "On martingales",
+    "section": "Key Properties",
+    "text": "Key Properties\nMartingales have remarkable properties that make them powerful tools:\n\nOptional Stopping Theorem: Under certain conditions, if \\(T\\) is a stopping time, then \\(E[X_T] = E[X_0]\\). This formalizes the idea that you cannot beat a fair game, even with a clever stopping strategy.\nMartingale Convergence Theorem: Under boundedness conditions, martingales converge almost surely. This is a cornerstone of modern probability theory.\nDoob’s Inequalities: These provide powerful bounds on the maximum of a martingale, generalizing Kolmogorov’s inequality."
   },
   {
-    "objectID": "reinforcement/index.html#conclusion",
-    "href": "reinforcement/index.html#conclusion",
-    "title": "Reinforcement learning: What is it, why is it working, and where is it going",
+    "objectID": "martingales/index.html#applications",
+    "href": "martingales/index.html#applications",
+    "title": "On martingales",
+    "section": "Applications",
+    "text": "Applications\nMartingales appear throughout mathematics and its applications:\n\nFinance: In mathematical finance, the fundamental theorem of asset pricing states that a market is arbitrage-free if and only if there exists an equivalent martingale measure. This connects martingales to option pricing and risk management.\nAnalysis: Martingales provide a unified framework for understanding convergence in various function spaces, leading to powerful results in harmonic analysis and potential theory.\nStatistics: Martingale methods are central to sequential analysis, survival analysis, and the theory of estimating equations.\nCombinatorics: The method of bounded differences uses martingale concentration inequalities to prove sharp bounds on the deviation of random combinatorial quantities."
+  },
+  {
+    "objectID": "martingales/index.html#continuous-time-martingales",
+    "href": "martingales/index.html#continuous-time-martingales",
+    "title": "On martingales",
+    "section": "Continuous-Time Martingales",
+    "text": "Continuous-Time Martingales\nIn continuous time, a martingale \\(\\{X_t\\}_{t \\geq 0}\\) satisfies \\(E[X_t \\mid \\mathcal{F}_s] = X_s\\) for all \\(s \\leq t\\). Brownian motion is the typical example of a continuous-time martingale. The theory becomes even richer, connecting to stochastic calculus, Itô’s lemma, and stochastic differential equations."
+  },
+  {
+    "objectID": "martingales/index.html#conclusion",
+    "href": "martingales/index.html#conclusion",
+    "title": "On martingales",
     "section": "Conclusion",
-    "text": "Conclusion\nVon Neumann wondered if a machine could ever mimic the complexity of the brain. He didn’t live to see Move 37, but he would have recognized the mathematics behind it. We are moving toward a future where intelligence is not programmed, but grown—cultivated through the simple, evolutionary pressure of maximizing a reward in an increasingly complex environment."
+    "text": "Conclusion\nMartingales elegantly capture the notion of fairness and provide a powerful framework for understanding random processes. From the simple symmetric random walk to sophisticated applications in finance and analysis, martingales reveal deep structure in seemingly chaotic systems. They remind us that even in randomness, there is order—and that order can be harnessed to solve problems across mathematics and science."
   },
   {
-    "objectID": "on-writing/index.html",
-    "href": "on-writing/index.html",
-    "title": "Why writing is the new moat",
+    "objectID": "manhattan/index.html",
+    "href": "manhattan/index.html",
+    "title": "The Manhattan Project and the Atomic Bomb",
     "section": "",
-    "text": "← All writing\nDisclosure. This draft was developed from my outline with Claude Opus 5.5 assistance for sourcing, and Quarto formatting.\nOn November 20, Levent Alpöge announced a proof of the Riemann Hypothesis (RH) developed with Claude. The formal proof in Lean has since passed independent checks. For me, this has been the crown jewel in mathematics since Riemann posed the hypothesis in 1859. To put this problem in perspective, a friend of mine recalled this story that gets recounted in Germany, where the devil offers a man a proof of the RH in exchange for this soul. The devil comes back a few days later and return his soul since he couldn’t solve it. David Hilbert has said that if he woke up after centuries of sleep, his first question would be whether it had been solved. I wonder what his second question would have been. Mine would be: How does the proof work? 1, 2, 3, 4\nThe day after the announcement, Michael Rubinstein posted a working draft explaining the proof for the Riemann zeta function in conventional mathematical language. The two documents are difference in essence. A proof checker can establish that the formal argument proves the stated theorem. An exposition can help a reader see how someone might have thought of the argument, which ideas do the work, and where else those ideas might apply. As Terence Tao has argued, AI-assisted proofs can arrive faster than mathematicians can absorb them. So, what we will do with all those proofs once we have them. 2, 5, 6"
+    "text": "← All writing"
   },
   {
-    "objectID": "on-writing/index.html#writing-to-find-out-what-i-think",
-    "href": "on-writing/index.html#writing-to-find-out-what-i-think",
-    "title": "Why writing is the new moat",
-    "section": "Writing to find out what I think",
-    "text": "Writing to find out what I think\nI argue that writing is the new moat because of what happens when I sit down to explain an argument. I have to decide which step deserves a paragraph, which assumption I should call attention to, and where an example would help. Those decisions tell me what I actually understand. If I can reproduce a calculation but still struggle to explain why it works, I know where to go back and look.\nTake an example from dropout. Suppose I tell you that the randomness vanishes as a layer gets wider. Give each neuron its own independent fair coin and the fraction of neurons kept settles near one half. Use a single fair coin for the whole layer and that fraction is either zero or one, however wide the layer gets. Both schemes keep half the neurons on average. Putting them side by side forces me to say what I mean by “vanishes” and to show where independence enters the argument. That is a small choice about how to write an explanation, and it changes what the reader learns from it.\nWilliam Thurston asked how mathematicians advance human understanding of mathematics. Rachel Webb, writing on Tao’s blog, thinks of research as searching for something interesting to say. She compares the mathematician’s choice of definitions, lemmas, and theorems to a novelist’s choice of characters and story. I think of a mathematical voice as something that develops through those choices. Over time, a reader can learn what I find puzzling, what I think is worth explaining, and what kinds of examples I reach for when an argument gets difficult. 7, 8\nOn a more random note, I also think that writing allows me to impart some of my idiosyncrasies. From my perspective, I see mathematicians as flavorful people. Bernoulli allegedly said “I recognize the lion by his claw”, referring to Newton as the sender of the anonymous solution to the brachistochrone problem. Mathematicians have developed style of writing in the past, and I think it facilitated digestion and reading, which is why one should keep it."
+    "objectID": "manhattan/index.html#background-and-those-involved",
+    "href": "manhattan/index.html#background-and-those-involved",
+    "title": "The Manhattan Project and the Atomic Bomb",
+    "section": "Background and those involved",
+    "text": "Background and those involved\nThe Manhattan Project was a research project that undertook the development of the atomic bomb during World War II. The project was led by the United States, specifically by the Army Corps of Engineers at Los Alamos.\nThe project was initiated in 1942, and the project was led by Robert Oppenheimer, who was the scientific director of the project. To add to that, we have General Leslie Groves. He was the military director who actually built the facilities, managed the budget, and kept the project moving. It was a partnership between the military and science."
   },
   {
-    "objectID": "on-writing/index.html#what-is-worth-writing-about",
-    "href": "on-writing/index.html#what-is-worth-writing-about",
-    "title": "Why writing is the new moat",
-    "section": "What is worth writing about?",
-    "text": "What is worth writing about?\nIn his article, Pierre Marion asks whether we can use language models to accelerate research while still developing the skills that make us good researchers. For me, that question is important right now since I am at the beginning of my research career, where I am still figuring out what I find interesting and why. I can use AI to get unstuck and still want to spend time putting an argument into my own words. Doing so gives me a chance to notice where I have borrowed an explanation I cannot yet give myself. 9\nOf course, if writing is the new moat, what to write about matters immensely. Poincaré put it plainly: “Invention is discernment, choice.” He was thinking about the rare combinations that reveal a connection between things we had thought unrelated. That leaves me with a second question. How do we learn to recognize a question worth asking in the first place? That is for another time ;) 10"
+    "objectID": "manhattan/index.html#gadget-little-boy-fat-man",
+    "href": "manhattan/index.html#gadget-little-boy-fat-man",
+    "title": "The Manhattan Project and the Atomic Bomb",
+    "section": "Gadget, Little Boy, Fat Man",
+    "text": "Gadget, Little Boy, Fat Man\nThe first atomic bomb was called Gadget. It was detonated on July 16, 1945, at the Trinity Site in New Mexico. The bomb was a 15-kiloton device, and it was the first atomic bomb to be detonated.\nThe second atomic bomb was called Little Boy. It was detonated on August 6, 1945, at the city of Hiroshima in Japan. The bomb was a 13-kiloton device, and it was the first atomic bomb to be used in a war.\nThe third atomic bomb was called Fat Man. It was detonated on August 9, 1945, at the city of Nagasaki in Japan. The bomb was a 21-kiloton device, and it was the first atomic bomb to be used in a war."
   },
   {
-    "objectID": "on-writing/index.html#references",
-    "href": "on-writing/index.html#references",
-    "title": "Why writing is the new moat",
-    "section": "References",
-    "text": "References\n\nLevent Alpöge. A remark by Levent Alpöge. November 20, 2026. Announcement (PDF)\nAndrew V. Sutherland. Verification files for the Lean proof of the Riemann Hypothesis. November 2026. Verification notes\nClay Mathematics Institute. Riemann Hypothesis. Problem statement and background\nJ. Brian Conrey. The Riemann Hypothesis. Notices of the American Mathematical Society, 50(3), 341–353, 2003. Article (PDF)\nMichael Rubinstein. The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function. Working draft, November 21, 2026. Exposition and project notes\nTerence Tao. Can maths survive AI? Fields medallist Terence Tao calls for a ‘Maths 2.0’ world. Nature, October 22, 2026. Article\nWilliam P. Thurston. On proof and progress in mathematics. Bulletin of the American Mathematical Society, 30(2), 161–177, 1994. Open-access version\nRachel Webb. How AI does, and does not, change the way I do math. What’s New, September 29, 2026. Guest essay\nPierre Marion. The Future of Research in the Age of AI. October 1, 2026. Essay\nHenri Poincaré. Mathematical Creation, p. 325 of the English translation. Essay (PDF)"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Writing",
-    "section": "",
-    "text": "← All writing\n\n\n\n\nYazan Mash’Al\n\n\n\n\n\n\nNotes & essays\n\nWriting\n\n\n\nExplorations in mathematics, machine learning, history, and whatever sits between them. Some are polished essays; others are working notes.\n\n\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nWhy writing is the new moat\n\n\n\nMathematics\n\nOpinion\n\n\n\nAs AI changes how we do mathematics, I argue that developing a mathematical voice matters more than ever.\n\n\n\n\n\n21 November 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMean-Field Analysis of Dropout Neural Networks\n\n\n\nMean-Field\n\nNeural-Networks\n\nDropout\n\n\n\nWe study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.\n\n\n\n\n\n23 September 2026\n\n\n\n\n\n\n\n\n\n\n\n\nThe Manhattan Project and the Atomic Bomb\n\n\n\nEthics\n\nPhysics\n\nHistory\n\n\n\nThe Manhattan Project and the Atomic Bomb were two of the most important events in the 20th century. But what were the ethical implications of these events?\n\n\n\n\n\n7 December 2025\n\n\n\n\n\n\n\n\n\n\n\n\nReinforcement learning: What is it, why is it working, and where is it going\n\n\n\nReinforcement learning\n\nArtificial intelligence\n\nExposition\n\n\n\nReinforcement learning has been the buzzword recently. But beyond the hype lies a mechanism that mirrors the way biological life actually learns.\n\n\n\n\n\n2 December 2025\n\n\n\n\n\n\n\n\n\n\n\n\nOn martingales\n\n\n\nProbability\n\nMartingales\n\nExposition\n\n\n\nMartingales are fundamental objects in probability theory that capture the idea of a fair game and have profound applications in analysis, finance, and beyond.\n\n\n\n\n\n18 November 2025\n\n\n\n\n\nNo matching items"
+    "objectID": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
+    "href": "manhattan/index.html#the-ethical-considerations-points-for-and-against-the-use-of-the-atomic-bomb",
+    "title": "The Manhattan Project and the Atomic Bomb",
+    "section": "The ethical considerations: points for and against the use of the atomic bomb",
+    "text": "The ethical considerations: points for and against the use of the atomic bomb"
   }
 ]

@@ -1,5 +1,19 @@
 [
   {
+    "id": "a-stranger-to-my-own-proof",
+    "title": "A Stranger to My Own Proof",
+    "date": "2026-12-13",
+    "excerpt": "",
+    "category": "Notebook",
+    "tags": [
+      "Opinion"
+    ],
+    "isoDate": "2026-12-13",
+    "wordCount": 1015,
+    "readingTime": 5,
+    "url": "/blog/a-stranger-to-my-own-proof/"
+  },
+  {
     "id": "on-writing",
     "title": "Why writing is the new moat",
     "date": "2026-11-21",

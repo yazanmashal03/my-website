@@ -1,0 +1,87 @@
+---
+title: "A Stranger to My Own Proof"
+subtitle: "On the alienation of the mathematician in the age of artificial intelligence."
+author: "Yazan Mash'al"
+date: 2026-12-13
+categories: [Opinion]
+draft: false
+---
+
+**AI Disclosure:** OpenAI’s 6.3 Astra was used for sourcing, checking grammar, and ideation. The writing and the ideas are the author’s own.
+
+While a lot of the discussion today has centered on the utility of a mathematician since AI systems have become capable of producing proofs [1], I want to approach this from a different perspective, focusing on the interesting relationship that a mathematician now has with their field: mathematics.
+
+## An Inversion of Marx’s Argument
+
+In 1844, Karl Marx described the alienation of the worker from their work. The worker, after having poured blood, sweat, and tears into their work, finds themselves confronted with something that does not belong to them [2].
+
+Some two centuries later, developments in artificial intelligence introduce the possibility of an inversion of this phenomenon. The mathematician may find themselves in possession of a theorem bearing their name, published under their authorship, contributing to their reputation and advancing their career, yet struggle to recognize themselves in its discovery.
+
+What the worker once said — *I created this, yet it is not mine* — has turned into *This is mine, yet I did not create it.*
+
+How do we contend with that, and what does it mean to be a mathematician in this day and age?
+
+## What does it mean to say “I *proved* a theorem”?
+
+We start off by tackling what it means to say “I proved a theorem.” There are four concepts that used to coincide in the proving of a theorem: discovery (I found an argument), understanding (I understand the argument), verification (I established that the argument is correct), and authorship (I take responsibility for the result and receive credit for it).
+
+These coincided once upon a time, but now, with AI, they can become increasingly separated. Take the following example: imagine you have been working on a conjecture for a couple of months. The new Astra 6.3 is out, so you put it in, and out pops a proof. You spend the following afternoon understanding every step.
+
+*Do I know how to prove this theorem?* Yes.
+
+*Do I understand the proof of this theorem?* Yes.
+
+*Did I discover the proof of this theorem?* No.
+
+*Did I prove this theorem?*
+
+This is where it becomes interesting, since understanding a proof and discovering it are distinctly separate endeavors. After all, I can understand the proof of the central limit theorem, but that does not mean I discovered it.
+
+## Alienation from the process
+
+This is where things start getting interesting. When one spends three weeks proving a lemma, two things pop out: a proof of the respective phenomenon and a mathematician who has developed in the process of finding that proof.
+
+The failed attempts, the counterexamples, the incorrect intuitions, the unexpected connections between two distinct areas of mathematics — all of these contribute to the development of the mathematician. The proof is the external product of the process. The development of the mathematician is the internal product [3].
+
+But now, outsourcing this process to the machine might allow us to obtain the former while bypassing much of the latter [4, 5]. This is where Marx’s idea of species-being comes into play. For Marx, freely and consciously exercising our creativity is a necessary part of how we realize ourselves as human beings [2].
+
+What happens when we automate this?
+
+Therefore, this brings me to three different types of alienation.
+
+| Form | Description |
+| --- | --- |
+| **Alienation from authorship** | I cannot sincerely recognize myself as the creator of my results. |
+| **Alienation from understanding** | I possess mathematical results whose underlying reasoning I cannot fully comprehend. |
+| **Alienation from intellectual development** | I increasingly bypass the struggles through which my mathematical abilities develop. |
+
+These have all become independent of each other with the advent of capable AI systems, yet I argue that authorship, understanding, and intellectual development are all necessary for the realization of a mathematician. Therefore, given that we have agreed as a community on the need to recreate the current systems, I suggest that we somehow try to implement all three in “Math 2.0.”
+
+## A counterargument
+
+As a mathematician, it would be disingenuous of me to say that I have not delegated intellectual labor during my mathematical training. I have used calculators, computer algebra systems, numerical simulations, existing theorems, collaborators, and, increasingly, proof assistants.
+
+Therefore, when AI systems are used in the right way, one can view them as a step in the chain of increasing abstraction that humans have been veering towards. Similarly, software developers went from writing code in binary to using programming languages to now prompting agents.
+
+However, nobody feels alienated because Mathematica solved their integral. So where is the boundary?
+
+I argue that the relevant distinction lies in which parts of the intellectual activity the mathematician considers integral to doing mathematics. If AI handles tedious algebra while you develop the central probabilistic argument, it might increase your intellectual freedom.
+
+If AI develops the central probabilistic argument while you spend your time checking tedious algebra, the situation is almost reversed. The technology can therefore be both emancipatory and alienating, depending on how it reorganizes mathematical activity [4, 6].
+
+Therefore, I hope that we can use this double-edged sword to emancipate us and not alienate us.
+
+## Sources
+
+[1] Google DeepMind. [*Gemini Deep Think: Redefining the Future of Scientific Research*](https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/). 2026.
+
+[2] Karl Marx. [“Estranged Labour”](https://www.marxists.org/archive/marx/works/1844/manuscripts/labour.htm). *Economic and Philosophical Manuscripts of 1844*.
+
+[3] William P. Thurston. [“On Proof and Progress in Mathematics”](https://arxiv.org/abs/math/9404236). *Bulletin of the American Mathematical Society* 30 (1994), 161–177.
+
+[4] Lisanne Bainbridge. [“Ironies of Automation”](https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf). *Automatica* 19, no. 6 (1983), 775–779.
+
+[5] Hao-Ping Lee et al. [“The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers”](https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/). *Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems*, article 1121 (2025).
+
+[6] Karl Marx. [*Grundrisse*, Notebook VII](https://www.marxists.org/archive/marx/works/1857/grundrisse/ch14.htm), written 1857–1858. See also the [excerpt on machinery, p. 692 of the 1993 edition](https://onwork.edu.au/bibitem/1993-Marx%2CKarl-Grundrisse-excerpt%2Bp.692/).
+

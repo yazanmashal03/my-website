@@ -1,0 +1,50 @@
+---
+title: "Why writing is the new moat"
+date: 2026-11-21
+description: "As AI changes how we do mathematics, I argue that developing a mathematical voice matters more than ever."
+category: Opinion
+categories: [Mathematics, Opinion]
+image: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Ramanujan%27s_%22Master_Theorem%22_page.jpg"
+image-alt: "A page of handwritten equations from Srinivasa Ramanujan’s notebook"
+draft: false
+---
+
+::: {.article-figure}
+![Srinivasa Ramanujan’s handwritten notes on his master theorem. [Notebook scan from Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ramanujan%27s_%22Master_Theorem%22_page.jpg).](https://upload.wikimedia.org/wikipedia/commons/5/5f/Ramanujan%27s_%22Master_Theorem%22_page.jpg){fig-alt="A page of handwritten equations from Srinivasa Ramanujan’s notebook"}
+:::
+
+*Disclosure. This draft was developed from my outline with Claude Opus 5.5 assistance for sourcing, and Quarto formatting.*
+
+On November 20, Levent Alpöge announced a proof of the Riemann Hypothesis (RH) developed with Claude. The formal proof in Lean has since passed independent checks. For me, this has been the crown jewel in mathematics since Riemann posed the hypothesis in 1859. To put this problem in perspective, a friend of mine recalled this story that gets recounted in Germany, where the devil offers a man a proof of the RH in exchange for this soul. The devil comes back a few days later and return his soul since he couldn't solve it.
+David Hilbert has said that if he woke up after centuries of sleep, his first question would be whether it had been solved. I wonder what his second question would have been. Mine would be: How does the proof work? [1](#ref-alpoge), [2](#ref-verification), [3](#ref-clay), [4](#ref-conrey)
+
+The day after the announcement, Michael Rubinstein posted a working draft explaining the proof for the Riemann zeta function in conventional mathematical language. The two documents are difference in essence. A proof checker can establish that the formal argument proves the stated theorem. An exposition can help a reader see how someone might have thought of the argument, which ideas do the work, and where else those ideas might apply. As Terence Tao has argued, AI-assisted proofs can arrive faster than mathematicians can absorb them. So, what we will do with all those proofs once we have them. [2](#ref-verification), [5](#ref-rubinstein), [6](#ref-tao)
+
+## Writing to find out what I think
+
+I argue that writing is the new moat because of what happens when I sit down to explain an argument. I have to decide which step deserves a paragraph, which assumption I should call attention to, and where an example would help. Those decisions tell me what I actually understand. If I can reproduce a calculation but still struggle to explain why it works, I know where to go back and look.
+
+Take an example from dropout. Suppose I tell you that the randomness vanishes as a layer gets wider. Give each neuron its own independent fair coin and the fraction of neurons kept settles near one half. Use a single fair coin for the whole layer and that fraction is either zero or one, however wide the layer gets. Both schemes keep half the neurons *on average*. Putting them side by side forces me to say what I mean by “vanishes” and to show where independence enters the argument. That is a small choice about how to write an explanation, and it changes what the reader learns from it.
+
+William Thurston asked how mathematicians advance human understanding of mathematics. Rachel Webb, writing on Tao’s blog, thinks of research as searching for something interesting to say. She compares the mathematician’s choice of definitions, lemmas, and theorems to a novelist’s choice of characters and story. I think of a mathematical voice as something that develops through those choices. Over time, a reader can learn what I find puzzling, what I think is worth explaining, and what kinds of examples I reach for when an argument gets difficult. [7](#ref-thurston), [8](#ref-webb)
+
+On a more random note, I also think that writing allows me to impart some of my idiosyncrasies. From my perspective, I see mathematicians as flavorful people. Bernoulli allegedly said "I recognize the lion by his claw", referring to Newton as the sender of the anonymous solution to the brachistochrone problem. Mathematicians have developed style of writing in the past, and I think it facilitated digestion and reading, which is why one should keep it.
+
+## What is worth writing about?
+
+In his article, Pierre Marion asks whether we can use language models to accelerate research while still developing the skills that make us good researchers. For me, that question is important right now since I am at the beginning of my research career, where I am still figuring out what I find interesting and why. I can use AI to get unstuck and still want to spend time putting an argument into my own words. Doing so gives me a chance to notice where I have borrowed an explanation I cannot yet give myself. [9](#ref-marion)
+
+Of course, if writing is the new moat, *what* to write about matters immensely. Poincaré put it plainly: “Invention is discernment, choice.” He was thinking about the rare combinations that reveal a connection between things we had thought unrelated. That leaves me with a second question. How do we learn to recognize a question worth asking in the first place? That is for another time ;) [10](#ref-poincare)
+
+## References
+
+1. [Levent Alpöge. *A remark by Levent Alpöge*. November 20, 2026.]{#ref-alpoge} [Announcement (PDF)](https://alpo.ge/remark.pdf)
+2. [Andrew V. Sutherland. *Verification files for the Lean proof of the Riemann Hypothesis*. November 2026.]{#ref-verification} [Verification notes](https://math.mit.edu/~drew/grh/)
+3. [Clay Mathematics Institute. *Riemann Hypothesis*.]{#ref-clay} [Problem statement and background](https://www.claymath.org/millennium/riemann-hypothesis/)
+4. [J. Brian Conrey. *The Riemann Hypothesis*. Notices of the American Mathematical Society, 50(3), 341–353, 2003.]{#ref-conrey} [Article (PDF)](https://www.ams.org/journals/notices/200303/fea-conrey-web.pdf)
+5. [Michael Rubinstein. *The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function*. Working draft, November 21, 2026.]{#ref-rubinstein} [Exposition and project notes](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)
+6. [Terence Tao. *Can maths survive AI? Fields medallist Terence Tao calls for a ‘Maths 2.0’ world*. Nature, October 22, 2026.]{#ref-tao} [Article](https://www.nature.com/articles/d41586-026-03389-1)
+7. [William P. Thurston. *On proof and progress in mathematics*. Bulletin of the American Mathematical Society, 30(2), 161–177, 1994.]{#ref-thurston} [Open-access version](https://arxiv.org/abs/math/9404236)
+8. [Rachel Webb. *How AI does, and does not, change the way I do math*. What’s New, September 29, 2026.]{#ref-webb} [Guest essay](https://terrytao.wordpress.com/2026/09/29/how-ai-does-and-does-not-change-the-way-i-do-math/)
+9. [Pierre Marion. *The Future of Research in the Age of AI*. October 1, 2026.]{#ref-marion} [Essay](https://pierremarion23.github.io/thoughts/2026-10-01)
+10. [Henri Poincaré. *Mathematical Creation*, p. 325 of the English translation.]{#ref-poincare} [Essay (PDF)](https://henripoincarepapers.univ-nantes.fr/chp/hp-pdf/hp1910moa.pdf)

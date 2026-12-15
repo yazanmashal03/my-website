@@ -29,39 +29,6 @@
     "url": "/blog/on-writing/"
   },
   {
-    "id": "heavytails",
-    "title": "The Emergence of Heavy Tails in Stochastic Gradient Descent",
-    "date": "2026-10-26",
-    "excerpt": "How minibatch gradient noise, stochastic differential equations, and Lyapunov functions help explain heavy-tailed training dynamics.",
-    "category": "Mathematics",
-    "tags": [
-      "Probability",
-      "Learning"
-    ],
-    "draft": true,
-    "isoDate": "2026-10-26",
-    "wordCount": 2347,
-    "readingTime": 11,
-    "url": "/blog/heavytails/"
-  },
-  {
-    "id": "gd-using-ot",
-    "title": "Gradient Descent Using Optimal Transport",
-    "date": "2026-09-24",
-    "excerpt": "An introduction to interpreting gradient descent through optimal transport.",
-    "category": "Mathematics",
-    "tags": [
-      "Optimization",
-      "Optimal Transport",
-      "Gradient Descent"
-    ],
-    "draft": true,
-    "isoDate": "2026-09-24",
-    "wordCount": 74,
-    "readingTime": 1,
-    "url": "/blog/gd-using-ot/"
-  },
-  {
     "id": "mean-field",
     "title": "Mean-Field Analysis of Dropout Neural Networks",
     "date": "2026-09-23",

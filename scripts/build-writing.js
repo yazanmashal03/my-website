@@ -9,7 +9,8 @@ const renderedSite = path.join(buildDir, "_site");
 const publicSite = path.join(rootDir, "public", "blog");
 const manifestFile = path.join(rootDir, "public", "blog-posts-manifest.json");
 const rssFile = path.join(rootDir, "public", "rss.xml");
-const siteUrl = "https://yazanmashal.com";
+const siteUrl = "https://www.yazanmashal.com";
+const archiveUrl = "/blog/";
 const watchMode = process.argv.includes("--watch");
 
 function parseScalar(value) {
@@ -62,7 +63,7 @@ function readDocument(filePath) {
       : parsedDate.toISOString().slice(0, 10),
     wordCount,
     readingTime: Math.max(1, Math.ceil(wordCount / 220)),
-    url: `/blog/${id}/`,
+    url: `${archiveUrl}${id}/`,
   };
 }
 
@@ -127,12 +128,23 @@ function createRss(posts) {
 <rss version="2.0">
   <channel>
     <title>Writing — Yazan Mash'Al</title>
-    <link>${siteUrl}/blog</link>
+    <link>${siteUrl}${archiveUrl}</link>
     <description>Notes on mathematics, machine learning, research, and the ideas connecting them.</description>
     <language>en</language>
 ${items}
   </channel>
 </rss>
+`;
+}
+
+function createSitemap(posts) {
+  const paths = [archiveUrl, ...posts.map((post) => post.url)];
+  const urls = paths.map((url) => `  <url><loc>${escapeXml(siteUrl + url)}</loc></url>`);
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join("\n")}
+</urlset>
 `;
 }
 
@@ -188,17 +200,23 @@ function buildWriting(changedArticles = [], previousOutput) {
     // Quarto also refreshes the listing page that includes these articles.
     const inputs = changedArticles.map((filePath) => stageArticle(path.join(writingDir, filePath)));
     for (const input of inputs) runQuarto(input);
-    publishRenderedSite(previousOutput);
   } else {
     // Exclude draft sources from the production project entirely, including
     // Quarto's ancillary output such as sitemap and listing metadata.
     prepareProject(documents.filter((filePath, index) => watchMode || !allPosts[index].draft));
     runQuarto();
-    publishRenderedSite();
   }
 
+  // Use the canonical directory URLs in the rendered archive and sitemap.
+  const archiveFile = path.join(renderedSite, "index.html");
+  const archive = fs.readFileSync(archiveFile, "utf8");
+  writeIfChanged(archiveFile, archive.replace(/href="\.\/([^/"<>]+)\/index\.html"/g, `href="${archiveUrl}$1/"`));
+
+  const publishedPosts = posts.filter((post) => !post.draft);
+  writeIfChanged(path.join(renderedSite, "sitemap.xml"), createSitemap(publishedPosts));
+  publishRenderedSite(changedArticles.length ? previousOutput : undefined);
   writeIfChanged(manifestFile, `${JSON.stringify(posts, null, 2)}\n`);
-  writeIfChanged(rssFile, createRss(posts.filter((post) => !post.draft)));
+  writeIfChanged(rssFile, createRss(publishedPosts));
   if (changedArticles.length) {
     console.log(`Updated ${changedArticles.join(", ")}.`);
     return;

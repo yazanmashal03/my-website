@@ -2,53 +2,53 @@
 <rss version="2.0">
   <channel>
     <title>Writing — Yazan Mash'Al</title>
-    <link>https://yazanmashal.com/blog</link>
+    <link>https://www.yazanmashal.com/blog/</link>
     <description>Notes on mathematics, machine learning, research, and the ideas connecting them.</description>
     <language>en</language>
     <item>
       <title>A Stranger to My Own Proof</title>
-      <link>https://yazanmashal.com/blog/a-stranger-to-my-own-proof/</link>
-      <guid>https://yazanmashal.com/blog/a-stranger-to-my-own-proof/</guid>
+      <link>https://www.yazanmashal.com/blog/a-stranger-to-my-own-proof/</link>
+      <guid>https://www.yazanmashal.com/blog/a-stranger-to-my-own-proof/</guid>
       <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
       <description></description>
       <category>Notebook</category>
     </item>
     <item>
       <title>Why writing is the new moat</title>
-      <link>https://yazanmashal.com/blog/on-writing/</link>
-      <guid>https://yazanmashal.com/blog/on-writing/</guid>
+      <link>https://www.yazanmashal.com/blog/on-writing/</link>
+      <guid>https://www.yazanmashal.com/blog/on-writing/</guid>
       <pubDate>Sat, 21 Nov 2026 12:00:00 GMT</pubDate>
       <description>As AI changes how we do mathematics, I argue that developing a mathematical voice matters more than ever.</description>
       <category>Opinion</category>
     </item>
     <item>
       <title>Mean-Field Analysis of Dropout Neural Networks</title>
-      <link>https://yazanmashal.com/blog/mean-field/</link>
-      <guid>https://yazanmashal.com/blog/mean-field/</guid>
+      <link>https://www.yazanmashal.com/blog/mean-field/</link>
+      <guid>https://www.yazanmashal.com/blog/mean-field/</guid>
       <pubDate>Wed, 23 Sep 2026 12:00:00 GMT</pubDate>
       <description>We study the empirical measure in the mean-field regime: its law of large numbers, central-limit scale, martingale convergence, and predictable bias.</description>
       <category>Mathematics</category>
     </item>
     <item>
       <title>The Manhattan Project and the Atomic Bomb</title>
-      <link>https://yazanmashal.com/blog/manhattan/</link>
-      <guid>https://yazanmashal.com/blog/manhattan/</guid>
+      <link>https://www.yazanmashal.com/blog/manhattan/</link>
+      <guid>https://www.yazanmashal.com/blog/manhattan/</guid>
       <pubDate>Sun, 07 Dec 2025 12:00:00 GMT</pubDate>
       <description>The Manhattan Project and the Atomic Bomb were two of the most important events in the 20th century. But what were the ethical implications of these events?</description>
       <category>History of science</category>
     </item>
     <item>
       <title>Reinforcement learning: What is it, why is it working, and where is it going</title>
-      <link>https://yazanmashal.com/blog/reinforcement/</link>
-      <guid>https://yazanmashal.com/blog/reinforcement/</guid>
+      <link>https://www.yazanmashal.com/blog/reinforcement/</link>
+      <guid>https://www.yazanmashal.com/blog/reinforcement/</guid>
       <pubDate>Tue, 02 Dec 2025 12:00:00 GMT</pubDate>
       <description>Reinforcement learning has been the buzzword recently. But beyond the hype lies a mechanism that mirrors the way biological life actually learns.</description>
       <category>Machine learning</category>
     </item>
     <item>
       <title>On martingales</title>
-      <link>https://yazanmashal.com/blog/martingales/</link>
-      <guid>https://yazanmashal.com/blog/martingales/</guid>
+      <link>https://www.yazanmashal.com/blog/martingales/</link>
+      <guid>https://www.yazanmashal.com/blog/martingales/</guid>
       <pubDate>Tue, 18 Nov 2025 12:00:00 GMT</pubDate>
       <description>Martingales are fundamental objects in probability theory that capture the idea of a fair game and have profound applications in analysis, finance, and beyond.</description>
       <category>Mathematics</category>

@@ -18,10 +18,6 @@
   });
   const brand = document.querySelector('.navbar-brand');
   if (brand) brand.setAttribute('href', '/');
-  document.querySelectorAll('.quarto-listing a[href$="/index.html"]').forEach(function (element) {
-    const match = element.getAttribute('href').match(/(?:\.\/)?([^/]+)\/index\.html$/);
-    if (match) element.setAttribute('href', `/blog/${match[1]}/`);
-  });
   document.querySelectorAll('.quarto-title-meta-heading').forEach(function (element) {
     if (element.textContent.trim() === 'Published') element.textContent = 'Published';
   });

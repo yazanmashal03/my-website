@@ -127,7 +127,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../article.css">
-<link rel="canonical" href="https://yazanmashal.com/blog/reinforcement/">
+<link rel="canonical" href="https://www.yazanmashal.com/blog/reinforcement/">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -339,10 +339,6 @@ G_t = R_{t+1} + \gamma R_{t+2} + \gamma^2 R_{t+3} + \dots = \sum_{k=0}^{\infty} 
   });
   const brand = document.querySelector('.navbar-brand');
   if (brand) brand.setAttribute('href', '/');
-  document.querySelectorAll('.quarto-listing a[href$="/index.html"]').forEach(function (element) {
-    const match = element.getAttribute('href').match(/(?:\.\/)?([^/]+)\/index\.html$/);
-    if (match) element.setAttribute('href', `/blog/${match[1]}/`);
-  });
   document.querySelectorAll('.quarto-title-meta-heading').forEach(function (element) {
     if (element.textContent.trim() === 'Published') element.textContent = 'Published';
   });
@@ -420,7 +416,7 @@ G_t = R_{t+1} + \gamma R_{t+2} + \gamma^2 R_{t+3} + \dots = \sum_{k=0}^{\infty} 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/yazanmashal\.com\/blog");
+        var filterRegex = new RegExp("https:\/\/www\.yazanmashal\.com\/blog");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

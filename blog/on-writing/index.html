@@ -63,7 +63,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../article.css">
-<link rel="canonical" href="https://yazanmashal.com/blog/on-writing/">
+<link rel="canonical" href="https://www.yazanmashal.com/blog/on-writing/">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -232,10 +232,6 @@ ul.task-list li input[type="checkbox"] {
   });
   const brand = document.querySelector('.navbar-brand');
   if (brand) brand.setAttribute('href', '/');
-  document.querySelectorAll('.quarto-listing a[href$="/index.html"]').forEach(function (element) {
-    const match = element.getAttribute('href').match(/(?:\.\/)?([^/]+)\/index\.html$/);
-    if (match) element.setAttribute('href', `/blog/${match[1]}/`);
-  });
   document.querySelectorAll('.quarto-title-meta-heading').forEach(function (element) {
     if (element.textContent.trim() === 'Published') element.textContent = 'Published';
   });
@@ -313,7 +309,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/yazanmashal\.com\/blog");
+        var filterRegex = new RegExp("https:\/\/www\.yazanmashal\.com\/blog");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
